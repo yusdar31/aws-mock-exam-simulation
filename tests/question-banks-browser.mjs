@@ -99,7 +99,7 @@ try {
   await expect(
     page.getByRole("heading", { name: "Bank soal", exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".bank-card")).toHaveCount(5);
+  await expect(page.locator(".bank-card")).toHaveCount(6);
   await expect(page.locator('.app-header a[href="#banks"]')).toHaveAttribute(
     "aria-current",
     "page",
@@ -117,8 +117,15 @@ try {
     ).toBeDisabled();
   }
   await page.getByLabel("Penyedia sertifikasi").selectOption("Google Cloud");
-  await expect(page.locator(".bank-card")).toHaveCount(1);
+  await expect(page.locator(".bank-card")).toHaveCount(2);
   await page.getByLabel("Bahasa soal", { exact: true }).selectOption("en");
+  await expect(page.locator(".bank-card")).toHaveCount(1);
+  await expect(
+    page.locator('h2 a[href="#banks/gcp-ace-en"]'),
+  ).toBeVisible();
+  await page
+    .getByLabel("Cari bank soal", { exact: true })
+    .fill("tidak-ada-bank-yang-cocok");
   await expect(
     page.getByRole("heading", { name: "Tidak ada bank yang cocok" }),
   ).toBeVisible();

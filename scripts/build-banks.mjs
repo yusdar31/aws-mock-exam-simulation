@@ -8,11 +8,9 @@ import cost from "./curated/cost.mjs";
 import multiple from "./curated/multiple.mjs";
 import { expand, optionConcept } from "./curated/expansion.mjs";
 import { deepen } from "./curated/depth.mjs";
-import { buildAceScenarios } from "./curated/gcp-ace-scenarios.mjs";
 import { localizeOption } from "./curated/options-id.mjs";
 import { reviewCcpFoundation } from "./curated/ccp-foundations.mjs";
 import { buildCcp20261102 } from "./curated/ccp-20261102.mjs";
-import certifications from "../src/data/certifications.json" with { type: "json" };
 
 const ccpScenariosId = fs.existsSync("scripts/curated/ccp-scenarios-id.json")
   ? JSON.parse(fs.readFileSync("scripts/curated/ccp-scenarios-id.json", "utf8"))
@@ -235,26 +233,25 @@ for (const type of onlyAce ? [] : ["ccp", "saa"])
       `${type}-${lang}: ${old.length} legacy + ${fresh.length + additions.length} original`,
     );
   }
-const legacyAce = JSON.parse(
-  fs.readFileSync("scripts/curated/gcp-ace-legacy-id.json", "utf8"),
+const aceId = JSON.parse(
+  fs.readFileSync("scripts/curated/gcp-ace-id.json", "utf8"),
 );
-const aceAliases = certifications["gcp-ace"].domainAliases;
-const freshAce = buildAceScenarios();
-banks["gcp-ace-id"] = [
-  ...legacyAce.map((q) =>
-    aceAliases[q.domain]
-      ? { ...q, domain: aceAliases[q.domain], version: q.version + 1 }
-      : q,
-  ),
-  ...freshAce,
-];
+banks["gcp-ace-id"] = aceId;
 fs.writeFileSync(
   "src/data/banks/gcp-ace-id.json",
   JSON.stringify(banks["gcp-ace-id"]),
 );
-console.log(
-  `gcp-ace-id: ${legacyAce.length} legacy + ${freshAce.length} original`,
+console.log(`gcp-ace-id: ${aceId.length} curated`);
+
+const aceEn = JSON.parse(
+  fs.readFileSync("scripts/curated/gcp-ace-en.json", "utf8"),
 );
+banks["gcp-ace-en"] = aceEn;
+fs.writeFileSync(
+  "src/data/banks/gcp-ace-en.json",
+  JSON.stringify(banks["gcp-ace-en"]),
+);
+console.log(`gcp-ace-en: ${aceEn.length} curated`);
 
 fs.writeFileSync(
   "src/data/banks/manifest.json",

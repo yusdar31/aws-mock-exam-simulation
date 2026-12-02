@@ -137,7 +137,7 @@ try {
     page
       .getByLabel("Bahasa soal", { exact: true })
       .locator('option[value="en"]'),
-  ).toHaveAttribute("disabled", "");
+  ).not.toHaveAttribute("disabled", "");
   await page
     .getByRole("button", { name: "Simulasi penuh", exact: true })
     .click();
@@ -152,7 +152,7 @@ try {
     "Associate Cloud Engineer (ACE)",
   );
   results.push(
-    "GCP metadata, unavailable English, simulation capacity and preferences are consistent",
+    "GCP metadata, English availability, simulation capacity and preferences are consistent",
   );
   await page.getByRole("button", { name: /Cloud Practitioner/ }).click();
   await expect(start()).toBeEnabled();

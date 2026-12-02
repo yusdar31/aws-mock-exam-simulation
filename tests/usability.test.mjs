@@ -30,7 +30,28 @@ test("catalog quotas have correct totals including GCP and fractional domain wei
         count,
       );
   assert.equal(catalog["gcp-ace"].questions, 50);
-  assert.deepEqual(catalog["gcp-ace"].languages, ["id"]);
+  assert.deepEqual(catalog["gcp-ace"].languages, ["id", "en"]);
+});
+test("GCP ACE English and Indonesian banks satisfy every simulation quota", () => {
+  for (const lang of ["en", "id"]) {
+    const pool = JSON.parse(
+      fs.readFileSync(`src/data/banks/gcp-ace-${lang}.json`, "utf8"),
+    );
+    assert.equal(pool.length, 77);
+    assert.ok(pool.every((q) => q.lang === lang && q.examType === "gcp-ace"));
+    const sample = selectQuestions(pool, {
+      examType: "gcp-ace",
+      lang,
+      mode: "simulation",
+      domains: [],
+      limit: 50,
+      duration: 120,
+    });
+    assert.equal(sample.length, 50);
+    assert.equal(new Set(sample.map((q) => q.id)).size, 50);
+    for (const [domain, count] of Object.entries(quotas("gcp-ace")))
+      assert.equal(sample.filter((q) => q.domain === domain).length, count);
+  }
 });
 test("AWS repeated simulations prefer unseen questions within every domain", () => {
   for (const type of ["ccp", "saa"]) {
@@ -112,7 +133,8 @@ test("release bank gateway returns validated paginated data without a configured
   try {
     for (const [query, status] of [
       ["examType=ccp&lang=en&page=2&limit=10", 200],
-      ["examType=gcp-ace&lang=en", 400],
+      ["examType=gcp-ace&lang=en&page=1&limit=10", 200],
+      ["examType=gcp-ace&lang=fr", 400],
       ["examType=__proto__&lang=id", 400],
     ]) {
       let result;
