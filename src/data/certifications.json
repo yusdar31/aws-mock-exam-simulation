@@ -18,5 +18,12 @@
     "blueprintReviewedAt": "2026-10-22",
     "blueprint": {"Pengaturan Lingkungan Solusi Cloud": 20, "Perencanaan dan Implementasi Solusi Cloud": 30, "Memastikan Operasi Solusi Cloud yang Berhasil": 30, "Konfigurasi Akses dan Keamanan": 20},
     "domainAliases": {"Perencanaan dan Konfigurasi Solusi Cloud": "Perencanaan dan Implementasi Solusi Cloud", "Penerapan dan Implementasi Solusi Cloud": "Perencanaan dan Implementasi Solusi Cloud"}
+  },
+  "ccna": {
+    "name": "Cisco Certified Network Associate", "code": "CCNA 200-301", "provider": "Cisco", "level": "ASSOCIATE",
+    "description": "Konfigurasi, switching, routing, layanan IP, keamanan, dan otomasi jaringan Cisco.", "languages": ["id", "en"], "minutes": 120, "questions": 80,
+    "guide": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html",
+    "blueprintReviewedAt": "2026-12-09",
+    "blueprint": {"Network Fundamentals": 20, "Network Access": 20, "IP Connectivity": 25, "IP Services": 10, "Security Fundamentals": 15, "Automation and Programmability": 10}
   }
 }

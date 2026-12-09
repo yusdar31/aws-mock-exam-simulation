@@ -1,0 +1,1107 @@
+[
+  {
+    "pdfQuestionNumber": 262,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "In which circumstance would a network architect decide to implement a global unicast subnet instead of a unique local unicast subnet?",
+    "options": [
+      {
+        "id": "A",
+        "text": "when the subnet must be routable over the internet"
+      },
+      {
+        "id": "B",
+        "text": "when the subnet does not need to be routable"
+      },
+      {
+        "id": "C",
+        "text": "when the subnet must be available only within an organization"
+      },
+      {
+        "id": "D",
+        "text": "when the addresses on the subnet must be equivalent to private IPv4 addresses"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 263,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "What is the benefit of configuring PortFast on an interface?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Real-time voice and video frames entering the interface are processed faster"
+      },
+      {
+        "id": "B",
+        "text": "After the cable is connected, the interface uses the fastest speed setting available for that cable type."
+      },
+      {
+        "id": "C",
+        "text": "After the cable is connected, the interface is available faster to send and receive user data."
+      },
+      {
+        "id": "D",
+        "text": "The frames entering the interface are marked with higher priority and then processed faster by a switch"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 267,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "What is the collapsed layer in collapsed core architectures?",
+    "options": [
+      {
+        "id": "A",
+        "text": "distribution and access"
+      },
+      {
+        "id": "B",
+        "text": "core and distribution"
+      },
+      {
+        "id": "C",
+        "text": "core and WAN"
+      },
+      {
+        "id": "D",
+        "text": "access and WAN"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 268,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "Which network plane is centralized and manages routing decisions?",
+    "options": [
+      {
+        "id": "A",
+        "text": "policy plane"
+      },
+      {
+        "id": "B",
+        "text": "data plane"
+      },
+      {
+        "id": "C",
+        "text": "management plane"
+      },
+      {
+        "id": "D",
+        "text": "control plane"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 269,
+    "domain": "Security Fundamentals",
+    "type": "multiple",
+    "prompt": "Which two protocols must be disabled to increase security for management connections to a WireIess LAN Controller? (Choose two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "SSH"
+      },
+      {
+        "id": "B",
+        "text": "TFTP"
+      },
+      {
+        "id": "C",
+        "text": "HTTPS"
+      },
+      {
+        "id": "D",
+        "text": "Telnet"
+      },
+      {
+        "id": "E",
+        "text": "HTTP"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 270,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What uses HTTP messages to transfer data to applications residing on different hosts?",
+    "options": [
+      {
+        "id": "A",
+        "text": "OpenFlow"
+      },
+      {
+        "id": "B",
+        "text": "REST"
+      },
+      {
+        "id": "C",
+        "text": "OpenStack"
+      },
+      {
+        "id": "D",
+        "text": "OpFlex"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 271,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "Which purpose does a northbound API serve in a controller-based networking architecture?",
+    "options": [
+      {
+        "id": "A",
+        "text": "reports device errors to a controller"
+      },
+      {
+        "id": "B",
+        "text": "communicates between the controller and the physical network hardware"
+      },
+      {
+        "id": "C",
+        "text": "generates statistics for network hardware and traffic"
+      },
+      {
+        "id": "D",
+        "text": "facilitates communication between the controller and the application"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 272,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "A network administrator enabled port security on a switch interface connected to a printer. What is the next configuration action in order to allow the port to learn the MAC address of the printer and insert it into the table automatically?",
+    "options": [
+      {
+        "id": "A",
+        "text": "implement auto MAC address learning"
+      },
+      {
+        "id": "B",
+        "text": "implement static MAC addressing"
+      },
+      {
+        "id": "C",
+        "text": "enable dynamic MAC address learning"
+      },
+      {
+        "id": "D",
+        "text": "enable sticky MAC addressing"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 273,
+    "domain": "Automation and Programmability",
+    "type": "multiple",
+    "prompt": "What are two benefits of network automation? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "reduced operational costs"
+      },
+      {
+        "id": "B",
+        "text": "faster changes with more reliable results"
+      },
+      {
+        "id": "C",
+        "text": "increased network security"
+      },
+      {
+        "id": "D",
+        "text": "fewer network failures"
+      },
+      {
+        "id": "E",
+        "text": "reduced hardware footprint"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 275,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "A network administrator needs to aggregate 4 ports into a single logical link which must negotiate layer 2 connectivity to ports on another switch. What must be configured when using active mode on both sides of the connection?",
+    "options": [
+      {
+        "id": "A",
+        "text": "LACP"
+      },
+      {
+        "id": "B",
+        "text": "802.1q trunks"
+      },
+      {
+        "id": "C",
+        "text": "LLDP"
+      },
+      {
+        "id": "D",
+        "text": "Cisco vPC"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 276,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "What is a function of Cisco Advanced Malware Protection for a Next-Generation IPS?",
+    "options": [
+      {
+        "id": "A",
+        "text": "authenticating end users"
+      },
+      {
+        "id": "B",
+        "text": "inspecting specific files and file types for malware"
+      },
+      {
+        "id": "C",
+        "text": "URL filtering"
+      },
+      {
+        "id": "D",
+        "text": "authorizing potentially compromised wireless traffic"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 278,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "What is a characteristic of a collapsed-core network topology?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It allows the core and distribution layers to run as a single combined layer."
+      },
+      {
+        "id": "B",
+        "text": "It enables the core and access layers to connect to one logical distribution device over an EtherChannel."
+      },
+      {
+        "id": "C",
+        "text": "It allows wireless devices to connect directly to the core layer, which enables faster data transmission."
+      },
+      {
+        "id": "D",
+        "text": "It enables all workstations in a SOHO environment to connect on a single switch with internet access."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 280,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "Why is a first-hop redundancy protocol implemented?",
+    "options": [
+      {
+        "id": "A",
+        "text": "to enable multiple switches to operate as a single unit"
+      },
+      {
+        "id": "B",
+        "text": "to prevent loops in a network"
+      },
+      {
+        "id": "C",
+        "text": "to protect against default gateway failures"
+      },
+      {
+        "id": "D",
+        "text": "to provide load-sharing for a multilink segment"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 281,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "Which Layer 2 switch function encapsulates packets for different VLANs so that the packets traverse the same port and maintain traffic separation between the VLANs?",
+    "options": [
+      {
+        "id": "A",
+        "text": "VLAN numbering"
+      },
+      {
+        "id": "B",
+        "text": "VLAN DSCP"
+      },
+      {
+        "id": "C",
+        "text": "VLAN marking"
+      },
+      {
+        "id": "D",
+        "text": "VLAN tagging"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 283,
+    "domain": "IP Connectivity",
+    "type": "multiple",
+    "prompt": "What are two purposes of HSRP? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "It provides a mechanism for diskless clients to autoconfigure their IP parameters during boot"
+      },
+      {
+        "id": "B",
+        "text": "It helps hosts entire network to reach remote subnets withouta default gateway."
+      },
+      {
+        "id": "C",
+        "text": "It improves network availability by providing redundant gateways."
+      },
+      {
+        "id": "D",
+        "text": "It passes configuration information to hosts in a TCP/IP network"
+      },
+      {
+        "id": "E",
+        "text": "It groups two or more routers to operate as one virtual router."
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 285,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What describes the functionality of southbound APIs?",
+    "options": [
+      {
+        "id": "A",
+        "text": "They convey information from the controller to the SDN applications."
+      },
+      {
+        "id": "B",
+        "text": "They communicate with the management plane."
+      },
+      {
+        "id": "C",
+        "text": "They enable communication between the controller and the network device."
+      },
+      {
+        "id": "D",
+        "text": "They use HTTP messages to communicate."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 287,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "Which command enables HTTP access to the Cisco WLC?",
+    "options": [
+      {
+        "id": "A",
+        "text": "config network telnet enable"
+      },
+      {
+        "id": "B",
+        "text": "config certificate generate webadmin"
+      },
+      {
+        "id": "C",
+        "text": "config network webmode enable"
+      },
+      {
+        "id": "D",
+        "text": "config network secureweb enable"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 290,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "Which syslog severity level is considered the most severe and results in the system being considered unusable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Emergency"
+      },
+      {
+        "id": "B",
+        "text": "Alert"
+      },
+      {
+        "id": "C",
+        "text": "Error"
+      },
+      {
+        "id": "D",
+        "text": "Critical"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 292,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "Why choose Cisco DNA Center for automated lifecycte management?",
+    "options": [
+      {
+        "id": "A",
+        "text": "to allow SSH access to all nodes in the network"
+      },
+      {
+        "id": "B",
+        "text": "to perform upgrades without service interruption"
+      },
+      {
+        "id": "C",
+        "text": "to provide software redundancy in the network"
+      },
+      {
+        "id": "D",
+        "text": "to provide fast and accurate deployment of patches and updates"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 297,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "A switch is forwarding a frame out of all interfaces except the interface that received the frame. What is the technical term for this process?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Multicast"
+      },
+      {
+        "id": "B",
+        "text": "GDP"
+      },
+      {
+        "id": "C",
+        "text": "Flooding"
+      },
+      {
+        "id": "D",
+        "text": "ARP"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 299,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "A network engineer is configuring a new router at a branch office. The router is connected to an upstream WAN network that allows the branch to communicate with the head office. The central time server with IP address 172.24.54.8 is located behind a firewall at the head office. Which command must the engineer configure so that the software clock of the new router synchronizes with the timeserver?",
+    "options": [
+      {
+        "id": "A",
+        "text": "ntp master 172.24.54.8"
+      },
+      {
+        "id": "B",
+        "text": "ntp peer 172.24.54.8"
+      },
+      {
+        "id": "C",
+        "text": "ntp client 172.24.54.8"
+      },
+      {
+        "id": "D",
+        "text": "ntp server 172.24.54.8"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 300,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What is the RFC 4627 default encoding for JSON text?",
+    "options": [
+      {
+        "id": "A",
+        "text": "GB18030"
+      },
+      {
+        "id": "B",
+        "text": "Hex"
+      },
+      {
+        "id": "C",
+        "text": "UTF-8"
+      },
+      {
+        "id": "D",
+        "text": "UCS-2"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 301,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which solution is appropriate when mitigating password attacks where the attacker was able to sniff the clear-text password of the system administrator?",
+    "options": [
+      {
+        "id": "A",
+        "text": "next-generation firewall to keep stateful packet inspection"
+      },
+      {
+        "id": "B",
+        "text": "ACL to restrict incoming Telnet sessions \"admin\" accounts"
+      },
+      {
+        "id": "C",
+        "text": "IPS with a block list of known attack vectors"
+      },
+      {
+        "id": "D",
+        "text": "multifactor authentication using two separate authentication sources"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 302,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which mechanism allows WPA3 to provide a higher degree of security than its predecessors?",
+    "options": [
+      {
+        "id": "A",
+        "text": "special-character support in preshared keys"
+      },
+      {
+        "id": "B",
+        "text": "certificate-based authentication"
+      },
+      {
+        "id": "C",
+        "text": "automatic device pairing"
+      },
+      {
+        "id": "D",
+        "text": "SAE password-based key exchange"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 303,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "Which protocol does Ansible use to push modules to nodes in a network?",
+    "options": [
+      {
+        "id": "A",
+        "text": "SNMP"
+      },
+      {
+        "id": "B",
+        "text": "Telnet"
+      },
+      {
+        "id": "C",
+        "text": "Kerberos"
+      },
+      {
+        "id": "D",
+        "text": "SSH"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 311,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What is an Ansible inventory?",
+    "options": [
+      {
+        "id": "A",
+        "text": "collection of actions to perform on target devices, expressed in YAML format"
+      },
+      {
+        "id": "B",
+        "text": "file that defines the target devices upon whiCh commands and tasks are executed"
+      },
+      {
+        "id": "C",
+        "text": "device with Ansible installed that manages target devices"
+      },
+      {
+        "id": "D",
+        "text": "unit of Python code to be executed within Ansible"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 312,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "Which protocol is implemented when an organization must verify network performance, troubleshoot issues, and use an agent to communicate between monitoring tools and and devices?",
+    "options": [
+      {
+        "id": "A",
+        "text": "SNMP"
+      },
+      {
+        "id": "B",
+        "text": "NFS"
+      },
+      {
+        "id": "C",
+        "text": "FTP"
+      },
+      {
+        "id": "D",
+        "text": "NTP"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 315,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "What device segregates a network into separate zones that have their own security policies?",
+    "options": [
+      {
+        "id": "A",
+        "text": "firewall"
+      },
+      {
+        "id": "B",
+        "text": "access poin"
+      },
+      {
+        "id": "C",
+        "text": "IPS"
+      },
+      {
+        "id": "D",
+        "text": "Switch"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 318,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What is the advantage of separating the control plane from the data plane within an SDN network?",
+    "options": [
+      {
+        "id": "A",
+        "text": "reduces cost"
+      },
+      {
+        "id": "B",
+        "text": "limits data queries to the control plane"
+      },
+      {
+        "id": "C",
+        "text": "decreases overall network complexity"
+      },
+      {
+        "id": "D",
+        "text": "offloads the creation of virtual machines to the data plane"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 319,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "A router has two static routes to the same destination network under the same OSPF process. How does the router forward packets to the destination if the next- hop devices are different?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The router load-balances traffic over all routes to the destination."
+      },
+      {
+        "id": "B",
+        "text": "The router chooses the next hop with the lowest IP address."
+      },
+      {
+        "id": "C",
+        "text": "The router chooses the next hop with the lowest MAC address."
+      },
+      {
+        "id": "D",
+        "text": "The router chooses the route with the oldest age."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 322,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which IPsec mode encapsulates the entire IP packet?",
+    "options": [
+      {
+        "id": "A",
+        "text": "SSL VPN"
+      },
+      {
+        "id": "B",
+        "text": "transport"
+      },
+      {
+        "id": "C",
+        "text": "Q-in-Q"
+      },
+      {
+        "id": "D",
+        "text": "tunnel"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 325,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "What is the benefit of using FHRP?",
+    "options": [
+      {
+        "id": "A",
+        "text": "higher degree of availability"
+      },
+      {
+        "id": "B",
+        "text": "reduced management overhead on network routers"
+      },
+      {
+        "id": "C",
+        "text": "balancing traffic across multiple gateways in proportion to their loads"
+      },
+      {
+        "id": "D",
+        "text": "reduced ARP traffic on the network"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 331,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "Which protocol should be used to transfer large files on a company intranet that allows TCP 20 and 21 through the firewall?",
+    "options": [
+      {
+        "id": "A",
+        "text": "SMTP"
+      },
+      {
+        "id": "B",
+        "text": "FTP"
+      },
+      {
+        "id": "C",
+        "text": "TFTP"
+      },
+      {
+        "id": "D",
+        "text": "REST API"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 332,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What is the function of a northbound API?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It provides a path between an SDN controller and network applications."
+      },
+      {
+        "id": "B",
+        "text": "It upgrades software and restores files."
+      },
+      {
+        "id": "C",
+        "text": "It supports distributed processing for configuration."
+      },
+      {
+        "id": "D",
+        "text": "It relies on global provisioning and configuration."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 333,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "How does CAPWAP communicate between an access point in local mode and a WLC?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The access point must directly connect to the WLC using a copper cable."
+      },
+      {
+        "id": "B",
+        "text": "The access point has the ability to link to any switch in the network, assuming connectivity to the WLC."
+      },
+      {
+        "id": "C",
+        "text": "The access point must be connected to the same switch as the WLC."
+      },
+      {
+        "id": "D",
+        "text": "The access point must not be connected to the wired network, as it would create a loop."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 335,
+    "domain": "Security Fundamentals",
+    "type": "multiple",
+    "prompt": "Which two protocols are supported on service-port interfaces? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Telnet"
+      },
+      {
+        "id": "B",
+        "text": "TACACS+"
+      },
+      {
+        "id": "C",
+        "text": "SSH"
+      },
+      {
+        "id": "D",
+        "text": "RADIUS"
+      },
+      {
+        "id": "E",
+        "text": "SCP"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 337,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which is a fact related to FTP?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It always operates without user authentication."
+      },
+      {
+        "id": "B",
+        "text": "It uses block numbers to identify and mitigate data-transfer errors."
+      },
+      {
+        "id": "C",
+        "text": "It uses two separate connections for control and data traffic."
+      },
+      {
+        "id": "D",
+        "text": "It relies on the well-known UDP port 69."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 339,
+    "domain": "Network Fundamentals",
+    "type": "multiple",
+    "prompt": "What are two differences between optical-fiber cabling and copper cabling? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "The data can pass through the cladding."
+      },
+      {
+        "id": "B",
+        "text": "Light is transmitted through the core of the fiber."
+      },
+      {
+        "id": "C",
+        "text": "A BNC connector is used for fiber connections."
+      },
+      {
+        "id": "D",
+        "text": "Fiber connects to physical interfaces using RJ-45 connections."
+      },
+      {
+        "id": "E",
+        "text": "The glass core component is encased in a cladding."
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 342,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "What is a characteristic of a SOHO network?",
+    "options": [
+      {
+        "id": "A",
+        "text": "connects each switch to every other switch in the network"
+      },
+      {
+        "id": "B",
+        "text": "provides high throughput access for 1000 or more users"
+      },
+      {
+        "id": "C",
+        "text": "enables multiple users to share a single broadband connection"
+      },
+      {
+        "id": "D",
+        "text": "includes at least three tiers of devices to provide load balancing and redundancy"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 344,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "Which SDN plane forwards user-generated traffic?",
+    "options": [
+      {
+        "id": "A",
+        "text": "control plane"
+      },
+      {
+        "id": "B",
+        "text": "management plane"
+      },
+      {
+        "id": "C",
+        "text": "data plane"
+      },
+      {
+        "id": "D",
+        "text": "policy plane"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  }
+]

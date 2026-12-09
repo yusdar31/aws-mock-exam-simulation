@@ -1,0 +1,1102 @@
+[
+  {
+    "pdfQuestionNumber": 74,
+    "domain": "Automation and Programmability",
+    "type": "multiple",
+    "prompt": "Which two values or settings must be entered when configuring a new WLAN in the Cisco Wireless LAN Controller GUI? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "management interface settings"
+      },
+      {
+        "id": "B",
+        "text": "QoS settings"
+      },
+      {
+        "id": "C",
+        "text": "SSID"
+      },
+      {
+        "id": "D",
+        "text": "profile name"
+      },
+      {
+        "id": "E",
+        "text": "IP address of one or more access points"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 76,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "Which IPsec transport mode encrypts the IP header and the payload?",
+    "options": [
+      {
+        "id": "A",
+        "text": "pipe"
+      },
+      {
+        "id": "B",
+        "text": "transport"
+      },
+      {
+        "id": "C",
+        "text": "tunnel"
+      },
+      {
+        "id": "D",
+        "text": "control"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 77,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "What does a switch use to build its MAC address table?",
+    "options": [
+      {
+        "id": "A",
+        "text": "VTP"
+      },
+      {
+        "id": "B",
+        "text": "ingress traffic"
+      },
+      {
+        "id": "C",
+        "text": "egress traffic"
+      },
+      {
+        "id": "D",
+        "text": "DTP"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 80,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "To improve corporate security, an organization is planning to implement badge authentication to limit access to the data center. Which element of a security program is being deployed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "user awareness"
+      },
+      {
+        "id": "B",
+        "text": "vulnerability verification"
+      },
+      {
+        "id": "C",
+        "text": "user training"
+      },
+      {
+        "id": "D",
+        "text": "physical access control"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 81,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "What must be considered before deploying virtual machines?",
+    "options": [
+      {
+        "id": "A",
+        "text": "whether to leverage VSM to map multiple virtual processors to two or more virtual machines"
+      },
+      {
+        "id": "B",
+        "text": "resource limitations, such as the number of CPU cores and the amount of memory"
+      },
+      {
+        "id": "C",
+        "text": "support for physical peripherals, such as monitors, keyboards, and mice"
+      },
+      {
+        "id": "D",
+        "text": "location of the virtual machines within the data center environment"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 82,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "A network engineer must configure the router R1 GigabitEthernet1/1 interface to connect to the router R2 GigabitEthernet1/1 interface. For the configuration to be applied, the engineer must compress the address 2001:0db8:0000:0000:0500:000a:400F:583B. Which command must be issued on the interface?",
+    "options": [
+      {
+        "id": "A",
+        "text": "ipv6 address 2001:db8:0::500:a:4F:583B"
+      },
+      {
+        "id": "B",
+        "text": "ipv6 address 2001:0db8::5:a:4F:583B"
+      },
+      {
+        "id": "C",
+        "text": "ipv6 address 2001::db8:0000::500:a:400F:583B"
+      },
+      {
+        "id": "D",
+        "text": "ipv6 address 2001:db8::500:a:400F:583B"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 84,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "What is a reason why an administrator would choose to implement an automated network management approach?",
+    "options": [
+      {
+        "id": "A",
+        "text": "limit recurrent management costs"
+      },
+      {
+        "id": "B",
+        "text": "enable \"box by box\" configuration and deployment"
+      },
+      {
+        "id": "C",
+        "text": "reduce inconsistencies in the network configuration."
+      },
+      {
+        "id": "D",
+        "text": "decipher simple password policies."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 86,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "What is a requirement for nonoverlapping Wi-Fi channels?",
+    "options": [
+      {
+        "id": "A",
+        "text": "discontinuous frequency ranges"
+      },
+      {
+        "id": "B",
+        "text": "unique SSIDs"
+      },
+      {
+        "id": "C",
+        "text": "different transmission speeds"
+      },
+      {
+        "id": "D",
+        "text": "different security settings"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 88,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "Which protocol uses the SSL?",
+    "options": [
+      {
+        "id": "A",
+        "text": "HTTPS"
+      },
+      {
+        "id": "B",
+        "text": "Telnet"
+      },
+      {
+        "id": "C",
+        "text": "SSH"
+      },
+      {
+        "id": "D",
+        "text": "HTTP"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 92,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "In QoS, which prioritization method is appropriate for interactive voice and video?",
+    "options": [
+      {
+        "id": "A",
+        "text": "traffic policing"
+      },
+      {
+        "id": "B",
+        "text": "round-robin scheduling"
+      },
+      {
+        "id": "C",
+        "text": "low-latency queuing"
+      },
+      {
+        "id": "D",
+        "text": "expedited forwarding"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 95,
+    "domain": "Security Fundamentals",
+    "type": "multiple",
+    "prompt": "Which two conditions must be met before SSH operates normally on a Cisco IOS switch? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "The switch must be running a k9 (crypto) IOS image."
+      },
+      {
+        "id": "B",
+        "text": "IP routing must be enabled on the switch."
+      },
+      {
+        "id": "C",
+        "text": "A console password must be configured on the switch."
+      },
+      {
+        "id": "D",
+        "text": "The ip domain-name command must be configured on the switch."
+      },
+      {
+        "id": "E",
+        "text": "Telnet must be disabled on the switch."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 96,
+    "domain": "Security Fundamentals",
+    "type": "multiple",
+    "prompt": "A network engineer is replacing the switches that belong to a managed-services client with new Cisco Catalyst switches. The new switches will be configured for updated security standards, including replacing Telnet services with encrypted connections and doubling the modulus size from 1024. Which two commands must the engineer configure on the new switches? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "transport input ssh"
+      },
+      {
+        "id": "B",
+        "text": "crypto key generate rsa general-keys modulus 1024"
+      },
+      {
+        "id": "C",
+        "text": "crypto key generate rsa usage-keys"
+      },
+      {
+        "id": "D",
+        "text": "crypto key generate rsa modulus 2048"
+      },
+      {
+        "id": "E",
+        "text": "transport input all"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 98,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "How does HSRP provide first hop redundancy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It uses a shared virtual MAC and a virtual IP address to a group of routers that serve as the default gateway for hosts on a LAN"
+      },
+      {
+        "id": "B",
+        "text": "It load-balances Layer 2 traffic along the path by flooding traffic out all interfaces configured with the same VLAN."
+      },
+      {
+        "id": "C",
+        "text": "It load-balances traffic by assigning the same metric value to more than one route to the same destination in the IP routing table."
+      },
+      {
+        "id": "D",
+        "text": "It forwards multiple packets to the same destination over different routed links in the data path."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 99,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "What is a benefit for external users who consume public cloud resources?",
+    "options": [
+      {
+        "id": "A",
+        "text": "all hosted on physical servers"
+      },
+      {
+        "id": "B",
+        "text": "accessed over the Internet"
+      },
+      {
+        "id": "C",
+        "text": "located in the same data center as the users"
+      },
+      {
+        "id": "D",
+        "text": "implemented over a dedicated WAN"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 100,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "Which unified access point mode continues to serve wireless clients after losing connectivity to the Cisco Wireless LAN Controller?",
+    "options": [
+      {
+        "id": "A",
+        "text": "flexconnect"
+      },
+      {
+        "id": "B",
+        "text": "sniffer"
+      },
+      {
+        "id": "C",
+        "text": "local"
+      },
+      {
+        "id": "D",
+        "text": "mesh"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 102,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "What is the maximum bandwidth of a T1 point-to-point connection?",
+    "options": [
+      {
+        "id": "A",
+        "text": "43.7 Mbps"
+      },
+      {
+        "id": "B",
+        "text": "1.544 Mbps"
+      },
+      {
+        "id": "C",
+        "text": "2.048 Mbps"
+      },
+      {
+        "id": "D",
+        "text": "34.368 Mbps"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 104,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "A network engineer must migrate a router loopback interface to the IPv6 address space. If the current IPv4 address of the interface is 10.54.73.1/32, and the engineer configures IPv6 address 0:0:0:0:0.ffff:a00:0000, which prefix length must be used?",
+    "options": [
+      {
+        "id": "A",
+        "text": "/128"
+      },
+      {
+        "id": "B",
+        "text": "/64"
+      },
+      {
+        "id": "C",
+        "text": "/96"
+      },
+      {
+        "id": "D",
+        "text": "/124"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 105,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "Which value is the unique identifier that an access point used to establish and maintain wireless connectivity to wireless network devices?",
+    "options": [
+      {
+        "id": "A",
+        "text": "RFID"
+      },
+      {
+        "id": "B",
+        "text": "SSID"
+      },
+      {
+        "id": "C",
+        "text": "VLAN ID"
+      },
+      {
+        "id": "D",
+        "text": "WLAN ID"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 107,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "An engineer configured an OSPF neighbor as a designated router. Which state verifies the designated router is in the proper mode?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2-way"
+      },
+      {
+        "id": "B",
+        "text": "Init"
+      },
+      {
+        "id": "C",
+        "text": "Full"
+      },
+      {
+        "id": "D",
+        "text": "Exchange"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 108,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "An organization secures its network with multi-factor authentication using an authenticator app on employee smartphones. How is the application secured in the case of a user's smartphone being lost or stolen?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The application verifies that the user is in a specific location before it provides the second factor."
+      },
+      {
+        "id": "B",
+        "text": "The application requires the user to enter a PIN before it provides the second factor."
+      },
+      {
+        "id": "C",
+        "text": "The application requires an administrator password to reactivate after a configured interval."
+      },
+      {
+        "id": "D",
+        "text": "The application challenges a user by requiring an administrator password to reactivate when the smartphone is rebooted."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 109,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "A packet from a company's branch office is destined to host 172.31.0.1 at headquarters. The sending router has three possible matches in its routing table for the packet prefixes 172.31.0.0/16,172.31.0.0/24, and 172.31.0.0/25. How does the router handle the packet?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It sends the traffic via prefix 172.31.0.0/25."
+      },
+      {
+        "id": "B",
+        "text": "It sends the traffic via the default gateway 0.0.0.0/0."
+      },
+      {
+        "id": "C",
+        "text": "It sends the traffic via prefix 172.31.0.0/24."
+      },
+      {
+        "id": "D",
+        "text": "It sends the traffic via prefix 172.31.0.0/16."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 110,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What configuration management mechanism uses TCP port 22 by default when communicating with managed nodes?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Python"
+      },
+      {
+        "id": "B",
+        "text": "Ansible"
+      },
+      {
+        "id": "C",
+        "text": "Chef"
+      },
+      {
+        "id": "D",
+        "text": "Puppet"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 111,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "How do servers connect to the network in a virtual environment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "a cable connected to a physical switch onthe network"
+      },
+      {
+        "id": "B",
+        "text": "a virtual switch that links to an access point that is physically connected to the network"
+      },
+      {
+        "id": "C",
+        "text": "wireless to an access point that is physically connected to the network"
+      },
+      {
+        "id": "D",
+        "text": "a software switch on a hypervisor that is physically connected to the network"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 113,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "A Cisco engineer notices that two OSPF neighbors are connected using a crossover Ethernet cable. The neighbors are taking too long to become fully adjacent. Which command must be issued under the interface configuration on each router to reduce the time required for the adjacency to reach the FULL state?",
+    "options": [
+      {
+        "id": "A",
+        "text": "ip ospf dead-interval 40"
+      },
+      {
+        "id": "B",
+        "text": "ip ospf priority 0"
+      },
+      {
+        "id": "C",
+        "text": "ip ospf network broadcast"
+      },
+      {
+        "id": "D",
+        "text": "ip ospf network point-to-point"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 114,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "Which API is used in controller-based architectures to interact with edge devices?",
+    "options": [
+      {
+        "id": "A",
+        "text": "underlay"
+      },
+      {
+        "id": "B",
+        "text": "southbound"
+      },
+      {
+        "id": "C",
+        "text": "nonhbound"
+      },
+      {
+        "id": "D",
+        "text": "overlay"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 117,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "A DHCP pool has been created with the name CONTROL. The pool uses the next to last usable IP address as the default gateway for the DHCP clients. The server is located at 172.16.32.15. What is the next step in the process for clients on the 192.168.52.0/24 subnet to reach the DHCP server?",
+    "options": [
+      {
+        "id": "A",
+        "text": "ip helper-address 172.16.32.15"
+      },
+      {
+        "id": "B",
+        "text": "ip default-network 192.168.52.253"
+      },
+      {
+        "id": "C",
+        "text": "ip forward-protocol udp 137"
+      },
+      {
+        "id": "D",
+        "text": "ip default-gateway 192.168.52.253"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 118,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "An engineer must update the configuration on two PCs in two different subnets to communicate locally with each other. One PC is configured with IP address 192.168.25.128/25 and the other with 192.168.25.100/25. Which network mask must the engineer configure on both PCs to enable the communication?",
+    "options": [
+      {
+        "id": "A",
+        "text": "255.255.255.224"
+      },
+      {
+        "id": "B",
+        "text": "255.255.255.248"
+      },
+      {
+        "id": "C",
+        "text": "255.255.255.252"
+      },
+      {
+        "id": "D",
+        "text": "255.255.255.0"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 119,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "Which technology allows for multiple operating systems to be run on a single host computer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "virtual device contexts"
+      },
+      {
+        "id": "B",
+        "text": "network port ID virtualization"
+      },
+      {
+        "id": "C",
+        "text": "server virtualization"
+      },
+      {
+        "id": "D",
+        "text": "virtual routing and forwarding"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 120,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "How do traditional campus device management and Cisco DNA Center device management differ in regards to deployment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cisco DNA Center device management can deploy a network more quickly than traditional campus device management."
+      },
+      {
+        "id": "B",
+        "text": "Cisco DNA Center device management can be implemented at a lower cost than most traditional campus device management options."
+      },
+      {
+        "id": "C",
+        "text": "Traditional campus device management allows a network to scale more quickly than with Cisco DNA Center device management."
+      },
+      {
+        "id": "D",
+        "text": "Traditional campus device management schemes can typically deploy patches and updates more quickly than Cisco DNA Center device management."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 121,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "Which type of address is shared by routers in a HSRP implementation and used by hosts on the subnet as their default gateway address?",
+    "options": [
+      {
+        "id": "A",
+        "text": "multicast address"
+      },
+      {
+        "id": "B",
+        "text": "Ioopback IP address"
+      },
+      {
+        "id": "C",
+        "text": "virtual IP address"
+      },
+      {
+        "id": "D",
+        "text": "broadcast address"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 122,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "What event has occurred if a router sends a notice level message to a syslog server?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An interface line has changed status."
+      },
+      {
+        "id": "B",
+        "text": "An ICMP connection has been built."
+      },
+      {
+        "id": "C",
+        "text": "A certificate has expired."
+      },
+      {
+        "id": "D",
+        "text": "A TCP connection has been torn down."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 123,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What is an expected outcome when network management automation is deployed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Custom applications are needed to configure network devices."
+      },
+      {
+        "id": "B",
+        "text": "Software upgrades are performed from a central controller."
+      },
+      {
+        "id": "C",
+        "text": "A distributed management plane must be used."
+      },
+      {
+        "id": "D",
+        "text": "Complexity increases when new device configurations are added."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 124,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which selections must be used on the WLC when implementing a RADIUS server for wireless authentication?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Client Exclusion and SSH"
+      },
+      {
+        "id": "B",
+        "text": "802.1X and the MAC address of the server"
+      },
+      {
+        "id": "C",
+        "text": "Network Access Control State and SSH"
+      },
+      {
+        "id": "D",
+        "text": "AAA Override and the IP address of the server"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 125,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "What is one reason to configure a trunk port that connects to a WLC distribution port?",
+    "options": [
+      {
+        "id": "A",
+        "text": "allow multiple VLANs to be used in the data path"
+      },
+      {
+        "id": "B",
+        "text": "permit multiple VLANs to provide out-of-band management"
+      },
+      {
+        "id": "C",
+        "text": "eliminate redundancy with a link failure in the data path"
+      },
+      {
+        "id": "D",
+        "text": "provide redundancy in the event of a link failure for out-of-band management"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 126,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "Which QoS feature drops traffic that exceeds the committed access rate?",
+    "options": [
+      {
+        "id": "A",
+        "text": "FIFO"
+      },
+      {
+        "id": "B",
+        "text": "Weighted fair queuing"
+      },
+      {
+        "id": "C",
+        "text": "policing"
+      },
+      {
+        "id": "D",
+        "text": "shaping"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 127,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "What mechanism carries multicast traffic between remote sites and supports encryption?",
+    "options": [
+      {
+        "id": "A",
+        "text": "IPsec over ISATAP"
+      },
+      {
+        "id": "B",
+        "text": "GRE"
+      },
+      {
+        "id": "C",
+        "text": "GRE over IPsec"
+      },
+      {
+        "id": "D",
+        "text": "ISATAP"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 129,
+    "domain": "Network Fundamentals",
+    "type": "multiple",
+    "prompt": "What are two characteristics of a small office /home office connection environment? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "It supports between 50 and 100 users."
+      },
+      {
+        "id": "B",
+        "text": "It requires 10Gb ports on all uplinks."
+      },
+      {
+        "id": "C",
+        "text": "It requires a core, distribution, and access layer architecture."
+      },
+      {
+        "id": "D",
+        "text": "A router port connects to a broadband connection."
+      },
+      {
+        "id": "E",
+        "text": "It supports between 1 and 50 users."
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 130,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What provides connection redundancy, increased bandwidth, and load sharing between a wireless LAN controller and a Layer 2 switch?",
+    "options": [
+      {
+        "id": "A",
+        "text": "VLAN trunking"
+      },
+      {
+        "id": "B",
+        "text": "tunneling"
+      },
+      {
+        "id": "C",
+        "text": "first hop redundancy"
+      },
+      {
+        "id": "D",
+        "text": "link aggregation"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 131,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "How do AAA operations compare regarding user identification, user services, and access control?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Authorization Identifies users, and authentication provides access control."
+      },
+      {
+        "id": "B",
+        "text": "Accounting tracks user services, and authentication provides access control."
+      },
+      {
+        "id": "C",
+        "text": "Authentication identifies users, and accounting tracks user services."
+      },
+      {
+        "id": "D",
+        "text": "Authorization provides access control, and authentication tracks user services."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 133,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "A network engineer must create a diagram of a multivendor network. Which command must be configured on the Cisco devices so that the topology of the network can be mapped?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Device(config)# lldp run"
+      },
+      {
+        "id": "B",
+        "text": "Device(config)# flow-sampler-map topology"
+      },
+      {
+        "id": "C",
+        "text": "Device(config)# cdp run"
+      },
+      {
+        "id": "D",
+        "text": "Device(config-if)# cdp enable"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  }
+]

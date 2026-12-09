@@ -253,6 +253,26 @@ fs.writeFileSync(
 );
 console.log(`gcp-ace-en: ${aceEn.length} curated`);
 
+const ccnaId = JSON.parse(
+  fs.readFileSync("scripts/curated/ccna-id.json", "utf8"),
+);
+banks["ccna-id"] = ccnaId;
+fs.writeFileSync(
+  "src/data/banks/ccna-id.json",
+  JSON.stringify(banks["ccna-id"]),
+);
+console.log(`ccna-id: ${ccnaId.length} curated`);
+
+const ccnaEn = JSON.parse(
+  fs.readFileSync("scripts/curated/ccna-en.json", "utf8"),
+);
+banks["ccna-en"] = ccnaEn;
+fs.writeFileSync(
+  "src/data/banks/ccna-en.json",
+  JSON.stringify(banks["ccna-en"]),
+);
+console.log(`ccna-en: ${ccnaEn.length} curated`);
+
 fs.writeFileSync(
   "src/data/banks/manifest.json",
   JSON.stringify(

@@ -1140,7 +1140,7 @@
       },
       {
         "id": "C",
-        "text": "SSlD"
+        "text": "SSID"
       },
       {
         "id": "D",
@@ -1664,7 +1664,7 @@
       },
       {
         "id": "B",
-        "text": "The application requires the user to enter a PlN before it provides the second factor."
+        "text": "The application requires the user to enter a PIN before it provides the second factor."
       },
       {
         "id": "C",
@@ -2535,7 +2535,7 @@
     "pdfQuestionNumber": 152,
     "domain": "Automation and Programmability",
     "type": "multiple",
-    "prompt": "Which two HTTP methods are suitable for actions performed by REST-based APls? (Choose two.)",
+    "prompt": "Which two HTTP methods are suitable for actions performed by REST-based APIs? (Choose two.)",
     "options": [
       {
         "id": "A",
@@ -3446,7 +3446,7 @@
     "pdfQuestionNumber": 198,
     "domain": "Automation and Programmability",
     "type": "single",
-    "prompt": "Which set of methods is supported with the REST APl?",
+    "prompt": "Which set of methods is supported with the REST API?",
     "options": [
       {
         "id": "A",
@@ -3498,33 +3498,6 @@
     ],
     "correctAnswers": [
       "C",
-      "D"
-    ]
-  },
-  {
-    "pdfQuestionNumber": 202,
-    "domain": "Network Access",
-    "type": "single",
-    "prompt": "Which access point type must be used?",
-    "options": [
-      {
-        "id": "A",
-        "text": "autonomous"
-      },
-      {
-        "id": "B",
-        "text": "cloud-based"
-      },
-      {
-        "id": "C",
-        "text": "mesh"
-      },
-      {
-        "id": "D",
-        "text": "lightweight"
-      }
-    ],
-    "correctAnswers": [
       "D"
     ]
   },
@@ -4273,38 +4246,6 @@
     ]
   },
   {
-    "pdfQuestionNumber": 248,
-    "domain": "Security Fundamentals",
-    "type": "multiple",
-    "prompt": "Which two commands must be configured to complete this task? (Choose two.)",
-    "options": [
-      {
-        "id": "A",
-        "text": "SW(config-if)#switchport port-security violation shutdown"
-      },
-      {
-        "id": "B",
-        "text": "SW(config-if)#switchport port-security mac-address 0010.XXXX.XXXX"
-      },
-      {
-        "id": "C",
-        "text": "SW(config-if)#switchport port-security maximum 2"
-      },
-      {
-        "id": "D",
-        "text": "SW(config-if)#switchport port-security mac-address sticky"
-      },
-      {
-        "id": "E",
-        "text": "SW(config-if)#switchport port-security violation restrict"
-      }
-    ],
-    "correctAnswers": [
-      "D",
-      "E"
-    ]
-  },
-  {
     "pdfQuestionNumber": 249,
     "domain": "Automation and Programmability",
     "type": "single",
@@ -4922,7 +4863,7 @@
     "pdfQuestionNumber": 285,
     "domain": "Automation and Programmability",
     "type": "single",
-    "prompt": "What describes the functionality of southbound APls?",
+    "prompt": "What describes the functionality of southbound APIs?",
     "options": [
       {
         "id": "A",
@@ -5375,33 +5316,6 @@
     ],
     "correctAnswers": [
       "A"
-    ]
-  },
-  {
-    "pdfQuestionNumber": 326,
-    "domain": "IP Connectivity",
-    "type": "single",
-    "prompt": "Which configuration parameter is preventing host C from reaching the internet?",
-    "options": [
-      {
-        "id": "A",
-        "text": "automatic DNS"
-      },
-      {
-        "id": "B",
-        "text": "default gateway"
-      },
-      {
-        "id": "C",
-        "text": "IP network mask"
-      },
-      {
-        "id": "D",
-        "text": "IP address assignment"
-      }
-    ],
-    "correctAnswers": [
-      "B"
     ]
   },
   {

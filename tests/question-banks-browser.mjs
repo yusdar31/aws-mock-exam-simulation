@@ -99,7 +99,7 @@ try {
   await expect(
     page.getByRole("heading", { name: "Bank soal", exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".bank-card")).toHaveCount(6);
+  await expect(page.locator(".bank-card")).toHaveCount(8);
   await expect(page.locator('.app-header a[href="#banks"]')).toHaveAttribute(
     "aria-current",
     "page",

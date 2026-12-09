@@ -7,6 +7,8 @@ const loaders = {
   "saa-en": () => import("../data/banks/saa-en.json"),
   "gcp-ace-id": () => import("../data/banks/gcp-ace-id.json"),
   "gcp-ace-en": () => import("../data/banks/gcp-ace-en.json"),
+  "ccna-id": () => import("../data/banks/ccna-id.json"),
+  "ccna-en": () => import("../data/banks/ccna-en.json"),
 };
 export function loadBank(
   examType: ExamType,

@@ -4,9 +4,11 @@ import saaId from "../../src/data/banks/saa-id.json" with { type: "json" };
 import saaEn from "../../src/data/banks/saa-en.json" with { type: "json" };
 import aceId from "../../src/data/banks/gcp-ace-id.json" with { type: "json" };
 import aceEn from "../../src/data/banks/gcp-ace-en.json" with { type: "json" };
+import ccnaId from "../../src/data/banks/ccna-id.json" with { type: "json" };
+import ccnaEn from "../../src/data/banks/ccna-en.json" with { type: "json" };
 import catalog from "../../src/data/certifications.json" with { type: "json" };
 import {handleReports} from '../../server/reportGateway.js';
-const published = [...ccpId, ...ccpEn, ...saaId, ...saaEn, ...aceId, ...aceEn].filter(
+const published = [...ccpId, ...ccpEn, ...saaId, ...saaEn, ...aceId, ...aceEn, ...ccnaId, ...ccnaEn].filter(
   (question) => question.status === "approved",
 );
 export default async function handler(request, response) {

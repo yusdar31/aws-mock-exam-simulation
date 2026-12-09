@@ -91,13 +91,17 @@ export function questionIssues(q) {
     !(
       q.examType === "gcp-ace"
         ? /^https:\/\/(cloud\.google\.com|docs\.cloud\.google\.com)\//
-        : /^https:\/\/(docs\.aws\.amazon\.com|aws\.amazon\.com)\//
+        : q.examType === "ccna"
+          ? /^https:\/\/(www\.cisco\.com|cisco\.com)\//
+          : /^https:\/\/(docs\.aws\.amazon\.com|aws\.amazon\.com)\//
     ).test(q.sourceUrl)
   )
     issues.push(
       q.examType === "gcp-ace"
         ? "missing_google_reference"
-        : "missing_aws_reference",
+        : q.examType === "ccna"
+          ? "missing_cisco_reference"
+          : "missing_aws_reference",
     );
   if (
     !/^\d{4}-\d{2}-\d{2}$/.test(q.verifiedAt) ||

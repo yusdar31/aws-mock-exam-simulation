@@ -217,6 +217,7 @@ export default function Coach({
                   <option value="ccp">CCP</option>
                   <option value="gcp-ace">Google Cloud ACE</option>
                   <option value="saa">SAA</option>
+                  <option value="ccna">Cisco CCNA 200-301</option>
                 </select>
               </label>
               <label>

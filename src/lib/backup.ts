@@ -22,7 +22,7 @@ export async function restoreAttempts(input: unknown, userId: string) {
       (a.session
         ? !isSession(a.session)
         : !(
-            ["ccp", "saa", "gcp-ace"].includes(a.examType) &&
+            ["ccp", "saa", "gcp-ace", "ccna"].includes(a.examType) &&
             ["id", "en"].includes(a.lang) &&
             ["practice", "simulation"].includes(a.mode) &&
             Number.isInteger(a.score) &&

@@ -208,6 +208,7 @@ export default function QuestionBanks({
                 <option value="all">{t("Semua penyedia")}</option>
                 <option value="AWS">AWS</option>
                 <option value="Google Cloud">Google Cloud</option>
+                <option value="Cisco">Cisco</option>
               </select>
             </label>
             <label>

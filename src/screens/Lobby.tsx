@@ -475,7 +475,11 @@ export default function Lobby({
                 ? t(
                     "Bank latihan GCP ACE, bukan soal resmi atau representasi ujian Google Cloud.",
                   )
-                : t("Target ini bukan skor kelulusan resmi AWS.")}
+                : config.examType === "ccna"
+                  ? t(
+                      "Bank latihan CCNA 200-301, bukan soal resmi atau representasi ujian Cisco.",
+                    )
+                  : t("Target ini bukan skor kelulusan resmi AWS.")}
             </small>
             {bankNotice && (
               <div className="bank-status">

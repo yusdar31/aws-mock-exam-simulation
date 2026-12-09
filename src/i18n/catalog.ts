@@ -123,6 +123,10 @@ export const messages: Record<string, string> = {
   "Beberapa jawaban": "Multiple answers",
   "Konfigurasi, implementasi, operasi, dan keamanan Google Cloud.":
     "Google Cloud environment setup, deployment, operations, and security.",
+  "Konfigurasi, switching, routing, layanan IP, keamanan, dan otomasi jaringan Cisco.":
+    "Cisco network configuration, switching, routing, IP services, security, and automation.",
+  "Bank latihan CCNA 200-301, bukan soal resmi atau representasi ujian Cisco.":
+    "CCNA 200-301 practice bank, not official Cisco exam questions or representation.",
   "Semua bahasa": "All languages",
   "Semua domain": "All domains",
   "Semua penyedia": "All providers",
@@ -530,6 +534,12 @@ const indonesianOverrides: Record<string, string> = {
   "Resilient Architectures": "Arsitektur Tangguh",
   "High-Performing Architectures": "Arsitektur Berkinerja Tinggi",
   "Cost-Optimized Architectures": "Arsitektur Hemat Biaya",
+  "Network Fundamentals": "Dasar Jaringan",
+  "Network Access": "Akses Jaringan",
+  "IP Connectivity": "Konektivitas IP",
+  "IP Services": "Layanan IP",
+  "Security Fundamentals": "Dasar Keamanan",
+  "Automation and Programmability": "Otomasi & Pemrograman",
 };
 
 export function readLanguage(storage?: Pick<Storage, "getItem">): Language {

@@ -1,0 +1,989 @@
+[
+  {
+    "pdfQuestionNumber": 346,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "Which WLC interface provides out-of-band management in the Cisco Unified Wireless Network Architecture?",
+    "options": [
+      {
+        "id": "A",
+        "text": "AP-Manager"
+      },
+      {
+        "id": "B",
+        "text": "virtual"
+      },
+      {
+        "id": "C",
+        "text": "service port"
+      },
+      {
+        "id": "D",
+        "text": "Dynamic"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 348,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "Which functionality is provided by the console connection on a Cisco WLC?",
+    "options": [
+      {
+        "id": "A",
+        "text": "unencrypted in-band connectivity for file transfers"
+      },
+      {
+        "id": "B",
+        "text": "out-of-band management"
+      },
+      {
+        "id": "C",
+        "text": "secure in-band connectivity for device administration"
+      },
+      {
+        "id": "D",
+        "text": "HTTP-based GUI connectivity"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 350,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which enhancements were implemented as part of WPA3?",
+    "options": [
+      {
+        "id": "A",
+        "text": "forward secrecy and SAE in personal mode for secure initial key exchange"
+      },
+      {
+        "id": "B",
+        "text": "AES-64 in personal mode and AES-128 in enterprise mode"
+      },
+      {
+        "id": "C",
+        "text": "TKIP encryption improving WEP and per-packet keying"
+      },
+      {
+        "id": "D",
+        "text": "802.1x authentication and AES-128 encryption"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 352,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which enhancement is implemented in WPA3?",
+    "options": [
+      {
+        "id": "A",
+        "text": "protects against brute force attacks"
+      },
+      {
+        "id": "B",
+        "text": "applies 802.1x authentication"
+      },
+      {
+        "id": "C",
+        "text": "employs PKI to identify access points"
+      },
+      {
+        "id": "D",
+        "text": "uses TKIP"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 355,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "What is an appropriate use for private IPv4 addressing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "on hosts that communicates only with other internal hosts"
+      },
+      {
+        "id": "B",
+        "text": "on the public-facing interface ofa firewall"
+      },
+      {
+        "id": "C",
+        "text": "on internal hosts that stream data solely to external rescurces"
+      },
+      {
+        "id": "D",
+        "text": "to allow hosts inside to communicate in both directions with hosts outside the organization"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 356,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which authentication method requires the user to provide a physical attribute to authenticate successfully?",
+    "options": [
+      {
+        "id": "A",
+        "text": "multifactor"
+      },
+      {
+        "id": "B",
+        "text": "biometric"
+      },
+      {
+        "id": "C",
+        "text": "password"
+      },
+      {
+        "id": "D",
+        "text": "certificate"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 357,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "What is a reason to implement IPv4 private addressing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reduce the size of the forwarding table on network routers."
+      },
+      {
+        "id": "B",
+        "text": "Reduce the risk of a network security breath."
+      },
+      {
+        "id": "C",
+        "text": "Comply with PCI regulations."
+      },
+      {
+        "id": "D",
+        "text": "Comply with local law."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 360,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which function generally performed by a traditional network device is replaced by a software-defined controller?",
+    "options": [
+      {
+        "id": "A",
+        "text": "changing the source or destination address during NAT operations"
+      },
+      {
+        "id": "B",
+        "text": "building route tables and updating the forwarding table"
+      },
+      {
+        "id": "C",
+        "text": "encapsulation and decapsulation of packets in a data-link frame"
+      },
+      {
+        "id": "D",
+        "text": "encryption and decryption for VPN link processing"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 363,
+    "domain": "Security Fundamentals",
+    "type": "multiple",
+    "prompt": "While examining excessive traffic on the network, it is noted that all incoming packets on an interface appear to be allowed even though an IPv4 ACL is applied to the interface. Which two misconfigurations cause this behavior? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "A matching permit statement is too broadly defined."
+      },
+      {
+        "id": "B",
+        "text": "A matching permit statement is too high in the access list."
+      },
+      {
+        "id": "C",
+        "text": "The packets fail to match any permit statement."
+      },
+      {
+        "id": "D",
+        "text": "The ACL is empty."
+      },
+      {
+        "id": "E",
+        "text": "A matching deny statement is too high in the access list."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 364,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "What is a purpose of traffic shaping?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It provides best-effort service."
+      },
+      {
+        "id": "B",
+        "text": "It enables dynamic flow identification."
+      },
+      {
+        "id": "C",
+        "text": "It limits bandwidth usage."
+      },
+      {
+        "id": "D",
+        "text": "It enables policy-based routing."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 368,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "Which interface is used for out-of-band management on a WLC?",
+    "options": [
+      {
+        "id": "A",
+        "text": "dynamic"
+      },
+      {
+        "id": "B",
+        "text": "service port"
+      },
+      {
+        "id": "C",
+        "text": "Virtual"
+      },
+      {
+        "id": "D",
+        "text": "Management"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 370,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which cipher is supported for wireless encryption only with the WPA2 standard?",
+    "options": [
+      {
+        "id": "A",
+        "text": "AES256"
+      },
+      {
+        "id": "B",
+        "text": "RC4"
+      },
+      {
+        "id": "C",
+        "text": "SHA"
+      },
+      {
+        "id": "D",
+        "text": "AES"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 375,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "Which 802.11 frame type is indicated by a probe response after a client sends a probe request?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Action"
+      },
+      {
+        "id": "B",
+        "text": "Management"
+      },
+      {
+        "id": "C",
+        "text": "Control"
+      },
+      {
+        "id": "D",
+        "text": "Data"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 377,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What is the function of a controller in controller-based networking?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It is a pair of core routers that maintain all routing decisions for a campus."
+      },
+      {
+        "id": "B",
+        "text": "It centralizes the data plane for the network."
+      },
+      {
+        "id": "C",
+        "text": "It serves as the centralized management point of an SDN architecture."
+      },
+      {
+        "id": "D",
+        "text": "It is the card on a core router that maintains all routing decisions for a campus."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 380,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "A client experiences slow throughput from a server that is directly connected to the core switch in a data center. A network engineer finds minimal latency on connections to the server, but data transfers are unreliable, and the output of the show interfaces counters errors command shows a high FCS-Err count on the interface that is connected to the server. What is the cause of the throughput issue?",
+    "options": [
+      {
+        "id": "A",
+        "text": "high bandwidth usage"
+      },
+      {
+        "id": "B",
+        "text": "a physical cable fault"
+      },
+      {
+        "id": "C",
+        "text": "a cable that is too long"
+      },
+      {
+        "id": "D",
+        "text": "a speed mismatch"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 381,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "Which Rapid PVST+ port state does a port operate in without receiving BPDUs from neighbors or updating the address database?",
+    "options": [
+      {
+        "id": "A",
+        "text": "blocking"
+      },
+      {
+        "id": "B",
+        "text": "disabled"
+      },
+      {
+        "id": "C",
+        "text": "listening"
+      },
+      {
+        "id": "D",
+        "text": "forwarding"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 382,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "What is a characteristic of RSA?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It requires both sides to have identical keys."
+      },
+      {
+        "id": "B",
+        "text": "It is a public-key cryptosystem."
+      },
+      {
+        "id": "C",
+        "text": "It is a private-key encryption algorithm."
+      },
+      {
+        "id": "D",
+        "text": "It uses preshared keys for encryption."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 384,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What is a function of a southbound API?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Automate configuration changes between a server and a switching fabric."
+      },
+      {
+        "id": "B",
+        "text": "Facilitate the information exchange between an SDN controller and application."
+      },
+      {
+        "id": "C",
+        "text": "Manage flow control between an SDN controller and a switching fabric."
+      },
+      {
+        "id": "D",
+        "text": "Use orchestration to provision a virtual server configuration from a web server."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 385,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What is the purpose of the URI string in a REST request?",
+    "options": [
+      {
+        "id": "A",
+        "text": "to transport data or payload to a remote resource"
+      },
+      {
+        "id": "B",
+        "text": "to specify the way in which a remote resource is modified"
+      },
+      {
+        "id": "C",
+        "text": "to respond with the data content encoding for a request"
+      },
+      {
+        "id": "D",
+        "text": "to identify a resource on a target server"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 386,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "Which IPv6 address block forwards packets to a multicast address rather than a unicast address?",
+    "options": [
+      {
+        "id": "A",
+        "text": "FF00::/12"
+      },
+      {
+        "id": "B",
+        "text": "2000::/3"
+      },
+      {
+        "id": "C",
+        "text": "FC00::/7"
+      },
+      {
+        "id": "D",
+        "text": "FE80::/10"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 387,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "A network administrator wants the syslog server to filter incoming messages into different files based on their importance. Which filtering criteria must be used?",
+    "options": [
+      {
+        "id": "A",
+        "text": "message body"
+      },
+      {
+        "id": "B",
+        "text": "facility"
+      },
+      {
+        "id": "C",
+        "text": "level"
+      },
+      {
+        "id": "D",
+        "text": "process ID"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 390,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which type of traffic is sent with pure IPsec?",
+    "options": [
+      {
+        "id": "A",
+        "text": "broadcast packets from a switch that is attempting to locate a MAC address at one of several remote sites"
+      },
+      {
+        "id": "B",
+        "text": "unicast messages from a host at a remote site lo a server at headquarters."
+      },
+      {
+        "id": "C",
+        "text": "multicast traffic from a server at one site to hosts at another location"
+      },
+      {
+        "id": "D",
+        "text": "spanning-tree updates between switches that-are at two different sites"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 391,
+    "domain": "Network Access",
+    "type": "multiple",
+    "prompt": "Aside from discarding, which two states does the switch port transition through while using RSTP (802.1w)? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "speaking"
+      },
+      {
+        "id": "B",
+        "text": "blocking"
+      },
+      {
+        "id": "C",
+        "text": "forwarding"
+      },
+      {
+        "id": "D",
+        "text": "listening"
+      },
+      {
+        "id": "E",
+        "text": "learning"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 392,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "Which key function is provided by the data plane?",
+    "options": [
+      {
+        "id": "A",
+        "text": "exchanging routing table data"
+      },
+      {
+        "id": "B",
+        "text": "originating packets"
+      },
+      {
+        "id": "C",
+        "text": "forwarding traffic to the next hop"
+      },
+      {
+        "id": "D",
+        "text": "making routing decisions"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 394,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "An administrator must secure the WLC from receiving spoofed association requests. Which steps must be taken to configure the WLC to restrict the requests and force the user to wait 10 ms to retry an association request?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Enable MAC filtering and set the SA Query timeout to 10."
+      },
+      {
+        "id": "B",
+        "text": "Enable the Protected Management Frame service and set the Comeback timer to 10."
+      },
+      {
+        "id": "C",
+        "text": "Enable 802.1X Layer 2 security and set the Comeback timer to 10."
+      },
+      {
+        "id": "D",
+        "text": "Enable Security Association Teardown Protection and set the SA Query timeout to 10."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 398,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "A Cisco engineer at a new branch office is configuring a wireless network with access points that connect to a controller that is based at corporate headquarters. Wireless client traffic must terminate at the branch office and access-point survivability is required in the event of a WAN outage. Which access point mode must be selected?",
+    "options": [
+      {
+        "id": "A",
+        "text": "FlexConhect with local switching enabled"
+      },
+      {
+        "id": "B",
+        "text": "Local with AP fallback enabled"
+      },
+      {
+        "id": "C",
+        "text": "Lightweight with local switching disabled"
+      },
+      {
+        "id": "D",
+        "text": "OfficeExtend with high availability disabled"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 400,
+    "domain": "Security Fundamentals",
+    "type": "multiple",
+    "prompt": "Which two statements distinguish authentication from accounting? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Only authentication provides supporting information for billing users."
+      },
+      {
+        "id": "B",
+        "text": "Only authentication records the duration ofa user's connection."
+      },
+      {
+        "id": "C",
+        "text": "Only authentication validates \"who you are.\""
+      },
+      {
+        "id": "D",
+        "text": "Only authentication challenges users for their credentials and returns a response."
+      },
+      {
+        "id": "E",
+        "text": "Only authentication supports user-activity audits."
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 403,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "A network administrator must enable DHCP services between two sites. What must be configured for the router to pass DHCPDISCOVER messages on to the server?",
+    "options": [
+      {
+        "id": "A",
+        "text": "DHCP Snooping"
+      },
+      {
+        "id": "B",
+        "text": "a DHCP Pool"
+      },
+      {
+        "id": "C",
+        "text": "DHCP Binding"
+      },
+      {
+        "id": "D",
+        "text": "a DHCP Relay Agent"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 404,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "Which condition must be met before an NMS handles an SNMP trap from an agent?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The NMS software must be loaded with the MIB associated with the trap."
+      },
+      {
+        "id": "B",
+        "text": "The NMS must receive the same trap from two different SNMP agents to verify that it is reliable."
+      },
+      {
+        "id": "C",
+        "text": "The NMS must receive a trap and an inform message from the SNMP agent within a configured interval."
+      },
+      {
+        "id": "D",
+        "text": "The NMS must be configured on the same router as the SNMP agent."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 405,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "What is a benefit of using private IPv4 addressing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Communication to the internet is reachable without the use of NAT."
+      },
+      {
+        "id": "B",
+        "text": "Direct connectivity is provided to internal hosts from outside an enterprise network."
+      },
+      {
+        "id": "C",
+        "text": "All external hosts are provided with secure communication to the internet."
+      },
+      {
+        "id": "D",
+        "text": "Multiple companies can use the same addresses without conflicts."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 407,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which alternative to password authentication is implemented to allow enterprise devices to log in to the corporate network?",
+    "options": [
+      {
+        "id": "A",
+        "text": "digital certificates"
+      },
+      {
+        "id": "B",
+        "text": "magic links"
+      },
+      {
+        "id": "C",
+        "text": "90-day renewal policie"
+      },
+      {
+        "id": "D",
+        "text": "sone-time passwords"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 410,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "How do UTP and STP cables compare?",
+    "options": [
+      {
+        "id": "A",
+        "text": "UTP cables provide faster and more reliable data transfer rates and STP cables are slower and less reliable."
+      },
+      {
+        "id": "B",
+        "text": "STP cables are shielded and protect against electromagnetic interference and UTP tacks thesame prbtection against electromagnetic interference."
+      },
+      {
+        "id": "C",
+        "text": "STP cables are cheaper to procure and easier to install and UTP cables are more expensive and harder to install."
+      },
+      {
+        "id": "D",
+        "text": "UTP cables are less prone to crosstalk and interference and STP cables are more prone to crosstalk and interference."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 413,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What is an advantage of Cisco DNA Center versus traditional campus device management?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It is designed primarily to provide network assurance."
+      },
+      {
+        "id": "B",
+        "text": "It enables easy autodiscovery of network elements in a brownfield deployment."
+      },
+      {
+        "id": "C",
+        "text": "It supports numerous extensibility options, including cross-domain adapters and third-party SDKs."
+      },
+      {
+        "id": "D",
+        "text": "It supports high availability for management functions when operating in cluster mode."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 414,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "What is an enhancement implemented in WPA3?",
+    "options": [
+      {
+        "id": "A",
+        "text": "applies 802.1X authentication and AES-128 encryption"
+      },
+      {
+        "id": "B",
+        "text": "uses TKIP and per-packet keying"
+      },
+      {
+        "id": "C",
+        "text": "defends against deauthentication and disassociation attacks"
+      },
+      {
+        "id": "D",
+        "text": "employs PKl and RADIUS to identify access points"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 416,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "Which cable type must be used when connecting two like devices together using these criteria? 1. Pins 1 to 3 and 2 to 6 are required 2. Auto detection MDI-X is unavailable",
+    "options": [
+      {
+        "id": "A",
+        "text": "crossover"
+      },
+      {
+        "id": "B",
+        "text": "straight-through"
+      },
+      {
+        "id": "C",
+        "text": "rollover"
+      },
+      {
+        "id": "D",
+        "text": "console"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 418,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "Which action is taken by the data plane within a network device?",
+    "options": [
+      {
+        "id": "A",
+        "text": "constructs a routing table based on a routing protocol"
+      },
+      {
+        "id": "B",
+        "text": "provides CLl access to the network device"
+      },
+      {
+        "id": "C",
+        "text": "looks up an egress interface in the forwarding information base"
+      },
+      {
+        "id": "D",
+        "text": "forwards traffic to the next hop"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  }
+]

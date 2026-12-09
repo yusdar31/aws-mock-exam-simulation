@@ -1,0 +1,1112 @@
+[
+  {
+    "pdfQuestionNumber": 191,
+    "domain": "Network Fundamentals",
+    "type": "multiple",
+    "prompt": "What are two functions of a server on a network? (Choose two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "runs the same operating system in order to communicate with other servers"
+      },
+      {
+        "id": "B",
+        "text": "achieves redundancy by exclusively using virtual server clustering"
+      },
+      {
+        "id": "C",
+        "text": "runs applications that send and retrieve data for workstations that make requests"
+      },
+      {
+        "id": "D",
+        "text": "handles requests from multiple workstations at the same time"
+      },
+      {
+        "id": "E",
+        "text": "housed solely in a data center that is dedicated to a single client"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 192,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "Which occurs when PortFast is enabled on an interface that is connected to another switch?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Root port choice and spanning tree recalculation are accelerated when a switch link goes down."
+      },
+      {
+        "id": "B",
+        "text": "Spanning-tree may fail to detect a switching loop in the network that causes broadcast storms."
+      },
+      {
+        "id": "C",
+        "text": "VTP is allowed to propagate VLAN configuration information from switch to switch automatically."
+      },
+      {
+        "id": "D",
+        "text": "After spanning tree converges, PortFast shuts down any port that receives BPDUs."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 193,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which set of actions satisfy the requirement for multifactor authentication?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The user enters a PIN into an RSA token, and then enters the displayed RSA key on a login screen"
+      },
+      {
+        "id": "B",
+        "text": "The user swipes a key fob, then clicks through an email link"
+      },
+      {
+        "id": "C",
+        "text": "The user enters a user name and password, and then re-enters the credentials on a second screen."
+      },
+      {
+        "id": "D",
+        "text": "The user enters a user name and password, and then clicks a notification an authentication app on a mobile device."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 195,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "Which QoS traffic handling technique retains excess packets in a queue and reschedules these packets for later transmission when the configured maximum bandwidth has been surpassed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "weighted random early detection"
+      },
+      {
+        "id": "B",
+        "text": "traffic prioritization"
+      },
+      {
+        "id": "C",
+        "text": "traffic policing"
+      },
+      {
+        "id": "D",
+        "text": "traffic shaping"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 198,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "Which set of methods is supported with the REST API?",
+    "options": [
+      {
+        "id": "A",
+        "text": "GET, PUT, ERASE, CHANGE"
+      },
+      {
+        "id": "B",
+        "text": "GET, POST, MOD, ERASE"
+      },
+      {
+        "id": "C",
+        "text": "GET, PUT, POST, DELETE"
+      },
+      {
+        "id": "D",
+        "text": "GET, POST, ERASE, CHANGE"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 199,
+    "domain": "Network Fundamentals",
+    "type": "multiple",
+    "prompt": "Which two characteristics are representative of virtual machines (VMs)? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "A VM on a hypervisor is automatically interconnected to other VMs."
+      },
+      {
+        "id": "B",
+        "text": "A VM on an individual hypervisor shares resources equally"
+      },
+      {
+        "id": "C",
+        "text": "Each VM runs independently of any other VM in the same hypervisor."
+      },
+      {
+        "id": "D",
+        "text": "multiple VMs operate on the same underlying hardware."
+      },
+      {
+        "id": "E",
+        "text": "Each VMs operating system depends on its hypervisor."
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 203,
+    "domain": "IP Services",
+    "type": "multiple",
+    "prompt": "Which two transport layer protocols carry syslog messages? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "TCP"
+      },
+      {
+        "id": "B",
+        "text": "RTP"
+      },
+      {
+        "id": "C",
+        "text": "UDP"
+      },
+      {
+        "id": "D",
+        "text": "IP"
+      },
+      {
+        "id": "E",
+        "text": "ARP"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 205,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "What facilitates a Telnet connection between devices by entering the device name?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Syslog"
+      },
+      {
+        "id": "B",
+        "text": "SNMP"
+      },
+      {
+        "id": "C",
+        "text": "NTP"
+      },
+      {
+        "id": "D",
+        "text": "DNS lookup"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 206,
+    "domain": "Security Fundamentals",
+    "type": "multiple",
+    "prompt": "What are two functions of a Layer 2 switch? (Choose two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "moves packets between different VLANs"
+      },
+      {
+        "id": "B",
+        "text": "acts as a central point for association and authentication servers"
+      },
+      {
+        "id": "C",
+        "text": "selects the best route between networks on a WAN"
+      },
+      {
+        "id": "D",
+        "text": "makes forwarding decisions based on the MAC address of a packet"
+      },
+      {
+        "id": "E",
+        "text": "moves packets within a VLAN"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 209,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "Which plane is centralized in software-defined networking?",
+    "options": [
+      {
+        "id": "A",
+        "text": "services"
+      },
+      {
+        "id": "B",
+        "text": "application"
+      },
+      {
+        "id": "C",
+        "text": "data"
+      },
+      {
+        "id": "D",
+        "text": "control"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 212,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "Why would a network administrator choose to implement automation in a network environment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "to deploy the management plane separately from the rest of the network"
+      },
+      {
+        "id": "B",
+        "text": "to centralize device information storage"
+      },
+      {
+        "id": "C",
+        "text": "to implement centralized user account management"
+      },
+      {
+        "id": "D",
+        "text": "to simplify the process of maintaining a consistent configuration state across all devices"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 213,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "What is a benefit of VRRP?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It provides traffic load balancing to destinations that are more than two hops from the source."
+      },
+      {
+        "id": "B",
+        "text": "It allows neighbors to share routing table information between each other."
+      },
+      {
+        "id": "C",
+        "text": "It prevents loops in a Layer 2 LAN by forwarding all traffic to a root bridge, which then makes the final forwarding decision"
+      },
+      {
+        "id": "D",
+        "text": "It provides the default gateway redundancy on a LAN using two or more routers"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 215,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "Which type of IPv4 address type helps to conserve the globally unique address classes?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Multicast"
+      },
+      {
+        "id": "B",
+        "text": "Public"
+      },
+      {
+        "id": "C",
+        "text": "private"
+      },
+      {
+        "id": "D",
+        "text": "Loopback"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 216,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "What is a zero-day exploit?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It is when the network is saturated with malicious traffic that overloads resources and bandwidth."
+      },
+      {
+        "id": "B",
+        "text": "It is when the perpetrator inserts itself in a conversation between two parties and captures or alters data."
+      },
+      {
+        "id": "C",
+        "text": "It is when a new network vulnerability is discovered before a fix is available."
+      },
+      {
+        "id": "D",
+        "text": "It is when an attacker inserts malicious code into a SQL server."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 219,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "What is the purpose of classifying network traffic in QoS?",
+    "options": [
+      {
+        "id": "A",
+        "text": "configures traffic-matching rules on network devices"
+      },
+      {
+        "id": "B",
+        "text": "services traffic according to its class"
+      },
+      {
+        "id": "C",
+        "text": "writes the class identifier of a packet to a dedicated field in the packet header"
+      },
+      {
+        "id": "D",
+        "text": "identifies the type of traffic that will receive a particular treatment"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 220,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "What does physical access control regulate?",
+    "options": [
+      {
+        "id": "A",
+        "text": "access to networking equipment and facilities"
+      },
+      {
+        "id": "B",
+        "text": "access to computer networks and file systems"
+      },
+      {
+        "id": "C",
+        "text": "access to servers to prevent malicious activity"
+      },
+      {
+        "id": "D",
+        "text": "access to specific networks based on business function"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 222,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "Which WAN access technology is preferred for a small office/home office architecture?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Integrated Services Digital Network switching"
+      },
+      {
+        "id": "B",
+        "text": "broadband cable access"
+      },
+      {
+        "id": "C",
+        "text": "frame-relay packet switching"
+      },
+      {
+        "id": "D",
+        "text": "dedicated point-to-point leased line"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 223,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "Which protocol does a REST API use to communicate?",
+    "options": [
+      {
+        "id": "A",
+        "text": "HTTP"
+      },
+      {
+        "id": "B",
+        "text": "STP"
+      },
+      {
+        "id": "C",
+        "text": "SSH"
+      },
+      {
+        "id": "D",
+        "text": "SNMP"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 225,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "Which feature on the Cisco Wireless LAN Controller when enabled restricts management access from specific networks?",
+    "options": [
+      {
+        "id": "A",
+        "text": "RADIUS"
+      },
+      {
+        "id": "B",
+        "text": "CPU ACL"
+      },
+      {
+        "id": "C",
+        "text": "Flex ACL"
+      },
+      {
+        "id": "D",
+        "text": "TACACS"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 227,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "Which command creates a static NAT binding for a PC address of 10.1.1.1 to the public routable address 209.165.200.225 assigned to the PC?",
+    "options": [
+      {
+        "id": "A",
+        "text": "R1(config)#ip nat outside source static 10.1.1.1 209.165.200.225"
+      },
+      {
+        "id": "B",
+        "text": "R1(config)#ip nat inside source static 209.165.200.225 10.1.1.1"
+      },
+      {
+        "id": "C",
+        "text": "R1(config)#ip nat outside source static 209.165.200.225 10.1.1.1"
+      },
+      {
+        "id": "D",
+        "text": "R1(config)#ip nat inside source static 10.1.1.1 209.165.200.225"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 228,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "What is a function of Opportunistic Wireless Encryption in an environment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "protect traffic on open networks"
+      },
+      {
+        "id": "B",
+        "text": "provide authentication"
+      },
+      {
+        "id": "C",
+        "text": "offer compression"
+      },
+      {
+        "id": "D",
+        "text": "increase security by using a WEP connection"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 229,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "What is a capability of FTP in network management operations?",
+    "options": [
+      {
+        "id": "A",
+        "text": "offers proprietary support at the session layer when transferring data"
+      },
+      {
+        "id": "B",
+        "text": "encrypts data before sending between data resources"
+      },
+      {
+        "id": "C",
+        "text": "devices are directly connected and use UDP to pass file information"
+      },
+      {
+        "id": "D",
+        "text": "uses separate control and data connections to move files between server and client"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 230,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "A network engineer must configure an interface with IP address 10.10.10.145 and a subnet mask equivalent to 11111111.11111111.11111111.11111000. Which subnet mask must the engineer use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "/29"
+      },
+      {
+        "id": "B",
+        "text": "/28"
+      },
+      {
+        "id": "C",
+        "text": "/30"
+      },
+      {
+        "id": "D",
+        "text": "/27"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 233,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "An engineer observes high usage on the 2.4GHz channels and lower usage on the 5GHz channels. What must be configured to allow clients to preferentially use 5GHz access points?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Re-Anchor Roamed Clients"
+      },
+      {
+        "id": "B",
+        "text": "11ac MU-MIMO"
+      },
+      {
+        "id": "C",
+        "text": "EAP Split Tunnel"
+      },
+      {
+        "id": "D",
+        "text": "Client Band Select"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 234,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "Which component controls and distributes physical resources for each virtual machine?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hypervisor"
+      },
+      {
+        "id": "B",
+        "text": "CPU"
+      },
+      {
+        "id": "C",
+        "text": "physical enclosure"
+      },
+      {
+        "id": "D",
+        "text": "OS"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 236,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "prompt": "Which cable type must be used when connecting a router and switch together using these: 1. Pins 1 and 2 are receivers and pins 3 and 6 are transmitters 2. Auto detection MDI-X is unavailable",
+    "options": [
+      {
+        "id": "A",
+        "text": "rollover"
+      },
+      {
+        "id": "B",
+        "text": "crossover"
+      },
+      {
+        "id": "C",
+        "text": "console"
+      },
+      {
+        "id": "D",
+        "text": "straight-through"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 238,
+    "domain": "Automation and Programmability",
+    "type": "multiple",
+    "prompt": "Which two encoding methods are supported by REST APIs? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "EBCDIC"
+      },
+      {
+        "id": "B",
+        "text": "SGML"
+      },
+      {
+        "id": "C",
+        "text": "JSON"
+      },
+      {
+        "id": "D",
+        "text": "XML"
+      },
+      {
+        "id": "E",
+        "text": "YAML"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 239,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "Which communication interaction takes place when a southbound API Is used?",
+    "options": [
+      {
+        "id": "A",
+        "text": "between network applications and switches and routers on the network"
+      },
+      {
+        "id": "B",
+        "text": "between the SDN controller and PCs on the network"
+      },
+      {
+        "id": "C",
+        "text": "between the SDN controller and services and applications on the network"
+      },
+      {
+        "id": "D",
+        "text": "between the SDN controller and switches and routers on the network"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 242,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "Which Rapid PVST+ feature should be configured on a switch port to immediately send traffic to a connected server as soon as it is active?",
+    "options": [
+      {
+        "id": "A",
+        "text": "portfast"
+      },
+      {
+        "id": "B",
+        "text": "loop guard"
+      },
+      {
+        "id": "C",
+        "text": "uplinkfast"
+      },
+      {
+        "id": "D",
+        "text": "BPDU guard"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 243,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "Which networking function occurs on the data plane?",
+    "options": [
+      {
+        "id": "A",
+        "text": "forwarding remote client/server traffic"
+      },
+      {
+        "id": "B",
+        "text": "sending and receiving OSPF Hello packets"
+      },
+      {
+        "id": "C",
+        "text": "processing inbound SSH management traffic"
+      },
+      {
+        "id": "D",
+        "text": "facilitates spanning-tree elections"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 244,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "What is a function of Layer 3 switches?",
+    "options": [
+      {
+        "id": "A",
+        "text": "They transmit broadcast trafic when operating in Layer 3 mode exclusively"
+      },
+      {
+        "id": "B",
+        "text": "They forward Ethernet frames between VLANs using only MAC addresses."
+      },
+      {
+        "id": "C",
+        "text": "They route trafic between devices in diferent VLANs."
+      },
+      {
+        "id": "D",
+        "text": "They move frames between endpoints limited to IP addresses."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 245,
+    "domain": "Network Access",
+    "type": "single",
+    "prompt": "Which port type supports the spanning-tree portfast command without additional configuration?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Layer 3 subinterfaces"
+      },
+      {
+        "id": "B",
+        "text": "trunk ports"
+      },
+      {
+        "id": "C",
+        "text": "Layer 3 main Interfaces"
+      },
+      {
+        "id": "D",
+        "text": "access ports"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 246,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "What is a function performed by a web server?",
+    "options": [
+      {
+        "id": "A",
+        "text": "securely store files for FTP access"
+      },
+      {
+        "id": "B",
+        "text": "authenticate and authorize a user's identity"
+      },
+      {
+        "id": "C",
+        "text": "send and retrieve email from client devices"
+      },
+      {
+        "id": "D",
+        "text": "provide an application that is transmitted over HTTP"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 249,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "prompt": "What does an SDN controller use as a communication protocol to relay forwarding changes to a southbound API?",
+    "options": [
+      {
+        "id": "A",
+        "text": "XML"
+      },
+      {
+        "id": "B",
+        "text": "REST"
+      },
+      {
+        "id": "C",
+        "text": "OpenFlow"
+      },
+      {
+        "id": "D",
+        "text": "Java"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 253,
+    "domain": "IP Services",
+    "type": "multiple",
+    "prompt": "What are two facts that differentiate optical-fiber cabling from copper cabling? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "It provides greater throughput options."
+      },
+      {
+        "id": "B",
+        "text": "It is less expensive when purchasing patch cables."
+      },
+      {
+        "id": "C",
+        "text": "It has a greater sensitivity to changes in temperature and moisture."
+      },
+      {
+        "id": "D",
+        "text": "It carries electrical current further distances for PoE devices."
+      },
+      {
+        "id": "E",
+        "text": "It carries signals for longer distances."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 254,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which type of security program is violated when a group of employees enters a building using the ID badge of only one person?",
+    "options": [
+      {
+        "id": "A",
+        "text": "physical access control"
+      },
+      {
+        "id": "B",
+        "text": "user awareness"
+      },
+      {
+        "id": "C",
+        "text": "network authorization"
+      },
+      {
+        "id": "D",
+        "text": "intrusion detection"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 256,
+    "domain": "IP Services",
+    "type": "single",
+    "prompt": "What is the purpose of the ip address dhcp command?",
+    "options": [
+      {
+        "id": "A",
+        "text": "to configure an interface as a DHCP relay"
+      },
+      {
+        "id": "B",
+        "text": "to configure an interface as a DHCP client"
+      },
+      {
+        "id": "C",
+        "text": "to configure an interface as a DHCP helper"
+      },
+      {
+        "id": "D",
+        "text": "to configure an interface as a DHCP server"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 258,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which technology must be implemented to configure network device monitoring with the highest security?",
+    "options": [
+      {
+        "id": "A",
+        "text": "NetFlow"
+      },
+      {
+        "id": "B",
+        "text": "SNMPv3"
+      },
+      {
+        "id": "C",
+        "text": "Syslog"
+      },
+      {
+        "id": "D",
+        "text": "IP SLA"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 259,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "prompt": "Which wireless security protocol relies on Perfect Forward Secrecy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "WPA3"
+      },
+      {
+        "id": "B",
+        "text": "WPA"
+      },
+      {
+        "id": "C",
+        "text": "WPA2"
+      },
+      {
+        "id": "D",
+        "text": "WEP"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "pdfQuestionNumber": 260,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "prompt": "Which Cisco proprietary protocol ensures traffic recovers immediately, transparently, and automatically when edge devices or access circuits fail?",
+    "options": [
+      {
+        "id": "A",
+        "text": "SLB"
+      },
+      {
+        "id": "B",
+        "text": "FHRP"
+      },
+      {
+        "id": "C",
+        "text": "VRRP"
+      },
+      {
+        "id": "D",
+        "text": "HSRP"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ]
+  }
+]

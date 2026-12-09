@@ -91,6 +91,7 @@ export default function History({
               <option value="ccp">CLF-C02</option>
               <option value="saa">SAA-C03</option>
               <option value="gcp-ace">Google Cloud ACE</option>
+              <option value="ccna">CCNA 200-301</option>
             </select>
           </label>
           <label>

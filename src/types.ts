@@ -1,4 +1,4 @@
-export type ExamType = "ccp" | "saa" | "gcp-ace";
+export type ExamType = "ccp" | "saa" | "gcp-ace" | "ccna";
 export type Language = "id" | "en";
 export type Mode = "practice" | "simulation";
 export type Phase =

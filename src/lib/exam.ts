@@ -5,6 +5,7 @@ export const BLUEPRINT: Record<ExamType, Record<string, number>> = {
   ccp: catalog.ccp.blueprint,
   saa: catalog.saa.blueprint,
   "gcp-ace": catalog["gcp-ace"].blueprint,
+  ccna: catalog.ccna.blueprint,
 };
 export const PRACTICE_TARGET = 80;
 export function canonicalDomain(type: ExamType, domain: string): string {
@@ -66,7 +67,7 @@ export function isQuestion(value: unknown): value is Question {
         ))) &&
     (!q.sourceUrl ||
       (typeof q.sourceUrl === "string" &&
-        /^https:\/\/(docs\.aws\.amazon\.com|aws\.amazon\.com|cloud\.google\.com|docs\.cloud\.google\.com)\//.test(
+        /^https:\/\/(docs\.aws\.amazon\.com|aws\.amazon\.com|cloud\.google\.com|docs\.cloud\.google\.com|www\.cisco\.com)\//.test(
           q.sourceUrl,
         )))
   );
@@ -79,7 +80,7 @@ export function isSession(value: unknown): value is Session {
     typeof s.id !== "string" ||
     typeof s.userId !== "string" ||
     !config ||
-    !["ccp", "saa", "gcp-ace"].includes(config.examType) ||
+    !["ccp", "saa", "gcp-ace", "ccna"].includes(config.examType) ||
     !["id", "en"].includes(config.lang) ||
     !["practice", "simulation"].includes(config.mode)
   )

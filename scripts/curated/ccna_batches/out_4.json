@@ -1,0 +1,2508 @@
+[
+  {
+    "pdfQuestionNumber": 191,
+    "domain": "Network Fundamentals",
+    "type": "multiple",
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+    "prompt_en": "What are two functions of a server on a network? (Choose two)",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "runs the same operating system in order to communicate with other servers"
+      },
+      {
+        "id": "B",
+        "text": "achieves redundancy by exclusively using virtual server clustering"
+      },
+      {
+        "id": "C",
+        "text": "runs applications that send and retrieve data for workstations that make requests"
+      },
+      {
+        "id": "D",
+        "text": "handles requests from multiple workstations at the same time"
+      },
+      {
+        "id": "E",
+        "text": "housed solely in a data center that is dedicated to a single client"
+      }
+    ],
+    "explanation_en": "In a client-server network architecture, a server hosts applications and services that respond to client requests by sending and retrieving data. Servers are also designed to process concurrent requests from multiple client workstations simultaneously, regardless of whether clients run different operating systems.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Servers and clients can run completely different operating systems (such as Linux and Windows) and still communicate using standard TCP/IP protocols.",
+      "B": "Incorrect: Server redundancy can be achieved through multiple methods—such as hardware load balancers, RAID, dual power supplies, or active-standby failover—not exclusively virtual server clustering.",
+      "C": "Correct: A primary role of a server is running service applications (such as web, file, or database services) that process requests and return data to client workstations.",
+      "D": "Correct: Servers are engineered with multi-user operating systems and sufficient compute resources to handle concurrent connections and requests from many workstations at once.",
+      "E": "Incorrect: Servers can be deployed in branch offices, on-premises closets, cloud environments, or multi-tenant data centers serving many clients rather than a single client."
+    },
+    "prompt_id": "Apa dua fungsi dari sebuah server di dalam jaringan? (Pilih dua)",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "menjalankan sistem operasi yang sama agar dapat berkomunikasi dengan server lain"
+      },
+      {
+        "id": "B",
+        "text": "mencapai redundansi secara eksklusif dengan menggunakan virtual server clustering"
+      },
+      {
+        "id": "C",
+        "text": "menjalankan aplikasi yang mengirim dan mengambil data untuk workstation yang mengajukan permintaan"
+      },
+      {
+        "id": "D",
+        "text": "menangani permintaan dari banyak workstation pada waktu yang bersamaan"
+      },
+      {
+        "id": "E",
+        "text": "ditempatkan hanya di pusat data yang dikhususkan untuk satu klien saja"
+      }
+    ],
+    "explanation_id": "Dalam arsitektur jaringan client-server, server menjalankan aplikasi dan layanan yang merespons permintaan klien dengan mengirim dan mengambil data. Server juga dirancang untuk memproses permintaan secara bersamaan (konkuren) dari banyak workstation klien meskipun sistem operasinya berbeda-beda.",
+    "optionExplanations_id": {
+      "A": "Salah: Server dan klien dapat menjalankan sistem operasi yang berbeda (misalnya Linux dan Windows) dan tetap berkomunikasi menggunakan protokol standar TCP/IP.",
+      "B": "Salah: Redundansi server dapat dicapai melalui berbagai metode—seperti load balancer, failover aktif-siaga, atau RAID—tidak secara eksklusif menggunakan virtual server clustering.",
+      "C": "Benar: Peran utama server adalah menjalankan aplikasi layanan (seperti web, file, atau database) yang memproses permintaan dan mengirimkan data ke workstation klien.",
+      "D": "Benar: Server dirancang dengan sistem operasi multi-pengguna dan kapasitas komputasi yang mampu melayani koneksi serta permintaan dari banyak workstation sekaligus.",
+      "E": "Salah: Server dapat ditempatkan di kantor cabang, ruang server lokal, cloud, maupun pusat data multi-tenant yang melayani banyak klien, bukan hanya satu klien."
+    }
+  },
+  {
+    "pdfQuestionNumber": 192,
+    "domain": "Network Access",
+    "type": "single",
+    "correctAnswers": [
+      "B"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/12014-18.html",
+    "prompt_en": "Which occurs when PortFast is enabled on an interface that is connected to another switch?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "Root port choice and spanning tree recalculation are accelerated when a switch link goes down."
+      },
+      {
+        "id": "B",
+        "text": "Spanning-tree may fail to detect a switching loop in the network that causes broadcast storms."
+      },
+      {
+        "id": "C",
+        "text": "VTP is allowed to propagate VLAN configuration information from switch to switch automatically."
+      },
+      {
+        "id": "D",
+        "text": "After spanning tree converges, PortFast shuts down any port that receives BPDUs."
+      }
+    ],
+    "explanation_en": "PortFast bypasses the Spanning Tree Protocol (STP) Listening and Learning states and transitions a port immediately to the Forwarding state. Because it skips those loop-detection stages, enabling PortFast on an inter-switch link can allow a temporary or persistent Layer 2 loop and broadcast storm to form before STP converges.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Accelerating root port failover on redundant uplinks is handled by UplinkFast or Rapid PVST+, whereas PortFast only skips Listening and Learning on edge ports.",
+      "B": "Correct: Connecting a PortFast-enabled port to another switch bypasses the Listening/Learning phases, risking undetected Layer 2 switching loops and broadcast storms.",
+      "C": "Incorrect: VTP operates over 802.1Q/ISL trunk links to synchronize VLAN databases and is unrelated to enabling STP PortFast.",
+      "D": "Incorrect: Shutting down a port (err-disable) upon receiving a BPDU is performed by BPDU Guard, not by PortFast itself."
+    },
+    "prompt_id": "Apa yang terjadi ketika PortFast diaktifkan pada antarmuka yang terhubung ke switch lain?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Pemilihan root port dan penghitungan ulang spanning tree dipercepat saat tautan switch terputus."
+      },
+      {
+        "id": "B",
+        "text": "Spanning-tree dapat gagal mendeteksi switching loop di jaringan yang memicu broadcast storm."
+      },
+      {
+        "id": "C",
+        "text": "VTP diizinkan menyebarkan informasi konfigurasi VLAN dari switch ke switch secara otomatis."
+      },
+      {
+        "id": "D",
+        "text": "Setelah spanning tree konvergen, PortFast menonaktifkan port mana pun yang menerima BPDU."
+      }
+    ],
+    "explanation_id": "PortFast melewati status Listening dan Learning pada Spanning Tree Protocol (STP) dan langsung memindahkan port ke status Forwarding. Karena melewati tahap deteksi loop tersebut, mengaktifkan PortFast pada tautan antar-switch dapat memicu terbentuknya loop Layer 2 dan broadcast storm sebelum STP sempat melakukan konvergensi.",
+    "optionExplanations_id": {
+      "A": "Salah: Mempercepat pemilihan root port cadangan saat uplink putus adalah fungsi UplinkFast atau Rapid PVST+, bukan PortFast.",
+      "B": "Benar: Menghubungkan port berstatus PortFast ke switch lain membuat port langsung meneruskan frame tanpa fase Listening/Learning, sehingga berisiko menyebabkan loop Layer 2 dan broadcast storm.",
+      "C": "Salah: VTP bekerja melalui tautan trunk untuk menyebarkan konfigurasi VLAN dan tidak diatur oleh fitur STP PortFast.",
+      "D": "Salah: Fitur yang otomatis menonaktifkan port (err-disable) saat menerima BPDU adalah BPDU Guard, bukan PortFast itu sendiri."
+    }
+  },
+  {
+    "pdfQuestionNumber": 193,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/products/security/what-is-multi-factor-authentication.html",
+    "prompt_en": "Which set of actions satisfy the requirement for multifactor authentication?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "The user enters a PIN into an RSA token, and then enters the displayed RSA key on a login screen"
+      },
+      {
+        "id": "B",
+        "text": "The user swipes a key fob, then clicks through an email link"
+      },
+      {
+        "id": "C",
+        "text": "The user enters a user name and password, and then re-enters the credentials on a second screen."
+      },
+      {
+        "id": "D",
+        "text": "The user enters a user name and password, and then clicks a notification on an authentication app on a mobile device."
+      }
+    ],
+    "explanation_en": "Multifactor authentication (MFA) requires verifying at least two independent authentication factors from different categories: something you know, something you have, or something you are. Entering a username and password (knowledge) followed by approving a push notification in a mobile authenticator app (possession) satisfies MFA.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Entering a PIN locally onto the RSA token only unlocks the token itself to display a code, so the login screen only verifies the single token output.",
+      "B": "Incorrect: Swiping a key fob and clicking an email link does not represent a standard two-factor login exchange verifying two distinct user identity factors.",
+      "C": "Incorrect: Re-entering the same username and password merely repeats a single factor (something you know) rather than adding a second distinct factor.",
+      "D": "Correct: This combines something you know (username and password) with something you have (a mobile device receiving an authenticator app push notification)."
+    },
+    "prompt_id": "Rangkaian tindakan manakah yang memenuhi persyaratan multifactor authentication?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Pengguna memasukkan PIN ke dalam token RSA, lalu memasukkan kunci RSA yang ditampilkan ke layar login"
+      },
+      {
+        "id": "B",
+        "text": "Pengguna menempelkan key fob, lalu mengeklik tautan melalui email"
+      },
+      {
+        "id": "C",
+        "text": "Pengguna memasukkan nama pengguna dan kata sandi, lalu memasukkan kembali kredensial tersebut di layar kedua."
+      },
+      {
+        "id": "D",
+        "text": "Pengguna memasukkan nama pengguna dan kata sandi, lalu mengetuk notifikasi pada aplikasi autentikasi di perangkat seluler."
+      }
+    ],
+    "explanation_id": "Multifactor authentication (MFA) mewajibkan verifikasi minimal dua faktor autentikasi independen dari kategori berbeda: sesuatu yang diketahui (knowledge), sesuatu yang dimiliki (possession), atau ciri fisik (inherence). Memasukkan username/password diikuti persetujuan notifikasi pada aplikasi autentikator seluler menggabungkan faktor pengetahuan dan kepemilikan.",
+    "optionExplanations_id": {
+      "A": "Salah: Memasukkan PIN secara lokal ke token RSA hanya membuka kunci token tersebut agar menampilkan kode, sehingga sistem login hanya memverifikasi satu kode dari token.",
+      "B": "Salah: Menempelkan key fob lalu mengeklik tautan email tidak membentuk proses autentikasi login dua faktor standar yang memverifikasi dua kategori faktor berbeda secara langsung.",
+      "C": "Salah: Memasukkan ulang username dan password yang sama hanya mengulang satu faktor (sesuatu yang diketahui) tanpa menambah faktor kedua.",
+      "D": "Benar: Tindakan ini menggabungkan sesuatu yang diketahui (username dan kata sandi) dengan sesuatu yang dimiliki (perangkat seluler yang menerima notifikasi aplikasi autentikator)."
+    }
+  },
+  {
+    "pdfQuestionNumber": 195,
+    "domain": "IP Services",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/support/docs/quality-of-service-qos/qos-policing/19645-policevsshape.html",
+    "prompt_en": "Which QoS traffic handling technique retains excess packets in a queue and reschedules these packets for later transmission when the configured maximum bandwidth has been surpassed?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "weighted random early detection"
+      },
+      {
+        "id": "B",
+        "text": "traffic prioritization"
+      },
+      {
+        "id": "C",
+        "text": "traffic policing"
+      },
+      {
+        "id": "D",
+        "text": "traffic shaping"
+      }
+    ],
+    "explanation_en": "Traffic shaping enforces a maximum bandwidth rate by buffering (queuing) packets that exceed the configured rate and transmitting them later when tokens become available. This smooths bursty traffic into a steady outbound flow at the cost of added queuing delay.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Weighted Random Early Detection (WRED) proactively drops packets randomly before a queue fills completely to avoid TCP global synchronization; it does not reschedule excess traffic.",
+      "B": "Incorrect: Traffic prioritization schedules higher-priority classes ahead of lower-priority ones during congestion rather than buffering traffic to enforce a rate cap.",
+      "C": "Incorrect: Traffic policing immediately drops or re-marks excess packets that exceed the configured rate without buffering them for later transmission.",
+      "D": "Correct: Traffic shaping retains excess packets in a buffer queue and reschedules them for later outbound transmission to maintain a smooth, compliant rate."
+    },
+    "prompt_id": "Teknik penanganan trafik QoS manakah yang menahan paket berlebih di dalam antrean (queue) dan menjadwalkan ulang pengirimannya ketika batas maksimum bandwidth yang dikonfigurasi terlampaui?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "weighted random early detection"
+      },
+      {
+        "id": "B",
+        "text": "traffic prioritization"
+      },
+      {
+        "id": "C",
+        "text": "traffic policing"
+      },
+      {
+        "id": "D",
+        "text": "traffic shaping"
+      }
+    ],
+    "explanation_id": "Traffic shaping menegakkan batas bandwidth maksimum dengan menyangga (buffering) paket yang melebihi laju yang dikonfigurasi ke dalam antrean, lalu mengirimkannya kembali saat kapasitas tersedia. Cara ini meratakan lonjakan trafik (burst) menjadi aliran keluar yang stabil meskipun menambah sedikit latensi antrean.",
+    "optionExplanations_id": {
+      "A": "Salah: Weighted Random Early Detection (WRED) membuang paket secara acak sebelum antrean penuh untuk mencegah sinkronisasi global TCP, bukan menjadwalkan ulang paket berlebih.",
+      "B": "Salah: Traffic prioritization mendahulukan kelas trafik berprioritas tinggi saat terjadi kongesti, bukan menyangga paket untuk membatasi laju maksimum.",
+      "C": "Salah: Traffic policing langsung membuang (drop) atau menurunkan penandaan (re-mark) paket yang melampaui batas laju tanpa menyimpannya di antrean.",
+      "D": "Benar: Traffic shaping menahan paket berlebih dalam antrean buffer dan menjadwalkan ulang pengirimannya agar laju trafik keluar tetap sesuai batas."
+    }
+  },
+  {
+    "pdfQuestionNumber": 198,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "correctAnswers": [
+      "C"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1612/b_1612_programmability_cg/restconf_programmable_interface.html",
+    "prompt_en": "Which set of methods is supported with the REST API?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "GET, PUT, ERASE, CHANGE"
+      },
+      {
+        "id": "B",
+        "text": "GET, POST, MOD, ERASE"
+      },
+      {
+        "id": "C",
+        "text": "GET, PUT, POST, DELETE"
+      },
+      {
+        "id": "D",
+        "text": "GET, POST, ERASE, CHANGE"
+      }
+    ],
+    "explanation_en": "REST APIs operate over HTTP and use standard HTTP methods to perform CRUD (Create, Read, Update, Delete) operations on resources. The core HTTP verbs supported by REST APIs are POST (Create), GET (Read), PUT/PATCH (Update), and DELETE (Delete).",
+    "optionExplanations_en": {
+      "A": "Incorrect: ERASE and CHANGE are not valid HTTP methods used by REST APIs.",
+      "B": "Incorrect: MOD and ERASE are not standard HTTP verbs in RESTful communication.",
+      "C": "Correct: GET, PUT, POST, and DELETE are all standard HTTP methods supported by REST APIs to read, replace, create, and remove resources.",
+      "D": "Incorrect: ERASE and CHANGE do not exist as HTTP methods; REST uses DELETE and PUT/PATCH instead."
+    },
+    "prompt_id": "Rangkaian metode manakah yang didukung oleh REST API?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "GET, PUT, ERASE, CHANGE"
+      },
+      {
+        "id": "B",
+        "text": "GET, POST, MOD, ERASE"
+      },
+      {
+        "id": "C",
+        "text": "GET, PUT, POST, DELETE"
+      },
+      {
+        "id": "D",
+        "text": "GET, POST, ERASE, CHANGE"
+      }
+    ],
+    "explanation_id": "REST API bekerja di atas protokol HTTP dan memanfaatkan metode standar HTTP untuk menjalankan operasi CRUD (Create, Read, Update, Delete) pada sumber daya. Kata kerja HTTP utama yang didukung meliputi POST (Create), GET (Read), PUT/PATCH (Update), dan DELETE (Delete).",
+    "optionExplanations_id": {
+      "A": "Salah: ERASE dan CHANGE bukan merupakan metode HTTP yang valid pada REST API.",
+      "B": "Salah: MOD dan ERASE bukan kata kerja HTTP standar dalam komunikasi RESTful.",
+      "C": "Benar: GET, PUT, POST, dan DELETE adalah metode standar HTTP yang didukung REST API untuk membaca, memperbarui, membuat, dan menghapus sumber daya.",
+      "D": "Salah: ERASE dan CHANGE tidak ada dalam spesifikasi HTTP; REST menggunakan DELETE dan PUT/PATCH."
+    }
+  },
+  {
+    "pdfQuestionNumber": 199,
+    "domain": "Network Fundamentals",
+    "type": "multiple",
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/solutions/data-center-virtualization/what-is-virtualization.html",
+    "prompt_en": "Which two characteristics are representative of virtual machines (VMs)? (Choose two.)",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "A VM on a hypervisor is automatically interconnected to other VMs."
+      },
+      {
+        "id": "B",
+        "text": "A VM on an individual hypervisor shares resources equally"
+      },
+      {
+        "id": "C",
+        "text": "Each VM runs independently of any other VM in the same hypervisor."
+      },
+      {
+        "id": "D",
+        "text": "Multiple VMs operate on the same underlying hardware."
+      },
+      {
+        "id": "E",
+        "text": "Each VM's operating system depends on its hypervisor."
+      }
+    ],
+    "explanation_en": "Server virtualization uses a hypervisor to abstract physical hardware so multiple isolated virtual machines can run simultaneously on a single physical host. Each VM has its own virtualized hardware and guest OS, operating completely independently of other VMs sharing the same host.",
+    "optionExplanations_en": {
+      "A": "Incorrect: VMs are isolated by default and can only communicate if explicitly attached to a virtual switch/network configured with connectivity.",
+      "B": "Incorrect: Hypervisors allocate CPU, RAM, and disk dynamically based on configured limits, reservations, and demand—not strictly equally across all VMs.",
+      "C": "Correct: Each VM is isolated in its own virtual environment so a crash, reboot, or OS change in one VM does not interfere with other VMs.",
+      "D": "Correct: Virtualization enables multiple VMs to share the CPU, memory, storage, and NICs of the same physical server.",
+      "E": "Incorrect: A VM's guest OS is independent of the hypervisor's underlying OS; for example, a single hypervisor can run Windows and Linux VMs simultaneously."
+    },
+    "prompt_id": "Dua karakteristik manakah yang mencerminkan virtual machine (VM)? (Pilih dua.)",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Sebuah VM di hypervisor secara otomatis saling terhubung dengan VM lainnya."
+      },
+      {
+        "id": "B",
+        "text": "Setiap VM pada satu hypervisor selalu berbagi sumber daya secara sama rata."
+      },
+      {
+        "id": "C",
+        "text": "Setiap VM berjalan secara independen dari VM lain di dalam hypervisor yang sama."
+      },
+      {
+        "id": "D",
+        "text": "Beberapa VM beroperasi di atas perangkat keras fisik yang sama."
+      },
+      {
+        "id": "E",
+        "text": "Sistem operasi setiap VM bergantung pada sistem operasi hypervisor-nya."
+      }
+    ],
+    "explanation_id": "Virtualisasi server menggunakan hypervisor untuk mengabstraksikan perangkat keras fisik sehingga beberapa virtual machine (VM) yang terisolasi dapat berjalan bersamaan di satu server fisik. Setiap VM memiliki perangkat keras virtual dan sistem operasi tamu sendiri yang beroperasi independen dari VM lainnya.",
+    "optionExplanations_id": {
+      "A": "Salah: VM terisolasi secara bawaan dan hanya dapat saling berkomunikasi jika dihubungkan secara eksplisit melalui virtual switch atau jaringan virtual.",
+      "B": "Salah: Hypervisor mengalokasikan CPU, RAM, dan penyimpanan secara dinamis sesuai konfigurasi alokasi/reservasi dan kebutuhan, tidak harus sama rata.",
+      "C": "Benar: Setiap VM berjalan di lingkungan terisolasi sehingga gangguan, reboot, atau perubahan pada satu VM tidak memengaruhi VM lain.",
+      "D": "Benar: Virtualisasi memungkinkan banyak VM berbagi CPU, memori, penyimpanan, dan NIC dari perangkat keras fisik yang sama.",
+      "E": "Salah: Sistem operasi tamu (guest OS) pada VM bersifat independen; satu hypervisor dapat menjalankan VM Windows dan Linux secara bersamaan."
+    }
+  },
+  {
+    "pdfQuestionNumber": 203,
+    "domain": "IP Services",
+    "type": "multiple",
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/esm/configuration/15-mt/esm-15-mt-book/esm-syslog.html",
+    "prompt_en": "Which two transport layer protocols carry syslog messages? (Choose two.)",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "TCP"
+      },
+      {
+        "id": "B",
+        "text": "RTP"
+      },
+      {
+        "id": "C",
+        "text": "UDP"
+      },
+      {
+        "id": "D",
+        "text": "IP"
+      },
+      {
+        "id": "E",
+        "text": "ARP"
+      }
+    ],
+    "explanation_en": "Syslog traditionally sends log messages over UDP port 514 for low-overhead delivery. Modern syslog implementations also support TCP (often port 514, 601, or 6514 with TLS) when reliable delivery and acknowledgment of log messages are required.",
+    "optionExplanations_en": {
+      "A": "Correct: Syslog supports TCP as a transport protocol to provide reliable, connection-oriented log delivery (including TLS-encrypted syslog).",
+      "B": "Incorrect: Real-time Transport Protocol (RTP) carries real-time voice and video streams, not system log messages.",
+      "C": "Correct: Syslog uses UDP port 514 by default for fast, connectionless transmission of event log messages.",
+      "D": "Incorrect: IP is a Layer 3 Network layer protocol responsible for logical addressing and routing, not a Layer 4 Transport protocol.",
+      "E": "Incorrect: ARP operates at the Layer 2/3 boundary to resolve IPv4 addresses to MAC addresses and is not a Transport layer protocol."
+    },
+    "prompt_id": "Dua protokol layer transport manakah yang membawa pesan syslog? (Pilih dua.)",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "TCP"
+      },
+      {
+        "id": "B",
+        "text": "RTP"
+      },
+      {
+        "id": "C",
+        "text": "UDP"
+      },
+      {
+        "id": "D",
+        "text": "IP"
+      },
+      {
+        "id": "E",
+        "text": "ARP"
+      }
+    ],
+    "explanation_id": "Syslog secara tradisional mengirim pesan log melalui UDP port 514 agar ringan dan cepat. Implementasi syslog modern juga mendukung TCP (umumnya port 514, 601, atau 6514 dengan TLS) ketika dibutuhkan pengiriman log yang andal dan terkonfirmasi.",
+    "optionExplanations_id": {
+      "A": "Benar: Syslog mendukung TCP sebagai protokol transport untuk pengiriman pesan log yang andal dan berorientasi koneksi (termasuk dengan enkripsi TLS).",
+      "B": "Salah: Real-time Transport Protocol (RTP) digunakan untuk mengalirkan media suara dan video real-time, bukan pesan log sistem.",
+      "C": "Benar: Secara default syslog menggunakan UDP port 514 untuk transmisi pesan log secara cepat tanpa koneksi.",
+      "D": "Salah: IP adalah protokol Layer 3 (Network layer) untuk pengalamatan logis dan routing, bukan protokol Transport layer.",
+      "E": "Salah: ARP bekerja di antara Layer 2 dan Layer 3 untuk memetakan alamat IPv4 ke alamat MAC, bukan protokol Transport layer."
+    }
+  },
+  {
+    "pdfQuestionNumber": 205,
+    "domain": "IP Services",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dns/configuration/xe-16/dns-xe-16-book/dns-config-dns.html",
+    "prompt_en": "What facilitates a Telnet connection between devices by entering the device name?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "Syslog"
+      },
+      {
+        "id": "B",
+        "text": "SNMP"
+      },
+      {
+        "id": "C",
+        "text": "NTP"
+      },
+      {
+        "id": "D",
+        "text": "DNS lookup"
+      }
+    ],
+    "explanation_en": "Network protocols like Telnet require an IP address to establish a TCP session with a remote host. When an administrator specifies a hostname or device name instead of an IP address, a DNS lookup translates that name into its corresponding IP address.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Syslog collects and stores event notification messages from network devices; it does not resolve hostnames to IP addresses.",
+      "B": "Incorrect: SNMP is used for monitoring and managing device status and metrics via MIBs, not for hostname resolution.",
+      "C": "Incorrect: NTP synchronizes time-of-day clocks across network infrastructure and plays no role in translating device names.",
+      "D": "Correct: DNS lookup resolves a human-friendly device name or FQDN into an IP address so Telnet can initiate the connection."
+    },
+    "prompt_id": "Apa yang memfasilitasi koneksi Telnet antar perangkat dengan cara memasukkan nama perangkat?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Syslog"
+      },
+      {
+        "id": "B",
+        "text": "SNMP"
+      },
+      {
+        "id": "C",
+        "text": "NTP"
+      },
+      {
+        "id": "D",
+        "text": "DNS lookup"
+      }
+    ],
+    "explanation_id": "Protokol seperti Telnet membutuhkan alamat IP untuk membangun sesi TCP ke perangkat tujuan. Ketika administrator memasukkan nama perangkat (hostname) alih-alih alamat IP, DNS lookup menerjemahkan nama tersebut menjadi alamat IP yang sesuai.",
+    "optionExplanations_id": {
+      "A": "Salah: Syslog berfungsi mengumpulkan dan menyimpan pesan log peristiwa perangkat jaringan, bukan menerjemahkan nama host ke alamat IP.",
+      "B": "Salah: SNMP digunakan untuk memantau dan mengelola metrik serta status perangkat melalui MIB, bukan untuk resolusi nama perangkat.",
+      "C": "Salah: NTP menyinkronkan waktu jam sistem di seluruh perangkat jaringan dan tidak berperan dalam penerjemahan nama host.",
+      "D": "Benar: DNS lookup menerjemahkan nama perangkat (hostname/FQDN) menjadi alamat IP sehingga koneksi Telnet dapat dimulai."
+    }
+  },
+  {
+    "pdfQuestionNumber": 206,
+    "domain": "Network Fundamentals",
+    "type": "multiple",
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/layer2/configuration_guide/b_layer2_1522e_2960x_cg/b_layer2_1522e_2960x_cg_chapter_0100.html",
+    "prompt_en": "What are two functions of a Layer 2 switch? (Choose two)",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "moves packets between different VLANs"
+      },
+      {
+        "id": "B",
+        "text": "acts as a central point for association and authentication servers"
+      },
+      {
+        "id": "C",
+        "text": "selects the best route between networks on a WAN"
+      },
+      {
+        "id": "D",
+        "text": "makes forwarding decisions based on the MAC address of a packet"
+      },
+      {
+        "id": "E",
+        "text": "moves packets within a VLAN"
+      }
+    ],
+    "explanation_en": "A Layer 2 switch operates at the Data Link layer by learning source MAC addresses and forwarding Ethernet frames based on destination MAC addresses stored in its MAC address table. Because each VLAN represents a separate Layer 2 broadcast domain, a Layer 2 switch forwards traffic within the same VLAN while inter-VLAN traffic requires a Layer 3 device.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Routing traffic between different VLANs requires a Layer 3 device (router or Layer 3 switch), not a Layer 2 switch.",
+      "B": "Incorrect: Acting as a central point for wireless client association and authentication servers describes a Wireless LAN Controller (WLC), not a Layer 2 switch.",
+      "C": "Incorrect: Selecting the best Layer 3 path across WAN networks is a routing function performed by routers.",
+      "D": "Correct: A Layer 2 switch inspects destination MAC addresses and consults its MAC address table to forward frames out the appropriate port.",
+      "E": "Correct: A Layer 2 switch switches frames between ports belonging to the same VLAN (broadcast domain)."
+    },
+    "prompt_id": "Apa dua fungsi dari sebuah Layer 2 switch? (Pilih dua)",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "memindahkan paket antar VLAN yang berbeda"
+      },
+      {
+        "id": "B",
+        "text": "bertindak sebagai titik pusat untuk server asosiasi dan autentikasi"
+      },
+      {
+        "id": "C",
+        "text": "memilih rute terbaik antar jaringan pada WAN"
+      },
+      {
+        "id": "D",
+        "text": "membuat keputusan penerusan berdasarkan alamat MAC dari sebuah paket"
+      },
+      {
+        "id": "E",
+        "text": "memindahkan paket di dalam satu VLAN yang sama"
+      }
+    ],
+    "explanation_id": "Layer 2 switch beroperasi pada Data Link layer dengan mempelajari alamat MAC sumber dan meneruskan frame Ethernet berdasarkan alamat MAC tujuan pada tabel MAC-nya. Karena tiap VLAN merupakan broadcast domain Layer 2 yang terpisah, Layer 2 switch meneruskan trafik di dalam VLAN yang sama, sedangkan komunikasi antar-VLAN membutuhkan perangkat Layer 3.",
+    "optionExplanations_id": {
+      "A": "Salah: Merutekan trafik antar VLAN yang berbeda memerlukan perangkat Layer 3 (router atau Layer 3 switch), bukan Layer 2 switch.",
+      "B": "Salah: Bertindak sebagai titik pusat asosiasi klien dan server autentikasi merupakan peran Wireless LAN Controller (WLC), bukan Layer 2 switch.",
+      "C": "Salah: Memilih jalur terbaik antar jaringan pada WAN adalah fungsi routing pada Layer 3 router.",
+      "D": "Benar: Layer 2 switch memeriksa alamat MAC tujuan dan merujuk tabel alamat MAC untuk meneruskan frame ke port yang tepat.",
+      "E": "Benar: Layer 2 switch meneruskan frame di antara port-port yang berada dalam satu VLAN (broadcast domain) yang sama."
+    }
+  },
+  {
+    "pdfQuestionNumber": 209,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/solutions/enterprise-networks/software-defined-networking/index.html",
+    "prompt_en": "Which plane is centralized in software-defined networking?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "services"
+      },
+      {
+        "id": "B",
+        "text": "application"
+      },
+      {
+        "id": "C",
+        "text": "data"
+      },
+      {
+        "id": "D",
+        "text": "control"
+      }
+    ],
+    "explanation_en": "Software-Defined Networking (SDN) decouples the control plane from individual network devices and centralizes it in a software-based SDN controller. The controller maintains a global view of the network and programs forwarding rules down to the distributed data plane on switches and routers.",
+    "optionExplanations_en": {
+      "A": "Incorrect: 'Services' is not one of the three standard networking architecture planes (data, control, and management).",
+      "B": "Incorrect: Applications sit above the SDN controller and interact with it via northbound APIs; the application layer is not the centralized forwarding control plane.",
+      "C": "Incorrect: The data plane remains distributed across physical and virtual switches and routers to forward packets efficiently.",
+      "D": "Correct: SDN centralizes the control plane intelligence into an SDN controller rather than running independent control planes on every device."
+    },
+    "prompt_id": "Plane manakah yang dipusatkan dalam software-defined networking (SDN)?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "services"
+      },
+      {
+        "id": "B",
+        "text": "application"
+      },
+      {
+        "id": "C",
+        "text": "data"
+      },
+      {
+        "id": "D",
+        "text": "control"
+      }
+    ],
+    "explanation_id": "Software-Defined Networking (SDN) memisahkan control plane dari masing-masing perangkat jaringan dan memusatkannya pada sebuah controller SDN berbasis perangkat lunak. Controller memiliki pandangan menyeluruh atas jaringan dan memprogram aturan penerusan ke data plane yang tetap tersebar di switch serta router.",
+    "optionExplanations_id": {
+      "A": "Salah: 'Services' bukan bagian dari tiga plane standar arsitektur jaringan (data, control, dan management).",
+      "B": "Salah: Lapisan aplikasi berada di atas controller SDN dan berkomunikasi lewat northbound API, bukan plane kendali yang dipusatkan.",
+      "C": "Salah: Data plane tetap terdistribusi di switch dan router fisik maupun virtual untuk meneruskan paket secara cepat.",
+      "D": "Benar: SDN memusatkan kecerdasan control plane ke dalam satu controller SDN alih-alih menjalankannya secara terpisah di tiap perangkat."
+    }
+  },
+  {
+    "pdfQuestionNumber": 212,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/solutions/automation/network-automation.html",
+    "prompt_en": "Why would a network administrator choose to implement automation in a network environment?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "to deploy the management plane separately from the rest of the network"
+      },
+      {
+        "id": "B",
+        "text": "to centralize device information storage"
+      },
+      {
+        "id": "C",
+        "text": "to implement centralized user account management"
+      },
+      {
+        "id": "D",
+        "text": "to simplify the process of maintaining a consistent configuration state across all devices"
+      }
+    ],
+    "explanation_en": "Network automation uses programmatic tools, templates, and APIs (such as Ansible, Python, or Cisco Catalyst Center) to push standardized configurations reliably across many devices. This eliminates manual CLI errors and simplifies keeping all devices in a consistent, compliant configuration state.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Separating the management plane refers to out-of-band management network design, which does not require automation tools.",
+      "B": "Incorrect: Centralizing device inventory or logs is handled by monitoring/CMDB systems (such as SNMP or Syslog), not automation itself.",
+      "C": "Incorrect: Centralized user authentication and account management are provided by AAA protocols like TACACS+ or RADIUS.",
+      "D": "Correct: Automation ensures repeatable, standardized deployments and significantly simplifies maintaining consistent configuration states across large device fleets."
+    },
+    "prompt_id": "Mengapa seorang administrator jaringan memilih untuk menerapkan otomasi di lingkungan jaringan?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "untuk menerapkan management plane secara terpisah dari bagian jaringan lainnya"
+      },
+      {
+        "id": "B",
+        "text": "untuk memusatkan penyimpanan informasi perangkat"
+      },
+      {
+        "id": "C",
+        "text": "untuk menerapkan manajemen akun pengguna yang terpusat"
+      },
+      {
+        "id": "D",
+        "text": "untuk menyederhanakan proses menjaga konsistensi status konfigurasi di seluruh perangkat"
+      }
+    ],
+    "explanation_id": "Otomasi jaringan memanfaatkan alat terprogram, template, dan API (seperti Ansible, Python, atau Cisco Catalyst Center) untuk menerapkan konfigurasi terstandar secara andal ke banyak perangkat. Hal ini mengurangi kesalahan CLI manual serta mempermudah menjaga status konfigurasi tetap konsisten dan sesuai kepatuhan.",
+    "optionExplanations_id": {
+      "A": "Salah: Memisahkan management plane merujuk pada desain jaringan out-of-band management, bukan tujuan utama otomasi jaringan.",
+      "B": "Salah: Pemusatan data inventaris atau log perangkat dilakukan oleh sistem monitoring/CMDB (seperti SNMP atau Syslog), bukan otomasi itu sendiri.",
+      "C": "Salah: Manajemen akun pengguna terpusat disediakan oleh protokol AAA seperti TACACS+ atau RADIUS.",
+      "D": "Benar: Otomasi menjamin penerapan konfigurasi yang seragam dan berulang sehingga sangat menyederhanakan penjagaan konsistensi konfigurasi di seluruh perangkat."
+    }
+  },
+  {
+    "pdfQuestionNumber": 213,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book/fhp-vrrp.html",
+    "prompt_en": "What is a benefit of VRRP?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "It provides traffic load balancing to destinations that are more than two hops from the source."
+      },
+      {
+        "id": "B",
+        "text": "It allows neighbors to share routing table information between each other."
+      },
+      {
+        "id": "C",
+        "text": "It prevents loops in a Layer 2 LAN by forwarding all traffic to a root bridge, which then makes the final forwarding decision"
+      },
+      {
+        "id": "D",
+        "text": "It provides the default gateway redundancy on a LAN using two or more routers"
+      }
+    ],
+    "explanation_en": "Virtual Router Redundancy Protocol (VRRP) is an open-standard First Hop Redundancy Protocol (FHRP) that combines two or more routers into a virtual router sharing a virtual IP and MAC address. If the master router fails, a backup router automatically assumes the virtual gateway role so LAN hosts retain connectivity without changing their default gateway.",
+    "optionExplanations_en": {
+      "A": "Incorrect: VRRP operates at the first-hop LAN gateway and does not perform multi-hop WAN routing load balancing.",
+      "B": "Incorrect: Exchanging routing table information between neighbors is the role of dynamic routing protocols such as OSPF or BGP, not VRRP.",
+      "C": "Incorrect: Preventing Layer 2 loops via a root bridge is the function of Spanning Tree Protocol (STP), and STP does not route traffic through a root bridge for all decisions.",
+      "D": "Correct: VRRP provides automatic default gateway redundancy across two or more routers on a LAN segment so hosts experience minimal disruption on gateway failure."
+    },
+    "prompt_id": "Apa manfaat dari VRRP?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Protokol ini menyediakan load balancing trafik ke tujuan yang berjarak lebih dari dua hop dari sumber."
+      },
+      {
+        "id": "B",
+        "text": "Protokol ini memungkinkan router tetangga saling berbagi informasi tabel routing."
+      },
+      {
+        "id": "C",
+        "text": "Protokol ini mencegah loop pada LAN Layer 2 dengan meneruskan semua trafik ke root bridge yang kemudian mengambil keputusan penerusan akhir."
+      },
+      {
+        "id": "D",
+        "text": "Protokol ini menyediakan redundansi default gateway pada LAN menggunakan dua atau lebih router."
+      }
+    ],
+    "explanation_id": "Virtual Router Redundancy Protocol (VRRP) adalah protokol standar terbuka First Hop Redundancy Protocol (FHRP) yang mengelompokkan dua atau lebih router menjadi satu router virtual dengan alamat IP dan MAC virtual bersama. Jika router Master gagal, router Backup otomatis mengambil alih peran default gateway tanpa perlu mengubah konfigurasi host LAN.",
+    "optionExplanations_id": {
+      "A": "Salah: VRRP bekerja di gateway hop pertama pada LAN lokal dan tidak melakukan load balancing rute WAN multi-hop.",
+      "B": "Salah: Pertukaran informasi tabel routing antar router tetangga dilakukan oleh protokol routing dinamis seperti OSPF atau BGP, bukan VRRP.",
+      "C": "Salah: Pencegahan loop Layer 2 menggunakan root bridge adalah fungsi Spanning Tree Protocol (STP), bukan VRRP.",
+      "D": "Benar: VRRP menyediakan redundansi default gateway secara otomatis menggunakan dua atau lebih router di segmen LAN."
+    }
+  },
+  {
+    "pdfQuestionNumber": 215,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "C"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/26704-nat-faq-00.html",
+    "prompt_en": "Which type of IPv4 address type helps to conserve the globally unique address classes?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "Multicast"
+      },
+      {
+        "id": "B",
+        "text": "Public"
+      },
+      {
+        "id": "C",
+        "text": "Private"
+      },
+      {
+        "id": "D",
+        "text": "Loopback"
+      }
+    ],
+    "explanation_en": "RFC 1918 defines private IPv4 address ranges (10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16) that can be freely reused inside separate internal networks without global registration. Combined with NAT/PAT at the internet edge, private addressing dramatically conserves scarce globally unique public IPv4 addresses.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Multicast addresses (224.0.0.0–239.255.255.255) are used for one-to-many group communication rather than conserving general host unicast space.",
+      "B": "Incorrect: Public IPv4 addresses are the globally unique addresses whose exhaustion private addressing and NAT help slow down.",
+      "C": "Correct: Private IPv4 addresses can be duplicated across countless private organizations and translated via NAT, conserving globally routable public IPv4 space.",
+      "D": "Incorrect: Loopback addresses (127.0.0.0/8) are reserved solely for internal host self-testing and cannot be assigned to LAN interfaces."
+    },
+    "prompt_id": "Jenis alamat IPv4 manakah yang membantu menghemat kelas alamat unik secara global?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Multicast"
+      },
+      {
+        "id": "B",
+        "text": "Public"
+      },
+      {
+        "id": "C",
+        "text": "Private"
+      },
+      {
+        "id": "D",
+        "text": "Loopback"
+      }
+    ],
+    "explanation_id": "RFC 1918 menetapkan rentang alamat IPv4 private (10.0.0.0/8, 172.16.0.0/12, dan 192.168.0.0/16) yang dapat digunakan ulang secara bebas di berbagai jaringan internal tanpa registrasi global. Bersama NAT/PAT di perbatasan internet, pengalamatan private sangat menghemat persediaan alamat IPv4 publik yang unik secara global.",
+    "optionExplanations_id": {
+      "A": "Salah: Alamat Multicast (224.0.0.0–239.255.255.255) dipakai untuk komunikasi grup satu-ke-banyak, bukan untuk menghemat ruang alamat unicast host.",
+      "B": "Salah: Alamat IPv4 Public justru merupakan alamat unik global yang jumlahnya terbatas dan perlu dihemat.",
+      "C": "Benar: Alamat IPv4 Private dapat dipakai berulang di berbagai organisasi dan diterjemahkan dengan NAT sehingga menghemat alamat IPv4 publik global.",
+      "D": "Salah: Alamat Loopback (127.0.0.0/8) dicadangkan khusus untuk pengujian internal pada host itu sendiri dan tidak dapat dipakai untuk komunikasi jaringan."
+    }
+  },
+  {
+    "pdfQuestionNumber": 216,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "C"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/products/security/what-is-a-zero-day-exploit.html",
+    "prompt_en": "What is a zero-day exploit?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "It is when the network is saturated with malicious traffic that overloads resources and bandwidth."
+      },
+      {
+        "id": "B",
+        "text": "It is when the perpetrator inserts itself in a conversation between two parties and captures or alters data."
+      },
+      {
+        "id": "C",
+        "text": "It is when a new network vulnerability is discovered before a fix is available."
+      },
+      {
+        "id": "D",
+        "text": "It is when an attacker inserts malicious code into a SQL server."
+      }
+    ],
+    "explanation_en": "A zero-day exploit takes advantage of a previously unknown security flaw in software, firmware, or hardware before the vendor has created and released a patch. Because defenders have had 'zero days' to remediate the flaw, zero-day attacks are especially difficult to block with signature-based defenses.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Saturating a network or server with traffic to exhaust resources describes a Denial-of-Service (DoS) or DDoS attack.",
+      "B": "Incorrect: Positioning between two communicating parties to eavesdrop on or modify traffic describes a Man-in-the-Middle (MitM) attack.",
+      "C": "Correct: A zero-day exploit targets a newly discovered vulnerability before any vendor fix or patch has been made available.",
+      "D": "Incorrect: Injecting malicious database queries into an application or SQL server describes a SQL injection attack."
+    },
+    "prompt_id": "Apa yang dimaksud dengan zero-day exploit?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Kondisi ketika jaringan dibanjiri trafik berbahaya yang membebani sumber daya dan bandwidth."
+      },
+      {
+        "id": "B",
+        "text": "Kondisi ketika pelaku menyisipkan diri di tengah percakapan dua pihak dan menangkap atau mengubah data."
+      },
+      {
+        "id": "C",
+        "text": "Kondisi ketika kerentanan jaringan baru ditemukan sebelum perbaikan (patch) tersedia."
+      },
+      {
+        "id": "D",
+        "text": "Kondisi ketika penyerang menyisipkan kode berbahaya ke dalam server SQL."
+      }
+    ],
+    "explanation_id": "Zero-day exploit memanfaatkan celah keamanan yang baru ditemukan pada perangkat lunak, firmware, atau perangkat keras sebelum vendor sempat merilis perbaikan atau patch. Karena pihak bertahan memiliki 'nol hari' untuk menambal celah tersebut, serangan ini sulit dicegah hanya dengan deteksi berbasis signature.",
+    "optionExplanations_id": {
+      "A": "Salah: Membanjiri jaringan atau server dengan trafik hingga kehabisan sumber daya dan bandwidth merupakan serangan Denial-of-Service (DoS/DDoS).",
+      "B": "Salah: Menyisipkan diri di antara dua pihak yang berkomunikasi untuk menyadap atau memodifikasi data adalah serangan Man-in-the-Middle (MitM).",
+      "C": "Benar: Zero-day exploit terjadi saat kerentanan baru dieksploitasi sebelum tersedia perbaikan resmi dari vendor.",
+      "D": "Salah: Menyisipkan perintah berbahaya ke dalam kueri basis data SQL adalah serangan SQL injection."
+    }
+  },
+  {
+    "pdfQuestionNumber": 219,
+    "domain": "IP Services",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_classn/configuration/xe-16/qos-classn-xe-16-book/qos-classn-overview.html",
+    "prompt_en": "What is the purpose of classifying network traffic in QoS?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "configures traffic-matching rules on network devices"
+      },
+      {
+        "id": "B",
+        "text": "services traffic according to its class"
+      },
+      {
+        "id": "C",
+        "text": "writes the class identifier of a packet to a dedicated field in the packet header"
+      },
+      {
+        "id": "D",
+        "text": "identifies the type of traffic that will receive a particular treatment"
+      }
+    ],
+    "explanation_en": "Classification is the foundational step in Quality of Service (QoS) where a network device inspects packet characteristics (such as IP addresses, ports, protocols, or existing DSCP/CoS values) to identify traffic types. Once classified, traffic can be marked, policed, shaped, or queued to receive specific forwarding treatment.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Defining traffic-matching rules (such as creating class-maps) is the CLI configuration step rather than the functional purpose of classification.",
+      "B": "Incorrect: Servicing traffic according to its assigned class is performed later by queuing, scheduling, and congestion-management mechanisms.",
+      "C": "Incorrect: Writing a class identifier (such as CoS or DSCP bits) into a packet header is the function of QoS **marking**, not classification.",
+      "D": "Correct: Classification identifies and categorizes specific traffic flows so subsequent QoS policies can apply the appropriate treatment."
+    },
+    "prompt_id": "Apa tujuan dari mengklasifikasikan trafik jaringan dalam QoS?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "mengonfigurasi aturan pencocokan trafik pada perangkat jaringan"
+      },
+      {
+        "id": "B",
+        "text": "melayani trafik sesuai dengan kelasnya"
+      },
+      {
+        "id": "C",
+        "text": "menuliskan pengidentifikasi kelas paket ke bidang khusus di dalam header paket"
+      },
+      {
+        "id": "D",
+        "text": "mengidentifikasi jenis trafik yang akan menerima perlakuan tertentu"
+      }
+    ],
+    "explanation_id": "Klasifikasi adalah langkah dasar dalam Quality of Service (QoS) ketika perangkat jaringan memeriksa karakteristik paket (seperti alamat IP, port, protokol, atau nilai DSCP/CoS) untuk mengenali jenis trafiknya. Setelah terklasifikasi, trafik tersebut dapat diberi tanda (marking), dibatasi, atau diprioritaskan sesuai kebijakan QoS.",
+    "optionExplanations_id": {
+      "A": "Salah: Mengonfigurasi aturan pencocokan trafik (seperti membuat class-map) adalah langkah implementasi perintah, bukan tujuan konseptual klasifikasi.",
+      "B": "Salah: Melayani trafik berdasarkan kelasnya merupakan tugas mekanisme antrean (queuing) dan penjadwalan setelah klasifikasi.",
+      "C": "Salah: Menulis nilai kelas (seperti CoS atau DSCP) ke header paket merupakan fungsi QoS **marking**, bukan klasifikasi.",
+      "D": "Benar: Klasifikasi bertujuan mengidentifikasi jenis trafik agar paket tersebut dapat diberikan perlakuan QoS yang sesuai."
+    }
+  },
+  {
+    "pdfQuestionNumber": 220,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "A"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+    "prompt_en": "What does physical access control regulate?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "access to networking equipment and facilities"
+      },
+      {
+        "id": "B",
+        "text": "access to computer networks and file systems"
+      },
+      {
+        "id": "C",
+        "text": "access to servers to prevent malicious activity"
+      },
+      {
+        "id": "D",
+        "text": "access to specific networks based on business function"
+      }
+    ],
+    "explanation_en": "Physical access control is a core security program element focused on restricting physical entry to buildings, data centers, wiring closets, and hardware racks. Controls such as badge readers, locked cabinets, security guards, and biometric scanners prevent unauthorized tampering, theft, or console port access.",
+    "optionExplanations_en": {
+      "A": "Correct: Physical access control governs who can physically enter facilities and touch or access networking hardware and servers.",
+      "B": "Incorrect: Controlling access to computer networks and file systems is handled by logical access controls (authentication, ACLs, and OS permissions).",
+      "C": "Incorrect: Preventing malicious software or unauthorized logical server operations relies on logical security controls (firewalls, IDS/IPS, AAA), not physical controls alone.",
+      "D": "Incorrect: Restricting access to network segments by job role is logical network segmentation (VLANs, ACLs, role-based access control)."
+    },
+    "prompt_id": "Apa yang diatur oleh kontrol akses fisik (physical access control)?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "akses ke peralatan jaringan dan fasilitas fisik"
+      },
+      {
+        "id": "B",
+        "text": "akses ke jaringan komputer dan sistem berkas"
+      },
+      {
+        "id": "C",
+        "text": "akses ke server untuk mencegah aktivitas berbahaya"
+      },
+      {
+        "id": "D",
+        "text": "akses ke jaringan tertentu berdasarkan fungsi bisnis"
+      }
+    ],
+    "explanation_id": "Kontrol akses fisik adalah elemen penting program keamanan yang membatasi akses masuk secara fisik ke gedung, ruang server, lemari kabel, dan perangkat keras jaringan. Mekanisme seperti kartu akses (badge), kunci rak, penjaga keamanan, dan biometrik mencegah pencurian, perusakan, atau penyambungan kabel konsol secara ilegal.",
+    "optionExplanations_id": {
+      "A": "Benar: Kontrol akses fisik mengatur siapa saja yang boleh memasuki fasilitas dan mengakses perangkat keras jaringan secara langsung.",
+      "B": "Salah: Pembatasan akses ke jaringan komputer dan sistem berkas diatur oleh kontrol akses logis (autentikasi, ACL, dan izin sistem operasi).",
+      "C": "Salah: Pencegahan aktivitas berbahaya secara logis pada server dilakukan oleh firewall, IDS/IPS, dan kontrol AAA, bukan semata kontrol fisik.",
+      "D": "Salah: Pembatasan akses segmen jaringan berdasarkan peran bisnis merupakan segmentasi jaringan logis (VLAN, ACL, RBAC)."
+    }
+  },
+  {
+    "pdfQuestionNumber": 222,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "B"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Small_Business/SOHO_Design.html",
+    "prompt_en": "Which WAN access technology is preferred for a small office/home office architecture?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "Integrated Services Digital Network switching"
+      },
+      {
+        "id": "B",
+        "text": "broadband cable access"
+      },
+      {
+        "id": "C",
+        "text": "frame-relay packet switching"
+      },
+      {
+        "id": "D",
+        "text": "dedicated point-to-point leased line"
+      }
+    ],
+    "explanation_en": "Small office/home office (SOHO) deployments require affordable, high-speed internet connectivity without expensive enterprise circuits. Broadband cable (along with DSL or fiber broadband) provides high throughput at low cost and is widely available for SOHO environments.",
+    "optionExplanations_en": {
+      "A": "Incorrect: ISDN is an obsolete, low-bandwidth circuit-switched technology largely retired by service providers.",
+      "B": "Correct: Broadband cable access delivers high internet speeds at an economical price point ideal for SOHO architectures.",
+      "C": "Incorrect: Frame Relay is a legacy enterprise WAN technology that has been replaced by MPLS, broadband, and SD-WAN.",
+      "D": "Incorrect: Dedicated point-to-point leased lines are costly enterprise circuits overkill for typical SOHO budgets and needs."
+    },
+    "prompt_id": "Teknologi akses WAN manakah yang paling sesuai untuk arsitektur small office/home office (SOHO)?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Integrated Services Digital Network (ISDN) switching"
+      },
+      {
+        "id": "B",
+        "text": "akses kabel broadband (broadband cable access)"
+      },
+      {
+        "id": "C",
+        "text": "frame-relay packet switching"
+      },
+      {
+        "id": "D",
+        "text": "dedicated point-to-point leased line"
+      }
+    ],
+    "explanation_id": "Lingkungan small office/home office (SOHO) membutuhkan konektivitas internet berkecepatan tinggi dengan biaya terjangkau tanpa sirkuit enterprise yang mahal. Akses kabel broadband (bersama DSL atau fiber broadband) menawarkan throughput tinggi dengan biaya ekonomis serta ketersediaan luas untuk SOHO.",
+    "optionExplanations_id": {
+      "A": "Salah: ISDN adalah teknologi circuit-switched lawas berkecepatan rendah yang sudah banyak dihentikan oleh penyedia layanan.",
+      "B": "Benar: Akses kabel broadband menyediakan kecepatan internet tinggi dengan biaya yang efisien untuk kebutuhan arsitektur SOHO.",
+      "C": "Salah: Frame Relay merupakan teknologi WAN enterprise generasi lama yang telah digantikan oleh MPLS, broadband, dan SD-WAN.",
+      "D": "Salah: Dedicated point-to-point leased line berbiaya tinggi dan ditujukan untuk kebutuhan korporat/enterprise, bukan SOHO."
+    }
+  },
+  {
+    "pdfQuestionNumber": 223,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "correctAnswers": [
+      "A"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1612/b_1612_programmability_cg/restconf_programmable_interface.html",
+    "prompt_en": "Which protocol does a REST API use to communicate?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "HTTP"
+      },
+      {
+        "id": "B",
+        "text": "STP"
+      },
+      {
+        "id": "C",
+        "text": "SSH"
+      },
+      {
+        "id": "D",
+        "text": "SNMP"
+      }
+    ],
+    "explanation_en": "REST (Representational State Transfer) APIs communicate using HTTP (or HTTPS for encrypted transport), leveraging HTTP request methods (GET, POST, PUT, PATCH, DELETE), URIs, headers, and status codes to exchange structured data payloads like JSON or XML.",
+    "optionExplanations_en": {
+      "A": "Correct: REST APIs rely on HTTP/HTTPS as their transport and application communication protocol.",
+      "B": "Incorrect: Spanning Tree Protocol (STP) is a Layer 2 protocol used by switches to prevent switching loops, not for APIs.",
+      "C": "Incorrect: SSH provides encrypted command-line access and transport for protocols like NETCONF and Ansible, rather than REST APIs.",
+      "D": "Incorrect: SNMP is a traditional network management protocol using MIBs and OIDs rather than RESTful HTTP calls."
+    },
+    "prompt_id": "Protokol manakah yang digunakan oleh REST API untuk berkomunikasi?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "HTTP"
+      },
+      {
+        "id": "B",
+        "text": "STP"
+      },
+      {
+        "id": "C",
+        "text": "SSH"
+      },
+      {
+        "id": "D",
+        "text": "SNMP"
+      }
+    ],
+    "explanation_id": "REST (Representational State Transfer) API berkomunikasi menggunakan protokol HTTP (atau HTTPS untuk enkripsi), dengan memanfaatkan metode permintaan HTTP (GET, POST, PUT, PATCH, DELETE), URI, header, serta kode status untuk bertukar payload data seperti JSON atau XML.",
+    "optionExplanations_id": {
+      "A": "Benar: REST API menggunakan HTTP/HTTPS sebagai protokol komunikasi utamanya.",
+      "B": "Salah: Spanning Tree Protocol (STP) adalah protokol Layer 2 pada switch untuk mencegah loop jaringan, bukan untuk API.",
+      "C": "Salah: SSH menyediakan akses CLI terenkripsi serta transport untuk NETCONF/Ansible, bukan untuk REST API.",
+      "D": "Salah: SNMP adalah protokol manajemen jaringan tradisional berbasis MIB/OID, bukan panggilan HTTP RESTful."
+    }
+  },
+  {
+    "pdfQuestionNumber": 225,
+    "domain": "Network Access",
+    "type": "single",
+    "correctAnswers": [
+      "B"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/8-5/config-guide/b_cg85/controller_administration.html",
+    "prompt_en": "Which feature on the Cisco Wireless LAN Controller when enabled restricts management access from specific networks?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "RADIUS"
+      },
+      {
+        "id": "B",
+        "text": "CPU ACL"
+      },
+      {
+        "id": "C",
+        "text": "Flex ACL"
+      },
+      {
+        "id": "D",
+        "text": "TACACS"
+      }
+    ],
+    "explanation_en": "On a Cisco Wireless LAN Controller (WLC), a CPU ACL filters IP packets destined for the controller's internal CPU (management plane), such as HTTPS, SSH, Telnet, and SNMP traffic. Applying a CPU ACL restricts management access so only authorized source IP subnets can administer the WLC.",
+    "optionExplanations_en": {
+      "A": "Incorrect: RADIUS is an AAA protocol for authenticating wireless clients or users, not for filtering management IP subnets hitting the WLC CPU.",
+      "B": "Correct: A CPU ACL on a Cisco WLC controls and restricts traffic reaching the controller's CPU, including management access from specific networks.",
+      "C": "Incorrect: Flex ACLs are applied to FlexConnect APs to filter wireless client data traffic locally, not WLC management access.",
+      "D": "Incorrect: TACACS+ authenticates and authorizes administrator logins and commands, rather than filtering management source IP addresses at the WLC CPU."
+    },
+    "prompt_id": "Fitur manakah pada Cisco Wireless LAN Controller yang ketika diaktifkan akan membatasi akses manajemen dari jaringan tertentu?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "RADIUS"
+      },
+      {
+        "id": "B",
+        "text": "CPU ACL"
+      },
+      {
+        "id": "C",
+        "text": "Flex ACL"
+      },
+      {
+        "id": "D",
+        "text": "TACACS"
+      }
+    ],
+    "explanation_id": "Pada Cisco Wireless LAN Controller (WLC), CPU ACL menyaring paket IP yang ditujukan ke CPU internal controller (management plane), seperti trafik HTTPS, SSH, Telnet, dan SNMP. Dengan mengaktifkan CPU ACL, akses manajemen hanya diizinkan dari subnet IP sumber tertentu.",
+    "optionExplanations_id": {
+      "A": "Salah: RADIUS adalah protokol AAA untuk autentikasi klien nirkabel atau pengguna, bukan penyaring subnet IP manajemen menuju CPU WLC.",
+      "B": "Benar: CPU ACL pada Cisco WLC menyaring dan membatasi trafik yang menuju CPU controller, termasuk akses manajemen dari jaringan tertentu.",
+      "C": "Salah: Flex ACL diterapkan pada access point mode FlexConnect untuk menyaring trafik data klien secara lokal, bukan akses manajemen WLC.",
+      "D": "Salah: TACACS+ menangani autentikasi dan otorisasi login administrator, bukan pemfilteran alamat IP sumber di CPU WLC."
+    }
+  },
+  {
+    "pdfQuestionNumber": 227,
+    "domain": "IP Services",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-16/nat-xe-16-book/iadnat-addr-consv.html",
+    "prompt_en": "Which command creates a static NAT binding for a PC address of 10.1.1.1 to the public routable address 209.165.200.225 assigned to the PC?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "R1(config)#ip nat outside source static 10.1.1.1 209.165.200.225"
+      },
+      {
+        "id": "B",
+        "text": "R1(config)#ip nat inside source static 209.165.200.225 10.1.1.1"
+      },
+      {
+        "id": "C",
+        "text": "R1(config)#ip nat outside source static 209.165.200.225 10.1.1.1"
+      },
+      {
+        "id": "D",
+        "text": "R1(config)#ip nat inside source static 10.1.1.1 209.165.200.225"
+      }
+    ],
+    "explanation_en": "Cisco IOS static inside source NAT uses the syntax `ip nat inside source static <local-ip> <global-ip>`. Because 10.1.1.1 is the PC's inside local private address and 209.165.200.225 is its assigned inside global public address, `ip nat inside source static 10.1.1.1 209.165.200.225` creates the correct one-to-one mapping.",
+    "optionExplanations_en": {
+      "A": "Incorrect: `ip nat outside source static` translates addresses originating from the outside interface rather than an internal PC's inside local address.",
+      "B": "Incorrect: This reverses the syntax order by placing the public inside global address before the private inside local address.",
+      "C": "Incorrect: This incorrectly uses `outside source static` instead of `inside source static` and reverses the IP address arguments.",
+      "D": "Correct: `ip nat inside source static 10.1.1.1 209.165.200.225` properly maps the inside local IP (10.1.1.1) to the inside global public IP (209.165.200.225)."
+    },
+    "prompt_id": "Perintah manakah yang membuat binding static NAT untuk alamat PC 10.1.1.1 ke alamat publik yang dapat dirutekan 209.165.200.225 yang ditetapkan untuk PC tersebut?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "R1(config)#ip nat outside source static 10.1.1.1 209.165.200.225"
+      },
+      {
+        "id": "B",
+        "text": "R1(config)#ip nat inside source static 209.165.200.225 10.1.1.1"
+      },
+      {
+        "id": "C",
+        "text": "R1(config)#ip nat outside source static 209.165.200.225 10.1.1.1"
+      },
+      {
+        "id": "D",
+        "text": "R1(config)#ip nat inside source static 10.1.1.1 209.165.200.225"
+      }
+    ],
+    "explanation_id": "Konfigurasi static inside source NAT pada Cisco IOS menggunakan sintaks `ip nat inside source static <local-ip> <global-ip>`. Karena 10.1.1.1 adalah alamat private inside local milik PC dan 209.165.200.225 adalah alamat publik inside global-nya, perintah `ip nat inside source static 10.1.1.1 209.165.200.225` menghasilkan pemetaan satu-ke-satu yang benar.",
+    "optionExplanations_id": {
+      "A": "Salah: Perintah `ip nat outside source static` menerjemahkan alamat yang berasal dari antarmuka luar (outside), bukan alamat internal PC.",
+      "B": "Salah: Urutan argumen terbalik karena menempatkan alamat publik (inside global) sebelum alamat private (inside local).",
+      "C": "Salah: Perintah ini keliru menggunakan `outside source static` serta menukar posisi alamat IP lokal dan global.",
+      "D": "Benar: `ip nat inside source static 10.1.1.1 209.165.200.225` memetakan IP inside local (10.1.1.1) ke IP publik inside global (209.165.200.225) dengan tepat."
+    }
+  },
+  {
+    "pdfQuestionNumber": 228,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "A"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-3/config-guide/b_wl_17_3_cg/m_wpa3.html",
+    "prompt_en": "What is a function of Opportunistic Wireless Encryption in an environment?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "protect traffic on open networks"
+      },
+      {
+        "id": "B",
+        "text": "provide authentication"
+      },
+      {
+        "id": "C",
+        "text": "offer compression"
+      },
+      {
+        "id": "D",
+        "text": "increase security by using a WEP connection"
+      }
+    ],
+    "explanation_en": "Opportunistic Wireless Encryption (OWE), also branded as Wi-Fi Enhanced Open, automatically establishes individualized encrypted sessions using Diffie-Hellman key exchange on open Wi-Fi networks. This protects wireless user traffic from passive over-the-air eavesdropping without requiring a password or pre-shared key.",
+    "optionExplanations_en": {
+      "A": "Correct: OWE encrypts over-the-air frames on open/public wireless networks where no passphrase or 802.1X login is used.",
+      "B": "Incorrect: OWE is unauthenticated encryption—it encrypts the link privately for each client without verifying client or AP identity.",
+      "C": "Incorrect: OWE provides cryptographic confidentiality using Diffie-Hellman and AES-CCMP, not data compression.",
+      "D": "Incorrect: WEP is a deprecated, easily broken standard; OWE uses modern WPA3-era encryption mechanisms instead of WEP."
+    },
+    "prompt_id": "Apa fungsi dari Opportunistic Wireless Encryption (OWE) dalam sebuah lingkungan jaringan?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "melindungi trafik pada jaringan terbuka (open networks)"
+      },
+      {
+        "id": "B",
+        "text": "menyediakan autentikasi"
+      },
+      {
+        "id": "C",
+        "text": "menawarkan kompresi data"
+      },
+      {
+        "id": "D",
+        "text": "meningkatkan keamanan dengan menggunakan koneksi WEP"
+      }
+    ],
+    "explanation_id": "Opportunistic Wireless Encryption (OWE), yang juga dikenal sebagai Wi-Fi Enhanced Open, secara otomatis membangun sesi terenkripsi unik per klien menggunakan pertukaran kunci Diffie-Hellman pada jaringan Wi-Fi terbuka. Fitur ini melindungi trafik pengguna dari penyadapan pasif di udara tanpa memerlukan kata sandi atau pre-shared key.",
+    "optionExplanations_id": {
+      "A": "Benar: OWE mengenkripsi frame nirkabel di udara pada jaringan terbuka/publik yang tidak menggunakan kata sandi maupun autentikasi 802.1X.",
+      "B": "Salah: OWE bersifat enkripsi tanpa autentikasi—ia mengenkripsi sesi tiap klien tanpa memverifikasi identitas klien maupun access point.",
+      "C": "Salah: OWE menyediakan kerahasiaan kriptografis berbasis Diffie-Hellman dan AES-CCMP, bukan kompresi data.",
+      "D": "Salah: WEP adalah protokol usang yang tidak aman; OWE menggunakan mekanisme enkripsi modern era WPA3, bukan WEP."
+    }
+  },
+  {
+    "pdfQuestionNumber": 229,
+    "domain": "IP Services",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/configuration/15mt/fundamentals-15mt-book/cf-ifs.html",
+    "prompt_en": "What is a capability of FTP in network management operations?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "offers proprietary support at the session layer when transferring data"
+      },
+      {
+        "id": "B",
+        "text": "encrypts data before sending between data resources"
+      },
+      {
+        "id": "C",
+        "text": "devices are directly connected and use UDP to pass file information"
+      },
+      {
+        "id": "D",
+        "text": "uses separate control and data connections to move files between server and client"
+      }
+    ],
+    "explanation_en": "File Transfer Protocol (FTP) is a standard TCP-based Application layer protocol widely used to transfer Cisco IOS images and configuration files. FTP separates signaling from file transfer by using TCP port 21 for the control connection and TCP port 20 (or an ephemeral passive port) for the data connection.",
+    "optionExplanations_en": {
+      "A": "Incorrect: FTP is an open IETF standard (RFC 959) operating at the Application layer, not a proprietary Session layer protocol.",
+      "B": "Incorrect: Standard FTP transmits usernames, passwords, and file contents in cleartext; encryption requires FTPS or SFTP.",
+      "C": "Incorrect: FTP runs over TCP across routed networks; using UDP for simple file transfers describes TFTP rather than FTP.",
+      "D": "Correct: FTP establishes a dedicated TCP control connection (port 21) for commands and a separate TCP data connection (port 20/passive) for transferring files."
+    },
+    "prompt_id": "Apa kemampuan yang dimiliki FTP dalam operasi manajemen jaringan?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "menawarkan dukungan proprietary di session layer saat mentransfer data"
+      },
+      {
+        "id": "B",
+        "text": "mengenkripsi data sebelum mengirimkannya antar sumber data"
+      },
+      {
+        "id": "C",
+        "text": "perangkat terhubung langsung dan menggunakan UDP untuk mengirim informasi berkas"
+      },
+      {
+        "id": "D",
+        "text": "menggunakan koneksi kontrol dan koneksi data yang terpisah untuk memindahkan berkas antara server dan klien"
+      }
+    ],
+    "explanation_id": "File Transfer Protocol (FTP) adalah protokol Application layer standar berbasis TCP yang umum digunakan untuk mentransfer image Cisco IOS dan berkas konfigurasi. FTP memisahkan jalur perintah dan transfer data dengan memakai TCP port 21 untuk koneksi kontrol dan TCP port 20 (atau port pasif) untuk koneksi data.",
+    "optionExplanations_id": {
+      "A": "Salah: FTP adalah standar terbuka IETF (RFC 959) yang bekerja di Application layer, bukan protokol proprietary di Session layer.",
+      "B": "Salah: FTP standar mengirim kredensial dan isi berkas dalam teks polos (cleartext); enkripsi memerlukan FTPS atau SFTP.",
+      "C": "Salah: FTP berjalan di atas TCP melintasi jaringan terutekan; penggunaan UDP untuk transfer berkas sederhana adalah ciri TFTP, bukan FTP.",
+      "D": "Benar: FTP membuka koneksi kontrol TCP terpisah (port 21) untuk perintah dan koneksi data TCP terpisah (port 20/pasif) untuk memindahkan berkas."
+    }
+  },
+  {
+    "pdfQuestionNumber": 230,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "A"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html",
+    "prompt_en": "A network engineer must configure an interface with IP address 10.10.10.145 and a subnet mask equivalent to 11111111.11111111.11111111.11111000. Which subnet mask must the engineer use?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "/29"
+      },
+      {
+        "id": "B",
+        "text": "/28"
+      },
+      {
+        "id": "C",
+        "text": "/30"
+      },
+      {
+        "id": "D",
+        "text": "/27"
+      }
+    ],
+    "explanation_en": "CIDR prefix notation counts the number of consecutive 1-bits in the subnet mask. In `11111111.11111111.11111111.11111000`, the first three octets contribute 24 bits (8 + 8 + 8) and the fourth octet contributes 5 bits (`11111000` = 248), giving 24 + 5 = `/29`.",
+    "optionExplanations_en": {
+      "A": "Correct: Counting the consecutive 1-bits gives 8 + 8 + 8 + 5 = 29, which corresponds to `/29` (255.255.255.248).",
+      "B": "Incorrect: `/28` equals 255.255.255.240, whose last octet in binary is `11110000` (4 ones, not 5).",
+      "C": "Incorrect: `/30` equals 255.255.255.252, whose last octet in binary is `11111100` (6 ones, not 5).",
+      "D": "Incorrect: `/27` equals 255.255.255.224, whose last octet in binary is `11100000` (3 ones, not 5)."
+    },
+    "prompt_id": "Seorang network engineer harus mengonfigurasi antarmuka dengan alamat IP 10.10.10.145 dan subnet mask yang setara dengan 11111111.11111111.11111111.11111000. Subnet mask manakah yang harus digunakan?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "/29"
+      },
+      {
+        "id": "B",
+        "text": "/28"
+      },
+      {
+        "id": "C",
+        "text": "/30"
+      },
+      {
+        "id": "D",
+        "text": "/27"
+      }
+    ],
+    "explanation_id": "Notasi prefiks CIDR menghitung jumlah bit 1 yang berurutan pada subnet mask. Pada `11111111.11111111.11111111.11111000`, tiga oktet pertama menyumbang 24 bit (8 + 8 + 8) dan oktet keempat menyumbang 5 bit (`11111000` = 248), sehingga totalnya adalah `/29`.",
+    "optionExplanations_id": {
+      "A": "Benar: Jumlah bit 1 berurutan adalah 8 + 8 + 8 + 5 = 29, yang setara dengan prefiks `/29` (255.255.255.248).",
+      "B": "Salah: `/28` setara dengan 255.255.255.240 yang oktet terakhirnya dalam biner adalah `11110000` (4 bit satu, bukan 5).",
+      "C": "Salah: `/30` setara dengan 255.255.255.252 yang oktet terakhirnya dalam biner adalah `11111100` (6 bit satu, bukan 5).",
+      "D": "Salah: `/27` setara dengan 255.255.255.224 yang oktet terakhirnya dalam biner adalah `11100000` (3 bit satu, bukan 5)."
+    }
+  },
+  {
+    "pdfQuestionNumber": 233,
+    "domain": "Network Access",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/8-5/config-guide/b_cg85/radio_resource_management.html",
+    "prompt_en": "An engineer observes high usage on the 2.4GHz channels and lower usage on the 5GHz channels. What must be configured to allow clients to preferentially use 5GHz access points?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "Re-Anchor Roamed Clients"
+      },
+      {
+        "id": "B",
+        "text": "11ac MU-MIMO"
+      },
+      {
+        "id": "C",
+        "text": "EAP Split Tunnel"
+      },
+      {
+        "id": "D",
+        "text": "Client Band Select"
+      }
+    ],
+    "explanation_en": "Client Band Select (band steering) on Cisco Wireless LAN Controllers encourages dual-band wireless clients to connect to the less-congested 5 GHz band instead of 2.4 GHz. It does this by suppressing or delaying probe responses on the 2.4 GHz radio so capable clients associate with 5 GHz first.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Re-Anchor Roamed Clients controls mobility anchoring behavior for guest/roamed clients across WLCs, not frequency band selection.",
+      "B": "Incorrect: 802.11ac MU-MIMO lets an AP send data streams to multiple 5 GHz clients simultaneously, but it does not steer 2.4 GHz clients onto 5 GHz.",
+      "C": "Incorrect: EAP Split Tunnel is not a Cisco WLC radio resource management feature for steering clients between 2.4 GHz and 5 GHz.",
+      "D": "Correct: Client Band Select steers dual-band clients away from congested 2.4 GHz channels toward 5 GHz access point radios."
+    },
+    "prompt_id": "Seorang engineer mengamati penggunaan kanal 2.4GHz yang tinggi dan penggunaan kanal 5GHz yang lebih rendah. Apa yang harus dikonfigurasi agar klien memprioritaskan penggunaan access point 5GHz?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Re-Anchor Roamed Clients"
+      },
+      {
+        "id": "B",
+        "text": "11ac MU-MIMO"
+      },
+      {
+        "id": "C",
+        "text": "EAP Split Tunnel"
+      },
+      {
+        "id": "D",
+        "text": "Client Band Select"
+      }
+    ],
+    "explanation_id": "Client Band Select (band steering) pada Cisco Wireless LAN Controller mengarahkan klien nirkabel dual-band agar memilih pita 5 GHz yang lebih lengang daripada 2.4 GHz. Fitur ini bekerja dengan menahan atau menunda probe response pada radio 2.4 GHz sehingga klien yang mendukung 5 GHz berasosiasi ke 5 GHz terlebih dahulu.",
+    "optionExplanations_id": {
+      "A": "Salah: Re-Anchor Roamed Clients mengatur mekanisme mobility anchor saat klien berpindah antar WLC, bukan pemilihan pita frekuensi.",
+      "B": "Salah: 802.11ac MU-MIMO memungkinkan AP mengirim aliran data ke beberapa klien 5 GHz secara bersamaan, tetapi tidak mengarahkan klien 2.4 GHz ke 5 GHz.",
+      "C": "Salah: EAP Split Tunnel bukan fitur manajemen frekuensi WLC untuk mengarahkan klien dari 2.4 GHz ke 5 GHz.",
+      "D": "Benar: Client Band Select mengarahkan klien dual-band agar menjauhi kanal 2.4 GHz yang padat dan memilih radio 5 GHz."
+    }
+  },
+  {
+    "pdfQuestionNumber": 234,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "A"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/solutions/data-center-virtualization/what-is-virtualization.html",
+    "prompt_en": "Which component controls and distributes physical resources for each virtual machine?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "Hypervisor"
+      },
+      {
+        "id": "B",
+        "text": "CPU"
+      },
+      {
+        "id": "C",
+        "text": "physical enclosure"
+      },
+      {
+        "id": "D",
+        "text": "OS"
+      }
+    ],
+    "explanation_en": "A hypervisor (Virtual Machine Monitor) is the software or firmware layer that sits between physical hardware and virtual machines. It abstracts the host's compute, memory, storage, and network resources and dynamically schedules and distributes them to each VM.",
+    "optionExplanations_en": {
+      "A": "Correct: The hypervisor manages, isolates, and allocates physical host resources (CPU, RAM, storage, NICs) across all running VMs.",
+      "B": "Incorrect: The physical CPU executes compute instructions, but the hypervisor is the component that schedules and distributes CPU time among VMs.",
+      "C": "Incorrect: The physical enclosure is merely the server chassis or blade housing and performs no resource virtualization or distribution.",
+      "D": "Incorrect: Each VM's guest OS only manages the virtual resources allocated to it by the hypervisor, not the shared physical host resources."
+    },
+    "prompt_id": "Komponen manakah yang mengendalikan dan mendistribusikan sumber daya fisik untuk setiap virtual machine?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Hypervisor"
+      },
+      {
+        "id": "B",
+        "text": "CPU"
+      },
+      {
+        "id": "C",
+        "text": "enclosure fisik"
+      },
+      {
+        "id": "D",
+        "text": "OS"
+      }
+    ],
+    "explanation_id": "Hypervisor (Virtual Machine Monitor) adalah lapisan perangkat lunak atau firmware yang berada di antara perangkat keras fisik dan virtual machine. Hypervisor mengabstraksikan sumber daya CPU, memori, penyimpanan, dan jaringan milik host serta menjadwalkan dan mendistribusikannya ke setiap VM.",
+    "optionExplanations_id": {
+      "A": "Benar: Hypervisor mengelola, mengisolasi, dan mengalokasikan sumber daya host fisik (CPU, RAM, penyimpanan, NIC) ke seluruh VM yang berjalan.",
+      "B": "Salah: CPU fisik mengeksekusi instruksi komputasi, tetapi penjadwalan dan pembagian waktu CPU antar VM diatur oleh hypervisor.",
+      "C": "Salah: Enclosure fisik hanyalah rangka/sasis fisik server dan tidak memiliki fungsi virtualisasi maupun distribusi sumber daya.",
+      "D": "Salah: Sistem operasi tamu (guest OS) di dalam VM hanya mengelola sumber daya virtual yang telah diberikan oleh hypervisor."
+    }
+  },
+  {
+    "pdfQuestionNumber": 236,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/12008-18.html",
+    "prompt_en": "Which cable type must be used when connecting a router and switch together using these: 1. Pins 1 and 2 are receivers and pins 3 and 6 are transmitters 2. Auto detection MDI-X is unavailable",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "rollover"
+      },
+      {
+        "id": "B",
+        "text": "crossover"
+      },
+      {
+        "id": "C",
+        "text": "console"
+      },
+      {
+        "id": "D",
+        "text": "straight-through"
+      }
+    ],
+    "explanation_en": "On standard 10/100BASE-T Ethernet, a switch uses MDI-X pinout (receiving on pins 1/2 and transmitting on pins 3/6), whereas a router or PC uses MDI pinout (transmitting on pins 1/2 and receiving on pins 3/6). When connecting unlike devices (a router and a switch) without Auto-MDIX, a straight-through cable aligns TX to RX properly.",
+    "optionExplanations_en": {
+      "A": "Incorrect: A rollover cable reverses pins 1–8 end-to-end and is used for serial console management, not Ethernet data links.",
+      "B": "Incorrect: A crossover cable swaps TX and RX pairs and is required when connecting like devices (such as switch-to-switch or router-to-router) without Auto-MDIX.",
+      "C": "Incorrect: A console cable connects an administrator's terminal to a device's console port for out-of-band CLI configuration.",
+      "D": "Correct: Because a router (MDI) transmits on pins 1/2 and a switch (MDI-X) receives on pins 1/2, connecting them without Auto-MDIX requires a straight-through cable."
+    },
+    "prompt_id": "Jenis kabel manakah yang harus digunakan saat menghubungkan router dan switch dengan ketentuan: 1. Pin 1 dan 2 adalah penerima (receiver) serta pin 3 dan 6 adalah pengirim (transmitter) 2. Deteksi otomatis MDI-X tidak tersedia",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "rollover"
+      },
+      {
+        "id": "B",
+        "text": "crossover"
+      },
+      {
+        "id": "C",
+        "text": "console"
+      },
+      {
+        "id": "D",
+        "text": "straight-through"
+      }
+    ],
+    "explanation_id": "Pada Ethernet 10/100BASE-T standar, switch menggunakan susunan pin MDI-X (menerima pada pin 1/2 dan mengirim pada pin 3/6), sedangkan router atau PC menggunakan MDI (mengirim pada pin 1/2 dan menerima pada pin 3/6). Saat menghubungkan dua perangkat berbeda jenis (router dan switch) tanpa Auto-MDIX, kabel straight-through menyambungkan TX ke RX dengan benar.",
+    "optionExplanations_id": {
+      "A": "Salah: Kabel rollover membalik urutan pin 1–8 dan dipakai untuk koneksi konsol serial, bukan tautan data Ethernet.",
+      "B": "Salah: Kabel crossover menukar pasangan TX dan RX sehingga digunakan untuk perangkat sejenis (misalnya switch ke switch atau router ke router) tanpa Auto-MDIX.",
+      "C": "Salah: Kabel console digunakan untuk menghubungkan laptop/terminal ke port konsol perangkat guna konfigurasi CLI out-of-band.",
+      "D": "Benar: Karena router (MDI) mengirim di pin 1/2 dan switch (MDI-X) menerima di pin 1/2, koneksi tanpa Auto-MDIX memerlukan kabel straight-through."
+    }
+  },
+  {
+    "pdfQuestionNumber": 238,
+    "domain": "Automation and Programmability",
+    "type": "multiple",
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1612/b_1612_programmability_cg/restconf_programmable_interface.html",
+    "prompt_en": "Which two encoding methods are supported by REST APIs? (Choose two.)",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "EBCDIC"
+      },
+      {
+        "id": "B",
+        "text": "SGML"
+      },
+      {
+        "id": "C",
+        "text": "JSON"
+      },
+      {
+        "id": "D",
+        "text": "XML"
+      },
+      {
+        "id": "E",
+        "text": "YAML"
+      }
+    ],
+    "explanation_en": "REST APIs exchange structured data payloads over HTTP using standardized human- and machine-readable formats. JSON (JavaScript Object Notation) and XML (Extensible Markup Language) are the two primary data encoding formats supported by RESTful APIs such as RESTCONF and Cisco Catalyst Center.",
+    "optionExplanations_en": {
+      "A": "Incorrect: EBCDIC is a legacy IBM character encoding scheme rather than a structured data serialization format for REST APIs.",
+      "B": "Incorrect: SGML is an older meta-language predecessor to XML/HTML and is not used as a payload encoding in REST APIs.",
+      "C": "Correct: JSON is the most widely used lightweight key-value/array data encoding format for REST API requests and responses.",
+      "D": "Correct: XML is a structured markup encoding format widely supported alongside JSON in REST APIs (negotiated via Content-Type/Accept headers).",
+      "E": "Incorrect: YAML is primarily used in automation playbooks (such as Ansible) and configuration files rather than standard REST API HTTP payloads."
+    },
+    "prompt_id": "Dua metode pengkodean (encoding) manakah yang didukung oleh REST API? (Pilih dua.)",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "EBCDIC"
+      },
+      {
+        "id": "B",
+        "text": "SGML"
+      },
+      {
+        "id": "C",
+        "text": "JSON"
+      },
+      {
+        "id": "D",
+        "text": "XML"
+      },
+      {
+        "id": "E",
+        "text": "YAML"
+      }
+    ],
+    "explanation_id": "REST API bertukar payload data terstruktur melalui HTTP menggunakan format standar yang mudah dibaca manusia dan mesin. JSON (JavaScript Object Notation) dan XML (Extensible Markup Language) adalah dua format pengkodean data utama yang didukung oleh REST API seperti RESTCONF dan Cisco Catalyst Center.",
+    "optionExplanations_id": {
+      "A": "Salah: EBCDIC adalah skema pengkodean karakter mainframe IBM lawas, bukan format serialisasi data untuk REST API.",
+      "B": "Salah: SGML adalah bahasa markup pendahulu XML/HTML dan tidak dipakai sebagai format payload REST API.",
+      "C": "Benar: JSON adalah format pengkodean data berbasis key-value/array yang paling populer dan ringan untuk request maupun response REST API.",
+      "D": "Benar: XML adalah format markup terstruktur yang juga didukung secara luas bersama JSON pada REST API (melalui header Content-Type/Accept).",
+      "E": "Salah: YAML terutama digunakan pada file konfigurasi dan playbook otomasi (seperti Ansible), bukan format payload standar HTTP REST API."
+    }
+  },
+  {
+    "pdfQuestionNumber": 239,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/solutions/enterprise-networks/software-defined-networking/index.html",
+    "prompt_en": "Which communication interaction takes place when a southbound API is used?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "between network applications and switches and routers on the network"
+      },
+      {
+        "id": "B",
+        "text": "between the SDN controller and PCs on the network"
+      },
+      {
+        "id": "C",
+        "text": "between the SDN controller and services and applications on the network"
+      },
+      {
+        "id": "D",
+        "text": "between the SDN controller and switches and routers on the network"
+      }
+    ],
+    "explanation_en": "In an SDN architecture, southbound APIs (such as OpenFlow, NETCONF, or OpFlex) sit below the SDN controller. They allow the centralized controller to communicate downward with physical and virtual network infrastructure devices—switches and routers—to push policies and retrieve operational state.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Network applications communicate with the SDN controller via northbound APIs rather than talking directly to switches and routers over a southbound API.",
+      "B": "Incorrect: Southbound APIs manage network infrastructure elements (switches, routers, APs), not end-user client PCs.",
+      "C": "Incorrect: Communication between the SDN controller and higher-level services or business applications occurs via a **northbound** API.",
+      "D": "Correct: A southbound API bridges the SDN controller to the underlying network switches and routers."
+    },
+    "prompt_id": "Interaksi komunikasi manakah yang terjadi ketika southbound API digunakan?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "antara aplikasi jaringan dengan switch dan router di dalam jaringan"
+      },
+      {
+        "id": "B",
+        "text": "antara controller SDN dengan PC di dalam jaringan"
+      },
+      {
+        "id": "C",
+        "text": "antara controller SDN dengan layanan dan aplikasi di dalam jaringan"
+      },
+      {
+        "id": "D",
+        "text": "antara controller SDN dengan switch dan router di dalam jaringan"
+      }
+    ],
+    "explanation_id": "Dalam arsitektur SDN, southbound API (seperti OpenFlow, NETCONF, atau OpFlex) berada di bawah controller SDN. API ini memungkinkan controller terpusat berkomunikasi ke bawah menuju perangkat infrastruktur jaringan—seperti switch dan router—untuk mengirim kebijakan dan mengambil status operasional.",
+    "optionExplanations_id": {
+      "A": "Salah: Aplikasi jaringan berkomunikasi dengan controller SDN melalui northbound API, bukan langsung ke switch dan router lewat southbound API.",
+      "B": "Salah: Southbound API mengelola perangkat infrastruktur jaringan (switch, router, AP), bukan PC pengguna akhir.",
+      "C": "Salah: Komunikasi antara controller SDN dengan layanan atau aplikasi di atasnya terjadi melalui **northbound** API.",
+      "D": "Benar: Southbound API menghubungkan controller SDN dengan perangkat switch dan router yang berada di bawah kendalinya."
+    }
+  },
+  {
+    "pdfQuestionNumber": 242,
+    "domain": "Network Access",
+    "type": "single",
+    "correctAnswers": [
+      "A"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/12014-18.html",
+    "prompt_en": "Which Rapid PVST+ feature should be configured on a switch port to immediately send traffic to a connected server as soon as it is active?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "portfast"
+      },
+      {
+        "id": "B",
+        "text": "loop guard"
+      },
+      {
+        "id": "C",
+        "text": "uplinkfast"
+      },
+      {
+        "id": "D",
+        "text": "BPDU guard"
+      }
+    ],
+    "explanation_en": "PortFast marks a switch access port as an edge port so it skips the STP Listening and Learning states and moves immediately into the Forwarding state when link comes up. This allows a connected server or workstation to transmit traffic and obtain DHCP leases immediately without waiting for STP timers.",
+    "optionExplanations_en": {
+      "A": "Correct: PortFast transitions the switch port directly to the Forwarding state as soon as the link is active, ideal for end-host and server ports.",
+      "B": "Incorrect: Loop Guard prevents non-designated ports from erroneously transitioning to Forwarding when BPDUs stop arriving due to unidirectional link failures.",
+      "C": "Incorrect: UplinkFast accelerates failover between redundant switch uplinks in legacy PVST+, rather than speeding up server edge ports (and is built into RSTP).",
+      "D": "Incorrect: BPDU Guard protects PortFast ports by shutting them down (`err-disable`) if a BPDU is received; it does not transition ports to Forwarding."
+    },
+    "prompt_id": "Fitur Rapid PVST+ manakah yang harus dikonfigurasi pada port switch agar dapat langsung mengirim trafik ke server yang terhubung segera setelah port aktif?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "portfast"
+      },
+      {
+        "id": "B",
+        "text": "loop guard"
+      },
+      {
+        "id": "C",
+        "text": "uplinkfast"
+      },
+      {
+        "id": "D",
+        "text": "BPDU guard"
+      }
+    ],
+    "explanation_id": "PortFast menandai port akses switch sebagai edge port sehingga melewati status Listening dan Learning STP dan langsung masuk ke status Forwarding saat tautan aktif. Hal ini memungkinkan server atau workstation yang terhubung langsung mengirim trafik dan memperoleh alamat DHCP tanpa menunggu timer STP.",
+    "optionExplanations_id": {
+      "A": "Benar: PortFast memindahkan port switch langsung ke status Forwarding begitu tautan aktif, sehingga sangat cocok untuk port server dan host akhir.",
+      "B": "Salah: Loop Guard mencegah port non-designated beralih ke Forwarding secara keliru saat BPDU berhenti diterima akibat kegagalan tautan searah.",
+      "C": "Salah: UplinkFast mempercepat failover antar uplink cadangan pada PVST+ lama, bukan mempercepat port menuju server akhir.",
+      "D": "Salah: BPDU Guard melindungi port PortFast dengan menonaktifkannya (`err-disable`) jika menerima BPDU, bukan mempercepat transisi Forwarding."
+    }
+  },
+  {
+    "pdfQuestionNumber": 243,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "correctAnswers": [
+      "A"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/solutions/enterprise-networks/software-defined-networking/index.html",
+    "prompt_en": "Which networking function occurs on the data plane?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "forwarding remote client/server traffic"
+      },
+      {
+        "id": "B",
+        "text": "sending and receiving OSPF Hello packets"
+      },
+      {
+        "id": "C",
+        "text": "processing inbound SSH management traffic"
+      },
+      {
+        "id": "D",
+        "text": "facilitating spanning-tree elections"
+      }
+    ],
+    "explanation_en": "The data plane (forwarding plane) is responsible for moving transit user and application packets from an ingress interface to an egress interface based on forwarding tables populated by the control plane. Routing protocol exchanges and STP elections belong to the control plane, while administrative access like SSH belongs to the management plane.",
+    "optionExplanations_en": {
+      "A": "Correct: Forwarding transit client/server packets through a router or switch using hardware/software forwarding tables is the primary function of the data plane.",
+      "B": "Incorrect: Exchanging OSPF Hello packets to establish neighbor adjacencies and build routing tables occurs on the **control plane**.",
+      "C": "Incorrect: Processing inbound SSH connections for device configuration and monitoring occurs on the **management plane**.",
+      "D": "Incorrect: Running Spanning Tree Protocol elections to compute a loop-free Layer 2 topology occurs on the **control plane**."
+    },
+    "prompt_id": "Fungsi jaringan manakah yang berlangsung pada data plane?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "meneruskan trafik klien/server jarak jauh"
+      },
+      {
+        "id": "B",
+        "text": "mengirim dan menerima paket OSPF Hello"
+      },
+      {
+        "id": "C",
+        "text": "memproses trafik manajemen SSH yang masuk"
+      },
+      {
+        "id": "D",
+        "text": "memfasilitasi pemilihan spanning-tree"
+      }
+    ],
+    "explanation_id": "Data plane (forwarding plane) bertugas memindahkan paket trafik pengguna dan aplikasi yang melintas dari antarmuka masuk ke antarmuka keluar berdasarkan tabel penerusan yang dibangun oleh control plane. Pertukaran protokol routing dan pemilihan STP terjadi di control plane, sedangkan akses administrasi seperti SSH terjadi di management plane.",
+    "optionExplanations_id": {
+      "A": "Benar: Meneruskan paket transit klien/server melalui router atau switch menggunakan tabel penerusan adalah fungsi utama data plane.",
+      "B": "Salah: Pengiriman dan penerimaan paket OSPF Hello untuk membangun adjacency dan tabel routing berlangsung di **control plane**.",
+      "C": "Salah: Pemrosesan koneksi SSH masuk untuk administrasi dan manajemen perangkat berlangsung di **management plane**.",
+      "D": "Salah: Pemilihan Spanning Tree Protocol untuk menghitung topologi Layer 2 bebas loop berlangsung di **control plane**."
+    }
+  },
+  {
+    "pdfQuestionNumber": 244,
+    "domain": "Network Access",
+    "type": "single",
+    "correctAnswers": [
+      "C"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/sw3750x_cg/swint.html",
+    "prompt_en": "What is a function of Layer 3 switches?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "They transmit broadcast traffic when operating in Layer 3 mode exclusively."
+      },
+      {
+        "id": "B",
+        "text": "They forward Ethernet frames between VLANs using only MAC addresses."
+      },
+      {
+        "id": "C",
+        "text": "They route traffic between devices in different VLANs."
+      },
+      {
+        "id": "D",
+        "text": "They move frames between endpoints limited to IP addresses."
+      }
+    ],
+    "explanation_en": "Layer 3 (multilayer) switches combine wire-speed Layer 2 switching with hardware-accelerated Layer 3 IP routing. By configuring Switch Virtual Interfaces (SVIs) or routed ports, a Layer 3 switch routes IP traffic between devices residing in different VLANs.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Layer 3 boundaries block broadcasts; routed interfaces and SVIs do not forward Layer 2 broadcasts between subnets/VLANs.",
+      "B": "Incorrect: Forwarding traffic between different VLANs requires Layer 3 IP routing (consulting the routing table and rewriting MAC headers), not MAC-only switching.",
+      "C": "Correct: A primary function of a Layer 3 switch is performing high-speed inter-VLAN routing between devices in different VLANs.",
+      "D": "Incorrect: Layer 3 switches use both Layer 2 MAC addresses (for frame delivery on each segment) and Layer 3 IP addresses (for routing decisions)."
+    },
+    "prompt_id": "Apa salah satu fungsi dari Layer 3 switch?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Perangkat ini meneruskan trafik broadcast saat beroperasi secara eksklusif dalam mode Layer 3."
+      },
+      {
+        "id": "B",
+        "text": "Perangkat ini meneruskan frame Ethernet antar VLAN hanya dengan menggunakan alamat MAC."
+      },
+      {
+        "id": "C",
+        "text": "Perangkat ini merutekan trafik di antara perangkat-perangkat pada VLAN yang berbeda."
+      },
+      {
+        "id": "D",
+        "text": "Perangkat ini memindahkan frame antar endpoint yang terbatas hanya pada alamat IP."
+      }
+    ],
+    "explanation_id": "Layer 3 switch (multilayer switch) menggabungkan switching Layer 2 berkecepatan tinggi dengan routing IP Layer 3 berbasis perangkat keras. Melalui konfigurasi Switch Virtual Interface (SVI) atau routed port, Layer 3 switch merutekan trafik IP di antara perangkat yang berada di VLAN berbeda.",
+    "optionExplanations_id": {
+      "A": "Salah: Batas Layer 3 menghentikan trafik broadcast; antarmuka routed dan SVI tidak meneruskan broadcast Layer 2 antar subnet atau antar VLAN.",
+      "B": "Salah: Meneruskan trafik antar VLAN berbeda membutuhkan routing IP Layer 3 (merujuk tabel routing dan menulis ulang header MAC), bukan hanya alamat MAC.",
+      "C": "Benar: Fungsi utama Layer 3 switch adalah melakukan routing antar-VLAN berkecepatan tinggi bagi perangkat di VLAN yang berbeda.",
+      "D": "Salah: Layer 3 switch memproses baik alamat MAC Layer 2 (untuk pengiriman frame di tiap segmen) maupun alamat IP Layer 3 (untuk keputusan routing)."
+    }
+  },
+  {
+    "pdfQuestionNumber": 245,
+    "domain": "Network Access",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/12014-18.html",
+    "prompt_en": "Which port type supports the spanning-tree portfast command without additional configuration?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "Layer 3 subinterfaces"
+      },
+      {
+        "id": "B",
+        "text": "trunk ports"
+      },
+      {
+        "id": "C",
+        "text": "Layer 3 main interfaces"
+      },
+      {
+        "id": "D",
+        "text": "access ports"
+      }
+    ],
+    "explanation_en": "The `spanning-tree portfast` interface command is designed for Layer 2 access ports connected to single end hosts and takes effect on access ports with no extra keywords. Trunk ports require the `trunk` keyword (`spanning-tree portfast trunk`), while routed Layer 3 interfaces do not run STP.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Layer 3 subinterfaces operate at Layer 3 for routing and do not participate in Spanning Tree Protocol.",
+      "B": "Incorrect: Trunk ports ignore plain `spanning-tree portfast` and require the additional `trunk` keyword (`spanning-tree portfast trunk`, typically for virtualization hosts or routers).",
+      "C": "Incorrect: Layer 3 routed ports (`no switchport`) do not run Spanning Tree Protocol and cannot use `spanning-tree portfast`.",
+      "D": "Correct: Layer 2 access ports support `spanning-tree portfast` directly without additional parameters."
+    },
+    "prompt_id": "Jenis port manakah yang mendukung perintah `spanning-tree portfast` tanpa konfigurasi tambahan?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "subinterface Layer 3"
+      },
+      {
+        "id": "B",
+        "text": "port trunk"
+      },
+      {
+        "id": "C",
+        "text": "antarmuka utama Layer 3"
+      },
+      {
+        "id": "D",
+        "text": "port access"
+      }
+    ],
+    "explanation_id": "Perintah antarmuka `spanning-tree portfast` dirancang untuk port access Layer 2 yang terhubung ke host akhir dan langsung berlaku tanpa kata kunci tambahan. Port trunk memerlukan kata kunci tambahan `trunk` (`spanning-tree portfast trunk`), sedangkan antarmuka Layer 3 tidak menjalankan STP.",
+    "optionExplanations_id": {
+      "A": "Salah: Subinterface Layer 3 beroperasi untuk routing Layer 3 dan tidak menjalankan Spanning Tree Protocol.",
+      "B": "Salah: Port trunk mengabaikan perintah `spanning-tree portfast` biasa dan membutuhkan kata kunci tambahan `trunk` (`spanning-tree portfast trunk`).",
+      "C": "Salah: Antarmuka utama Layer 3 (`no switchport`) merupakan port routed yang tidak berpartisipasi dalam Spanning Tree Protocol.",
+      "D": "Benar: Port access Layer 2 mendukung `spanning-tree portfast` secara langsung tanpa parameter tambahan."
+    }
+  },
+  {
+    "pdfQuestionNumber": 246,
+    "domain": "Network Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+    "prompt_en": "What is a function performed by a web server?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "securely store files for FTP access"
+      },
+      {
+        "id": "B",
+        "text": "authenticate and authorize a user's identity"
+      },
+      {
+        "id": "C",
+        "text": "send and retrieve email from client devices"
+      },
+      {
+        "id": "D",
+        "text": "provide an application that is transmitted over HTTP"
+      }
+    ],
+    "explanation_en": "A web server listens on TCP port 80 (HTTP) or port 443 (HTTPS) and delivers web pages, media, and web-based applications in response to requests from web browsers or HTTP clients.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Storing and serving files over FTP/SFTP is the responsibility of an FTP/file server, not a web server.",
+      "B": "Incorrect: Centralized user authentication and authorization are handled by an AAA server (such as RADIUS, TACACS+, or an identity provider).",
+      "C": "Incorrect: Sending and retrieving email is performed by mail servers using SMTP, IMAP, or POP3.",
+      "D": "Correct: A web server hosts web content and applications transmitted to client browsers over HTTP/HTTPS."
+    },
+    "prompt_id": "Apa fungsi yang dijalankan oleh sebuah web server?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "menyimpan berkas secara aman untuk akses FTP"
+      },
+      {
+        "id": "B",
+        "text": "mengautentikasi dan mengotorisasi identitas pengguna"
+      },
+      {
+        "id": "C",
+        "text": "mengirim dan mengambil email dari perangkat klien"
+      },
+      {
+        "id": "D",
+        "text": "menyediakan aplikasi yang ditransmisikan melalui HTTP"
+      }
+    ],
+    "explanation_id": "Web server melayani permintaan pada TCP port 80 (HTTP) atau port 443 (HTTPS) dan mengirimkan halaman web, konten media, serta aplikasi berbasis web ke peramban (browser) atau klien HTTP.",
+    "optionExplanations_id": {
+      "A": "Salah: Menyimpan dan melayani transfer berkas via FTP/SFTP adalah tugas server FTP/file, bukan web server.",
+      "B": "Salah: Autentikasi dan otorisasi identitas pengguna secara terpusat ditangani oleh server AAA (seperti RADIUS, TACACS+, atau penyedia identitas).",
+      "C": "Salah: Pengiriman dan pengambilan email dijalankan oleh mail server menggunakan protokol SMTP, IMAP, atau POP3.",
+      "D": "Benar: Web server menyediakan halaman web dan aplikasi yang dikirimkan ke perangkat klien melalui protokol HTTP/HTTPS."
+    }
+  },
+  {
+    "pdfQuestionNumber": 249,
+    "domain": "Automation and Programmability",
+    "type": "single",
+    "correctAnswers": [
+      "C"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/solutions/enterprise-networks/software-defined-networking/index.html",
+    "prompt_en": "What does an SDN controller use as a communication protocol to relay forwarding changes to a southbound API?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "XML"
+      },
+      {
+        "id": "B",
+        "text": "REST"
+      },
+      {
+        "id": "C",
+        "text": "OpenFlow"
+      },
+      {
+        "id": "D",
+        "text": "Java"
+      }
+    ],
+    "explanation_en": "OpenFlow is a standardized southbound SDN protocol used by an SDN controller to communicate directly with the forwarding plane of network switches and routers, installing, modifying, and deleting flow entries.",
+    "optionExplanations_en": {
+      "A": "Incorrect: XML is a data encoding/markup format used to structure payloads, not a southbound SDN forwarding protocol.",
+      "B": "Incorrect: REST is an HTTP-based architectural style commonly used on **northbound** APIs between applications and the SDN controller.",
+      "C": "Correct: OpenFlow is a standard southbound communication protocol that enables an SDN controller to program forwarding behavior on network switches.",
+      "D": "Incorrect: Java is a programming language that may be used to write SDN controller software, not a network communication protocol."
+    },
+    "prompt_id": "Apa yang digunakan oleh controller SDN sebagai protokol komunikasi untuk meneruskan perubahan forwarding ke southbound API?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "XML"
+      },
+      {
+        "id": "B",
+        "text": "REST"
+      },
+      {
+        "id": "C",
+        "text": "OpenFlow"
+      },
+      {
+        "id": "D",
+        "text": "Java"
+      }
+    ],
+    "explanation_id": "OpenFlow adalah protokol southbound SDN terstandar yang digunakan oleh controller SDN untuk berkomunikasi langsung dengan forwarding plane pada switch dan router guna menambahkan, mengubah, atau menghapus entri aliran paket (flow entries).",
+    "optionExplanations_id": {
+      "A": "Salah: XML adalah format pengkodean/markup data untuk menyusun payload, bukan protokol forwarding southbound SDN.",
+      "B": "Salah: REST adalah gaya arsitektur API berbasis HTTP yang umumnya dipakai pada **northbound** API antara aplikasi dan controller SDN.",
+      "C": "Benar: OpenFlow merupakan protokol komunikasi southbound standar yang memungkinkan controller SDN memprogram tabel penerusan pada switch jaringan.",
+      "D": "Salah: Java adalah bahasa pemrograman yang dapat dipakai untuk membangun perangkat lunak controller, bukan protokol komunikasi jaringan."
+    }
+  },
+  {
+    "pdfQuestionNumber": 253,
+    "domain": "Network Fundamentals",
+    "type": "multiple",
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/white_paper_c11-463661.html",
+    "prompt_en": "What are two facts that differentiate optical-fiber cabling from copper cabling? (Choose two.)",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "It provides greater throughput options."
+      },
+      {
+        "id": "B",
+        "text": "It is less expensive when purchasing patch cables."
+      },
+      {
+        "id": "C",
+        "text": "It has a greater sensitivity to changes in temperature and moisture."
+      },
+      {
+        "id": "D",
+        "text": "It carries electrical current further distances for PoE devices."
+      },
+      {
+        "id": "E",
+        "text": "It carries signals for longer distances."
+      }
+    ],
+    "explanation_en": "Optical-fiber cabling transmits pulses of light rather than electrical signals, which eliminates electromagnetic interference (EMI) and dramatically reduces signal attenuation. As a result, fiber supports significantly higher bandwidth/throughput rates and far longer cable runs (kilometers) compared to copper UTP cabling (100 meters).",
+    "optionExplanations_en": {
+      "A": "Correct: Optical fiber supports much higher data rates and throughput capacities (10G, 40G, 100G, 400G+) over practical distances than twisted-pair copper.",
+      "B": "Incorrect: Fiber-optic patch cables and optical transceivers (SFP/QSFP) are generally more expensive than standard copper UTP cables and RJ-45 ports.",
+      "C": "Incorrect: Fiber-optic cables are non-metallic and more resilient to environmental interference and corrosion than copper conductors.",
+      "D": "Incorrect: Optical fiber uses glass or plastic cores that do not conduct electricity, so it cannot deliver Power over Ethernet (PoE).",
+      "E": "Correct: Due to low signal attenuation, fiber carries data signals over hundreds of meters (multimode) or tens of kilometers (single-mode), far exceeding copper's 100 m limit."
+    },
+    "prompt_id": "Apa dua fakta yang membedakan kabel serat optik (optical-fiber) dari kabel tembaga (copper)? (Pilih dua.)",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "Kabel ini menyediakan opsi throughput yang lebih besar."
+      },
+      {
+        "id": "B",
+        "text": "Harganya lebih murah saat membeli kabel patch."
+      },
+      {
+        "id": "C",
+        "text": "Memiliki sensitivitas yang lebih tinggi terhadap perubahan suhu dan kelembapan."
+      },
+      {
+        "id": "D",
+        "text": "Dapat menyalurkan arus listrik lebih jauh untuk perangkat PoE."
+      },
+      {
+        "id": "E",
+        "text": "Mampu membawa sinyal untuk jarak yang lebih jauh."
+      }
+    ],
+    "explanation_id": "Kabel serat optik mentransmisikan pulsa cahaya alih-alih sinyal listrik, sehingga kebal terhadap interferensi elektromagnetik (EMI) dan memiliki redaman sinyal yang jauh lebih rendah. Akibatnya, serat optik mendukung bandwidth/throughput lebih tinggi serta jarak jangkauan berkali lipat lebih jauh (hingga puluhan kilometer) dibandingkan kabel tembaga UTP (100 meter).",
+    "optionExplanations_id": {
+      "A": "Benar: Serat optik mendukung laju data dan kapasitas throughput yang jauh lebih tinggi (10G, 40G, 100G, 400G+) dibandingkan kabel tembaga.",
+      "B": "Salah: Kabel patch serat optik dan transceiver optiknya (SFP/QSFP) umumnya lebih mahal dibandingkan kabel UTP tembaga dan port RJ-45.",
+      "C": "Salah: Serat optik berbahan non-logam justru lebih tahan terhadap interferensi lingkungan dan korosi dibandingkan konduktor tembaga.",
+      "D": "Salah: Inti kaca atau plastik pada serat optik tidak menghantarkan listrik sehingga tidak dapat menyalurkan Power over Ethernet (PoE).",
+      "E": "Benar: Karena redamannya sangat rendah, serat optik dapat membawa sinyal ratusan meter (multimode) hingga puluhan kilometer (single-mode), jauh melampaui batas 100 meter kabel UTP."
+    }
+  },
+  {
+    "pdfQuestionNumber": 254,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "A"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html",
+    "prompt_en": "Which type of security program is violated when a group of employees enters a building using the ID badge of only one person?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "physical access control"
+      },
+      {
+        "id": "B",
+        "text": "user awareness"
+      },
+      {
+        "id": "C",
+        "text": "network authorization"
+      },
+      {
+        "id": "D",
+        "text": "intrusion detection"
+      }
+    ],
+    "explanation_en": "Allowing multiple people to enter a secured facility behind a single badged employee—known as tailgating or piggybacking—bypasses individual physical identity verification and violates physical access control policies.",
+    "optionExplanations_en": {
+      "A": "Correct: Physical access control requires every individual entering a secured building or room to present their own authorized badge or credentials.",
+      "B": "Incorrect: While user awareness training educates staff against tailgating, the specific security control being bypassed at the door is physical access control.",
+      "C": "Incorrect: Network authorization governs what digital resources an authenticated user may access on the network, not building entry.",
+      "D": "Incorrect: Intrusion detection (IDS) inspects network packets or host activity for cyberattacks rather than physical door access."
+    },
+    "prompt_id": "Jenis program keamanan manakah yang dilanggar ketika sekelompok karyawan memasuki gedung hanya dengan menggunakan kartu ID milik satu orang?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "kontrol akses fisik (physical access control)"
+      },
+      {
+        "id": "B",
+        "text": "kesadaran pengguna (user awareness)"
+      },
+      {
+        "id": "C",
+        "text": "otorisasi jaringan (network authorization)"
+      },
+      {
+        "id": "D",
+        "text": "deteksi intrusi (intrusion detection)"
+      }
+    ],
+    "explanation_id": "Membiarkan beberapa orang masuk ke fasilitas aman mengikuti satu karyawan yang menempelkan kartu identitas—dikenal sebagai tailgating atau piggybacking—melewati verifikasi identitas fisik tiap individu dan melanggar kebijakan kontrol akses fisik.",
+    "optionExplanations_id": {
+      "A": "Benar: Kontrol akses fisik mewajibkan setiap orang yang memasuki gedung atau ruangan terbatas untuk memindai kartu identitas atau kredensial masing-masing.",
+      "B": "Salah: Meskipun pelatihan user awareness mengedukasi staf agar tidak melakukan tailgating, kontrol keamanan yang dilanggar secara langsung di pintu adalah kontrol akses fisik.",
+      "C": "Salah: Otorisasi jaringan mengatur hak akses logis pengguna di dalam sistem jaringan, bukan izin masuk fisik ke gedung.",
+      "D": "Salah: Deteksi intrusi (IDS) memantau trafik jaringan atau aktivitas host dari serangan siber, bukan akses pintu fisik."
+    }
+  },
+  {
+    "pdfQuestionNumber": 256,
+    "domain": "IP Services",
+    "type": "single",
+    "correctAnswers": [
+      "B"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/xe-16/dhcp-xe-16-book/config-dhcp-client.html",
+    "prompt_en": "What is the purpose of the ip address dhcp command?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "to configure an interface as a DHCP relay"
+      },
+      {
+        "id": "B",
+        "text": "to configure an interface as a DHCP client"
+      },
+      {
+        "id": "C",
+        "text": "to configure an interface as a DHCP helper"
+      },
+      {
+        "id": "D",
+        "text": "to configure an interface as a DHCP server"
+      }
+    ],
+    "explanation_en": "Entering `ip address dhcp` in interface configuration mode instructs a Cisco IOS router interface (typically a WAN or ISP-facing interface) to act as a DHCP client and dynamically request an IPv4 address, subnet mask, and default route from an upstream DHCP server.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Configuring an interface as a DHCP relay agent uses the `ip helper-address <dhcp-server-ip>` command.",
+      "B": "Correct: `ip address dhcp` configures the router interface as a DHCP client so it can obtain its IPv4 configuration dynamically.",
+      "C": "Incorrect: A DHCP helper/relay forwards client DHCP broadcasts to a remote DHCP server using `ip helper-address`, not `ip address dhcp`.",
+      "D": "Incorrect: Configuring a Cisco IOS router as a DHCP server requires global `ip dhcp pool` and `ip dhcp excluded-address` commands."
+    },
+    "prompt_id": "Apa tujuan dari perintah `ip address dhcp`?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "untuk mengonfigurasi antarmuka sebagai DHCP relay"
+      },
+      {
+        "id": "B",
+        "text": "untuk mengonfigurasi antarmuka sebagai DHCP client"
+      },
+      {
+        "id": "C",
+        "text": "untuk mengonfigurasi antarmuka sebagai DHCP helper"
+      },
+      {
+        "id": "D",
+        "text": "untuk mengonfigurasi antarmuka sebagai DHCP server"
+      }
+    ],
+    "explanation_id": "Memasukkan perintah `ip address dhcp` pada mode konfigurasi antarmuka menginstruksikan antarmuka router Cisco IOS (umumnya antarmuka WAN yang menghadap ISP) untuk bertindak sebagai DHCP client dan meminta alamat IPv4, subnet mask, serta default route secara dinamis dari server DHCP.",
+    "optionExplanations_id": {
+      "A": "Salah: Mengonfigurasi antarmuka sebagai DHCP relay agent dilakukan dengan perintah `ip helper-address <ip-server-dhcp>`.",
+      "B": "Benar: Perintah `ip address dhcp` mengonfigurasi antarmuka router sebagai DHCP client agar memperoleh konfigurasi IPv4 secara dinamis.",
+      "C": "Salah: DHCP helper meneruskan broadcast DHCP klien ke server DHCP di subnet lain menggunakan perintah `ip helper-address`, bukan `ip address dhcp`.",
+      "D": "Salah: Mengonfigurasi router Cisco IOS sebagai DHCP server menggunakan perintah global `ip dhcp pool` dan `ip dhcp excluded-address`."
+    }
+  },
+  {
+    "pdfQuestionNumber": 258,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "B"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-16/snmp-xe-16-book/nm-snmp-cfg-snmp-support.html",
+    "prompt_en": "Which technology must be implemented to configure network device monitoring with the highest security?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "NetFlow"
+      },
+      {
+        "id": "B",
+        "text": "SNMPv3"
+      },
+      {
+        "id": "C",
+        "text": "Syslog"
+      },
+      {
+        "id": "D",
+        "text": "IP SLA"
+      }
+    ],
+    "explanation_en": "Unlike SNMPv1 and SNMPv2c—which transmit plaintext community strings without encryption—SNMPv3 supports the User-based Security Model (USM) with `authPriv` security level, providing message integrity, SHA/MD5 user authentication, and AES/DES payload encryption for secure device monitoring.",
+    "optionExplanations_en": {
+      "A": "Incorrect: NetFlow exports IP flow telemetry for traffic analysis rather than offering authenticated, encrypted SNMP polling/monitoring.",
+      "B": "Correct: SNMPv3 is the secure monitoring standard that adds user authentication, integrity checking, and encryption (`authPriv`) to device monitoring.",
+      "C": "Incorrect: Standard Syslog sends log events in plaintext unless explicitly encapsulated in TLS, and it lacks SNMPv3's active polling/MIB management security.",
+      "D": "Incorrect: IP SLA actively generates synthetic probes to measure latency, jitter, and reachability rather than providing secure SNMP device monitoring."
+    },
+    "prompt_id": "Teknologi manakah yang harus diterapkan untuk mengonfigurasi pemantauan perangkat jaringan dengan tingkat keamanan tertinggi?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "NetFlow"
+      },
+      {
+        "id": "B",
+        "text": "SNMPv3"
+      },
+      {
+        "id": "C",
+        "text": "Syslog"
+      },
+      {
+        "id": "D",
+        "text": "IP SLA"
+      }
+    ],
+    "explanation_id": "Berbeda dengan SNMPv1 dan SNMPv2c yang mengirim community string secara cleartext tanpa enkripsi, SNMPv3 mendukung User-based Security Model (USM) dengan level keamanan `authPriv` yang menyediakan integritas pesan, autentikasi pengguna (SHA/MD5), dan enkripsi payload (AES/DES) untuk pemantauan perangkat yang aman.",
+    "optionExplanations_id": {
+      "A": "Salah: NetFlow mengekspor telemetri aliran trafik IP untuk analisis lalu lintas, bukan protokol pemantauan perangkat dengan autentikasi dan enkripsi seperti SNMPv3.",
+      "B": "Benar: SNMPv3 adalah standar pemantauan perangkat yang paling aman karena menambahkan autentikasi pengguna, pemeriksaan integritas, dan enkripsi (`authPriv`).",
+      "C": "Salah: Syslog standar mengirim pesan log dalam teks polos kecuali dibungkus TLS terpisah, serta tidak menyediakan manajemen polling MIB seperti SNMPv3.",
+      "D": "Salah: IP SLA mengirim probe sintetis untuk mengukur latensi, jitter, dan ketersediaan jalur, bukan mengamankan pemantauan status perangkat."
+    }
+  },
+  {
+    "pdfQuestionNumber": 259,
+    "domain": "Security Fundamentals",
+    "type": "single",
+    "correctAnswers": [
+      "A"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-3/config-guide/b_wl_17_3_cg/m_wpa3.html",
+    "prompt_en": "Which wireless security protocol relies on Perfect Forward Secrecy?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "WPA3"
+      },
+      {
+        "id": "B",
+        "text": "WPA"
+      },
+      {
+        "id": "C",
+        "text": "WPA2"
+      },
+      {
+        "id": "D",
+        "text": "WEP"
+      }
+    ],
+    "explanation_en": "WPA3 introduces Simultaneous Authentication of Equals (SAE) in Personal mode (and ephemeral Diffie-Hellman exchanges), providing Perfect Forward Secrecy. Even if an attacker captures encrypted traffic and later learns the Wi-Fi passphrase, previously recorded sessions cannot be decrypted.",
+    "optionExplanations_en": {
+      "A": "Correct: WPA3 uses SAE / Diffie-Hellman key agreement to guarantee Perfect Forward Secrecy for every wireless session.",
+      "B": "Incorrect: WPA relies on TKIP/RC4 and a static PSK-derived master key without Perfect Forward Secrecy.",
+      "C": "Incorrect: WPA2-Personal derives session keys from a static pre-shared key, meaning captured 4-way handshakes can be cracked offline and decrypted.",
+      "D": "Incorrect: WEP uses a static RC4 key with short initialization vectors and provides no forward secrecy or robust encryption."
+    },
+    "prompt_id": "Protokol keamanan nirkabel manakah yang mengandalkan Perfect Forward Secrecy?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "WPA3"
+      },
+      {
+        "id": "B",
+        "text": "WPA"
+      },
+      {
+        "id": "C",
+        "text": "WPA2"
+      },
+      {
+        "id": "D",
+        "text": "WEP"
+      }
+    ],
+    "explanation_id": "WPA3 memperkenalkan Simultaneous Authentication of Equals (SAE) pada mode Personal (beserta pertukaran kunci Diffie-Hellman epiferal) yang menyediakan Perfect Forward Secrecy. Bahkan jika penyerang merekam trafik terenkripsi dan di kemudian hari mengetahui kata sandi Wi-Fi, sesi-sesi lama tersebut tetap tidak dapat didekripsi.",
+    "optionExplanations_id": {
+      "A": "Benar: WPA3 menggunakan negosiasi kunci SAE / Diffie-Hellman untuk menjamin Perfect Forward Secrecy pada setiap sesi nirkabel.",
+      "B": "Salah: WPA memakai TKIP/RC4 dengan kunci utama statis berbasis PSK tanpa dukungan Perfect Forward Secrecy.",
+      "C": "Salah: WPA2-Personal menurunkan kunci sesi dari pre-shared key statis, sehingga rekaman 4-way handshake dapat diserang secara offline untuk mendekripsi trafik.",
+      "D": "Salah: WEP menggunakan kunci RC4 statis dengan IV pendek dan sama sekali tidak memiliki forward secrecy maupun enkripsi yang aman."
+    }
+  },
+  {
+    "pdfQuestionNumber": 260,
+    "domain": "IP Connectivity",
+    "type": "single",
+    "correctAnswers": [
+      "D"
+    ],
+    "sourceUrl": "https://www.cisco.com/c/en/us/support/docs/ip/hot-standby-router-protocol-hsrp/9234-hsrpguidetoc.html",
+    "prompt_en": "Which Cisco proprietary protocol ensures traffic recovers immediately, transparently, and automatically when edge devices or access circuits fail?",
+    "options_en": [
+      {
+        "id": "A",
+        "text": "SLB"
+      },
+      {
+        "id": "B",
+        "text": "FHRP"
+      },
+      {
+        "id": "C",
+        "text": "VRRP"
+      },
+      {
+        "id": "D",
+        "text": "HSRP"
+      }
+    ],
+    "explanation_en": "Hot Standby Router Protocol (HSRP) is a Cisco-proprietary First Hop Redundancy Protocol (FHRP) that groups physical routers into a virtual gateway using a shared virtual IP and MAC address. When the active router or its tracked uplink fails, the standby router automatically takes over forwarding without requiring host reconfiguration.",
+    "optionExplanations_en": {
+      "A": "Incorrect: Server Load Balancing (SLB) distributes incoming client requests across multiple backend servers rather than providing Cisco-proprietary router gateway failover.",
+      "B": "Incorrect: FHRP is the general family name for First Hop Redundancy Protocols (which includes HSRP, VRRP, and GLBP), not a single Cisco-proprietary protocol.",
+      "C": "Incorrect: VRRP is an open IETF standard protocol (RFC 5798), not a Cisco-proprietary protocol.",
+      "D": "Correct: HSRP is Cisco's proprietary FHRP designed to deliver transparent, automatic first-hop gateway recovery during router or access circuit failures."
+    },
+    "prompt_id": "Protokol proprietary Cisco manakah yang memastikan trafik pulih secara langsung, transparan, dan otomatis ketika perangkat edge atau sirkuit akses mengalami kegagalan?",
+    "options_id": [
+      {
+        "id": "A",
+        "text": "SLB"
+      },
+      {
+        "id": "B",
+        "text": "FHRP"
+      },
+      {
+        "id": "C",
+        "text": "VRRP"
+      },
+      {
+        "id": "D",
+        "text": "HSRP"
+      }
+    ],
+    "explanation_id": "Hot Standby Router Protocol (HSRP) adalah protokol First Hop Redundancy Protocol (FHRP) milik Cisco yang menggabungkan beberapa router fisik menjadi satu gateway virtual dengan alamat IP dan MAC virtual bersama. Ketika router aktif atau sirkuit uplink yang dipantaunya gagal, router standby otomatis mengambil alih penerusan trafik tanpa mengubah konfigurasi host.",
+    "optionExplanations_id": {
+      "A": "Salah: Server Load Balancing (SLB) mendistribusikan permintaan klien ke beberapa server backend, bukan menyediakan failover gateway router proprietary Cisco.",
+      "B": "Salah: FHRP adalah istilah kategori umum bagi protokol redundansi hop pertama (seperti HSRP, VRRP, dan GLBP), bukan satu protokol proprietary Cisco.",
+      "C": "Salah: VRRP adalah protokol standar terbuka IETF (RFC 5798), bukan protokol proprietary milik Cisco.",
+      "D": "Benar: HSRP merupakan protokol FHRP proprietary Cisco yang memberikan pemulihan gateway otomatis dan transparan saat perangkat edge atau sirkuit akses gagal."
+    }
+  }
+]
