@@ -37,7 +37,7 @@ test("GCP ACE English and Indonesian banks satisfy every simulation quota", () =
     const pool = JSON.parse(
       fs.readFileSync(`src/data/banks/gcp-ace-${lang}.json`, "utf8"),
     );
-    assert.equal(pool.length, 77);
+    assert.equal(pool.length, 98);
     assert.ok(pool.every((q) => q.lang === lang && q.examType === "gcp-ace"));
     const sample = selectQuestions(pool, {
       examType: "gcp-ace",

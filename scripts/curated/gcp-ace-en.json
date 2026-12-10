@@ -3232,5 +3232,893 @@
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_078",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You are assigned to set up a solution that stores a large amount of financial data in a cost-effective manner and archive it after 30 days. The data will only be accessed once a year for auditing purposes. As part of compliance objectives, you also have to ensure that the data is stored in a single geographic location. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a Cloud Storage bucket and set its location to Regional. Configure an object lifecycle rule that transitions the bucket into Nearline Storage after 30 days."
+      },
+      {
+        "id": "B",
+        "text": "Create a Cloud Storage bucket and set its location to Regional. Configure an object lifecycle rule that transitions the bucket into Coldline Storage after 30 days."
+      },
+      {
+        "id": "C",
+        "text": "Create a Cloud Storage bucket and set its location to Multi-Regional. Configure an object lifecycle rule that transitions the bucket into Cloud Storage after 30 days."
+      },
+      {
+        "id": "D",
+        "text": "Create a Cloud Storage bucket and set its location to Dual-Region. Configure an object bucket lifecycle rule that transitions the bucket into Nearline Storage after 30 days."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Cloud Storage supports Regional, Dual-Region, and Multi-Regional bucket locations. Because compliance requires storing the data in a single geographic location, Regional is the correct location type. For data accessed only once a year, Archive Storage is ideal, and when Archive Storage is not among the choices, Coldline Storage is the next most cost-effective storage class with lower at-rest storage costs than Nearline Storage.",
+    "optionExplanations": {
+      "A": "This option is incorrect because Nearline Storage is designed for data accessed about once per month, so transitioning to Coldline Storage saves more on at-rest costs for annual audits.",
+      "B": "Regional satisfies the single geographic location compliance requirement, and transitioning to Coldline Storage after 30 days is the most cost-effective choice among the available options for infrequently accessed audit archives.",
+      "C": "This option is incorrect because Multi-Regional stores data across a wide geographic area containing multiple regions rather than a single geographic location, and it does not transition to a colder storage class.",
+      "D": "This option is incorrect because Dual-Region stores data across two separate geographic regions rather than a single location, and Nearline Storage is meant for monthly rather than annual access."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/storage-classes",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_079",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You are a freelance web developer hired to build a web application that serves users worldwide. The application persists relational data from users to a database. Your client is concerned about how the database will scale as her business grows. You then plan to implement a database solution that scales as the user base of your client grows. You want the scaling to be convenient without a lot of configuration changes involved. Which database storage solution should you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Spanner"
+      },
+      {
+        "id": "B",
+        "text": "Cloud SQL"
+      },
+      {
+        "id": "C",
+        "text": "Cloud Bigtable"
+      },
+      {
+        "id": "D",
+        "text": "Cloud BigQuery"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Cloud Spanner is a fully managed, globally distributed relational database with strong consistency and automatic horizontal sharding based on load and data size. It decouples compute from storage, supports multi-region deployments with up to 99.999% availability, and scales seamlessly as a global user base grows without complex manual sharding configuration.",
+    "optionExplanations": {
+      "A": "Cloud Spanner provides a globally distributed relational SQL database with strong consistency and automatic horizontal scaling without heavy manual reconfiguration.",
+      "B": "This option is incorrect because Cloud SQL is a regional managed relational database service that does not support unlimited horizontal scaling across multiple global regions for active writes.",
+      "C": "This option is incorrect because Cloud Bigtable is a NoSQL database built for large analytical and operational key-value workloads rather than relational SQL data.",
+      "D": "This option is incorrect because BigQuery is a petabyte-scale analytical data warehouse designed for OLAP queries rather than transactional web application CRUD operations."
+    },
+    "sourceUrl": "https://cloud.google.com/spanner",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_080",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A company hires you to set up its test and production VMs on Google Compute Engine. You have to ensure that all the production virtual machines are located on a separate subnet from the test workloads. Moreover, you need to configure the VMs in such a way that they can communicate using Internal IP addresses in a VPC without the need to create additional custom routes. How should you set up your VPC to comply with these requirements?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set up 2 custom mode VPCs, each with a single subnet and similar CIDR ranges. Create each subnet in a different region."
+      },
+      {
+        "id": "B",
+        "text": "Set up a custom mode VPC configured with 2 subnets on different regions. Configure the subnets to have different CIDR ranges."
+      },
+      {
+        "id": "C",
+        "text": "Set up a custom mode VPC configured with 2 subnets on the same region. Configure the subnets with a similar CIDR range."
+      },
+      {
+        "id": "D",
+        "text": "Set up 2 custom mode VPCs, with a single subnet on each one. Create each subnet in the same region and with the same CIDR range."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "A single custom mode VPC network spans globally across regions and lets resources in separate subnets communicate automatically via internal IPv4 addresses (subject to firewall rules) without extra custom routes. All primary and secondary IP CIDR ranges within a VPC must be unique and non-overlapping.",
+    "optionExplanations": {
+      "A": "This option is incorrect because the scenario requires communication within a single VPC, and two separate VPCs with overlapping CIDR ranges cannot even be peered cleanly.",
+      "B": "A single custom mode VPC with two non-overlapping CIDR subnets cleanly separates test and production VMs while allowing direct internal IP communication across regions without extra custom routes.",
+      "C": "This option is incorrect because subnets within the same VPC cannot share similar or overlapping CIDR ranges.",
+      "D": "This option is incorrect because creating two separate custom VPCs is unnecessary when a single VPC is required, and identical CIDR ranges prevent peering."
+    },
+    "sourceUrl": "https://cloud.google.com/vpc/docs/vpc",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_081",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Your company uses Cloud Storage to offer storage, archive, and backup services to your customers. A client wants you to archive files that have multiple versions after 30 days. She also requires previous file versions to be accessed once a month for audit purposes. The client also asked you to ensure that the archived data can be modified at the end of the month if needed. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a bucket lifecycle configuration that transitions newer versions of data after 30 days into a Coldline Storage."
+      },
+      {
+        "id": "B",
+        "text": "Create a bucket lifecycle configuration that transitions data from a regional storage bucket after 30 days into a Nearline Storage."
+      },
+      {
+        "id": "C",
+        "text": "Create a bucket lifecycle configuration that transitions data from a regional storage bucket after 30 days into a Coldline Storage."
+      },
+      {
+        "id": "D",
+        "text": "Create a bucket lifecycle configuration that transitions newer versions of data after 30 days into a Nearline Storage."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Nearline Storage is ideal for data read or modified on average once per month or less, offering lower at-rest storage costs with a 30-day minimum storage duration. Scoping the bucket lifecycle rule specifically to versioned objects (matching the versioned files requirement) and transitioning them to Nearline Storage after 30 days satisfies both the monthly access/modification cadence and the versioning requirement.",
+    "optionExplanations": {
+      "A": "This option is incorrect because Coldline Storage is meant for data accessed or modified at most once per quarter and carries higher retrieval fees and a 90-day minimum duration, making it unsuitable for monthly access.",
+      "B": "This option is incorrect because it transitions all objects in the bucket rather than scoping the lifecycle condition to versioned files.",
+      "C": "This option is incorrect because it transitions all objects unconditionally and uses Coldline Storage instead of Nearline Storage, which is wrong for monthly access and modification.",
+      "D": "Transitioning versioned data after 30 days into Nearline Storage matches the requirement to archive files with multiple versions while allowing monthly audit access and modification cost-effectively."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/lifecycle#setstorageclass",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_082",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "Your company just started using Google Cloud Platform to host their application. You are tasked to ensure that the finance department can only view the billing reports of all of the company's GCP projects. You want to follow Google's recommended best practices. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a group for the finance department. Grant the roles/billing.viewer role to the finance group."
+      },
+      {
+        "id": "B",
+        "text": "Create a group for the finance department. Grant the roles/billing.user role to the finance group."
+      },
+      {
+        "id": "C",
+        "text": "Grant the roles/billing.viewer role to finance users individually."
+      },
+      {
+        "id": "D",
+        "text": "Grant the roles/billing.user role to finance users individually."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "To view Cloud Billing reports and cost trends across all projects linked to a Cloud Billing account without modifying billing settings, users need the Billing Account Viewer role (roles/billing.viewer). Google Cloud best practices also recommend assigning IAM roles to Google Groups rather than individual user accounts so access can be managed at scale.",
+    "optionExplanations": {
+      "A": "Creating a Google Group for the finance team and granting roles/billing.viewer follows least-privilege principles for viewing billing reports and Google's group-based IAM best practice.",
+      "B": "This option is incorrect because roles/billing.user (Billing Account User) only allows linking projects to a billing account rather than viewing billing reports.",
+      "C": "This option is incorrect because granting roles directly to individual users violates Google's recommended best practice of managing IAM permissions via groups.",
+      "D": "This option is incorrect because roles/billing.user does not grant billing report viewing access, and assigning roles individually does not follow IAM group best practices."
+    },
+    "sourceUrl": "https://cloud.google.com/billing/docs/how-to/billing-access",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_083",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "You are setting up a new billing account for your team. You want to link this billing account with an existing project called proj-dev. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Confirm that you have the Project Billing Manager role for the project. Using the Cloud Console, link the existing billing account to the proj-dev project."
+      },
+      {
+        "id": "B",
+        "text": "Confirm that you have the Project Billing Manager role for the project. Create a new billing account. Update the proj-dev project to use the billing account that you just created."
+      },
+      {
+        "id": "C",
+        "text": "Confirm that you have the Billing Administrator role for the billing account. Create a new project. Link the newly created project to the existing billing account."
+      },
+      {
+        "id": "D",
+        "text": "Confirm that you have the Billing Administrator role for the billing account. Using the Cloud Console, link the existing billing account to the proj-dev project."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "When not restricted by an Organization policy requiring Billing Account Creator, you can create a new Cloud Billing account and attach it to an existing project as long as you hold the Project Billing Manager role on that project (allowing you to link/change its billing account without needing resource admin permissions). Creating the new billing account and updating proj-dev to use it fulfills both parts of the requirement.",
+    "optionExplanations": {
+      "A": "This option is incorrect because it links an already existing billing account instead of setting up a new billing account for the team.",
+      "B": "Holding the Project Billing Manager role on proj-dev lets you link the project, and creating the new billing account then updating proj-dev to use it directly meets the requirement.",
+      "C": "This option is incorrect because the task requires linking the new billing account to the existing proj-dev project, not creating a new project or using an old billing account.",
+      "D": "This option is incorrect because Billing Administrator manages an existing billing account rather than creating a new one, and linking an existing account does not satisfy the scenario."
+    },
+    "sourceUrl": "https://cloud.google.com/billing/docs/how-to/manage-billing-account",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_084",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Your manager asked you to confirm the creation time of a specific Google Cloud service account used by the development team. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the Logs Explorer, select activity as the log type and Service Account as the resource type. Click Run Query."
+      },
+      {
+        "id": "B",
+        "text": "In the Logs Explorer, go to Library Queries. Run the query for Service Account creation key logs under the IAM service."
+      },
+      {
+        "id": "C",
+        "text": "In the Logs Explorer, select Project as the scope and select policy as the log type. Click Run Query."
+      },
+      {
+        "id": "D",
+        "text": "In the Logs Explorer, select activity as the log type and Service Account as the resource type. Click Stream logs."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Admin Activity audit logs record API calls that create, modify, or configure resources, including service account creation. In Cloud Logging's Logs Explorer, selecting the 'activity' log name and 'Service Account' resource type, then clicking Run Query retrieves the historical creation timestamp.",
+    "optionExplanations": {
+      "A": "Selecting the 'activity' log type (Admin Activity audit logs) and 'Service Account' resource type in Logs Explorer and clicking Run Query returns the historical audit entry showing when the service account was created.",
+      "B": "This option is incorrect because querying Service Account key creation logs shows when keys were created, not when the service account itself was created.",
+      "C": "This option is incorrect because Policy Denied ('policy') audit logs only record requests blocked by a security policy violation.",
+      "D": "This option is incorrect because Stream logs displays incoming logs in real time rather than querying past events such as an already-created service account."
+    },
+    "sourceUrl": "https://cloud.google.com/logging/docs/audit/understanding-audit-logs#viewing_audit_logs",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_085",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Your company heavily uses BigQuery to host the majority of its relational data. Currently, your company has thousands of datasets across hundreds of GCP projects. You are asked to find the tables that have customer_id columns across all the datasets. You want to perform this task as quickly as possible. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a custom script that runs a query on INFORMATION_SCHEMA overnight to find the tables that have customer_id columns."
+      },
+      {
+        "id": "B",
+        "text": "Go to the BigQuery page in the Cloud Console. Use the Query Editor box to run a query on the INFORMATION_SCHEMA."
+      },
+      {
+        "id": "C",
+        "text": "Use bq ls command to list all the datasets. Check all the datasets by running a query on INFORMATION_SCHEMA.TABLES."
+      },
+      {
+        "id": "D",
+        "text": "Navigate to the Data Catalog page in the Cloud Console. Enter the customer_id on the search box and click search."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Data Catalog is Google Cloud's fully managed data discovery and metadata management service. It automatically indexes metadata—including table schemas and column names—across BigQuery datasets in multiple GCP projects, enabling instant search by column name such as 'customer_id'.",
+    "optionExplanations": {
+      "A": "This option is incorrect because developing and running an overnight custom script across hundreds of projects takes far longer than searching Data Catalog.",
+      "B": "This option is incorrect because manually querying INFORMATION_SCHEMA across thousands of datasets and hundreds of projects is tedious and slow.",
+      "C": "This option is incorrect because listing datasets with bq ls and running queries across thousands of datasets manually requires substantial time and effort.",
+      "D": "Data Catalog provides unified metadata search across all BigQuery datasets and projects, allowing you to locate tables containing the customer_id column within seconds."
+    },
+    "sourceUrl": "https://cloud.google.com/data-catalog/docs/how-to/search",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_086",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You have been assigned to launch three new Compute Engine instances in your test environment in GCP. These servers should accept incoming TCP traffic on port 8080 and can be managed using RDP. You want to follow Google-recommended best practices in configuring an instance firewall. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a network tag for the three instances. Create an ingress firewall rule that allows TCP traffic in ports 8080 and 3389 then specify the instance's network tag as target tags."
+      },
+      {
+        "id": "B",
+        "text": "Create a firewall rule to allow incoming TCP traffic in ports 8080 and 3389, then leave the firewall target to default."
+      },
+      {
+        "id": "C",
+        "text": "Add a network tag for the three instances. Create an ingress firewall rule that allows UDP traffic in ports 8080 and 636, then specify the instance's network tag as the target tag."
+      },
+      {
+        "id": "D",
+        "text": "Create an egress firewall rule using gcloud compute firewall-rules create command and specify the network tags and ports."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "VPC firewall rules apply at the network level, and specifying target tags (or target service accounts) restricts the rule only to the intended VM instances rather than every VM in the VPC. Incoming application traffic on port 8080 and RDP management on TCP port 3389 require an ingress firewall rule allowing TCP ports 8080 and 3389 targeted to the instances' network tag.",
+    "optionExplanations": {
+      "A": "Assigning a network tag to the three VMs and targeting an ingress rule for TCP ports 8080 and 3389 (RDP) ensures only those specific servers accept the required incoming traffic.",
+      "B": "This option is incorrect because leaving the firewall target at default applies the rule to every VM instance in the entire VPC network, violating least-privilege isolation.",
+      "C": "This option is incorrect because it uses UDP instead of TCP and opens port 636 (LDAPS) rather than TCP port 3389 (RDP).",
+      "D": "This option is incorrect because incoming connections from clients and RDP require an ingress firewall rule, not an egress rule."
+    },
+    "sourceUrl": "https://cloud.google.com/vpc/docs/using-firewalls",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_087",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "Your Data Analytics team is requesting access to datasets found in BigQuery. You need to ensure that the team is only able to perform read operations on the datasets in BigQuery but they should be restricted from deleting them. You want to utilize a Google-recommended solution that follows best practices. What should you do as an administrator?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Attach the roles/bigquery.user role to the user accounts of the Data Analytics team."
+      },
+      {
+        "id": "B",
+        "text": "Attach the roles/bigquery.dataEditor role to the user accounts of the Data Analytics team."
+      },
+      {
+        "id": "C",
+        "text": "Add the roles/bigquery.resourceViewer role to the user accounts of the Data Analytics team."
+      },
+      {
+        "id": "D",
+        "text": "Add the roles/bigquery.dataViewer role to the user accounts of the Data Analytics team."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "The roles/bigquery.dataViewer predefined IAM role grants read-only access to view and query BigQuery datasets, tables, and views without permissions to modify or delete data or datasets, aligning with the principle of least privilege.",
+    "optionExplanations": {
+      "A": "This option is incorrect because roles/bigquery.user allows creating datasets and running jobs in a project, providing broader permissions than read-only dataset access.",
+      "B": "This option is incorrect because roles/bigquery.dataEditor grants permissions to edit, update, and delete tables and datasets.",
+      "C": "This option is incorrect because roles/bigquery.resourceViewer only allows viewing dataset and table metadata rather than reading the actual table data.",
+      "D": "Granting roles/bigquery.dataViewer provides read-only access to inspect and query BigQuery dataset contents while preventing edits or deletions."
+    },
+    "sourceUrl": "https://cloud.google.com/bigquery/docs/access-control",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_088",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Your team built a decoupled e-commerce application on a Google Kubernetes Engine (GKE) cluster that runs multiple pods. The nodes on the default node pool run on an n2-standard-2 machine type. You are required to deploy additional pods configured to use n2-highmem-48 machine types. The application serves mission-critical requests, and you need to implement this change without causing any downtime. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Build a new cluster with a node pool that contains n2-highmem-48 nodes. Redeploy all the pods used for the application and delete the old cluster."
+      },
+      {
+        "id": "B",
+        "text": "Build a new node pool and specify the nodes to use n2-highmem-48 machine type. Deploy the additional pods."
+      },
+      {
+        "id": "C",
+        "text": "Build a new cluster with a node pool that contains both n2-standard-2 and n2-highmem-48 nodes. Redeploy all the pods used for the application, including the new pods, and delete the old cluster."
+      },
+      {
+        "id": "D",
+        "text": "Using the Cloud Console, run the gcloud container clusters upgrade command. Deploy the additional pods."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "In GKE, all nodes within a single node pool share the same machine configuration. You can add a new custom node pool with a different machine type (such as n2-highmem-48) to an existing cluster without disturbing existing workloads or causing downtime, then schedule the additional pods onto the new node pool.",
+    "optionExplanations": {
+      "A": "This option is incorrect because creating a new cluster, redeploying all pods, and deleting the old cluster requires traffic cutover and causes downtime.",
+      "B": "Adding a new node pool with the n2-highmem-48 machine type inside the existing GKE cluster keeps existing pods running uninterrupted with zero downtime.",
+      "C": "This option is incorrect because replacing the entire cluster disrupts live mission-critical workloads and introduces unnecessary migration downtime.",
+      "D": "This option is incorrect because gcloud container clusters upgrade updates the Kubernetes control plane or node version, not the machine type of node pools."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/concepts/node-pools",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_089",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You developed a decoupled application that is set to be deployed on a Kubernetes cluster on Google Kubernetes Engine (GKE). You need to be able to run on high IOPS for the application's high-performance computing and you also need to use disk snapshots as part of your disaster recovery strategy. You used the GCP Pricing Calculator to generate a cost estimate and entered some information regarding your cluster, such as the number of nodes, average days, and average hours. What should you do next?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Enter the number of Local SSDs you want to use. Fill out Persistent Disk storage and snapshot storage fields."
+      },
+      {
+        "id": "B",
+        "text": "Enter the number of Local SSDs you want to use. Check the option to add the cost estimate for GKE cluster management."
+      },
+      {
+        "id": "C",
+        "text": "Tick the add GPUs option. Check the option to add the cost estimate for GKE cluster management."
+      },
+      {
+        "id": "D",
+        "text": "Request for quotation from the GCP Cloud Support Team."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Local SSDs are physically attached to the host server and deliver ultra-low latency and very high IOPS ideal for high-performance computing, while Persistent Disks provide durable block storage that supports snapshots for disaster recovery. In the GCP Pricing Calculator, GKE cluster management fees are included automatically, so the remaining items to enter are Local SSDs, Persistent Disk storage, and snapshot storage.",
+    "optionExplanations": {
+      "A": "Local SSDs cover the high-IOPS HPC requirement while Persistent Disks and snapshot storage account for durable DR backups in the Pricing Calculator.",
+      "B": "This option is incorrect because the GKE cluster management fee is already accounted for automatically, and it omits Persistent Disk and snapshot storage needed for DR.",
+      "C": "This option is incorrect because GPUs do not increase disk IOPS performance and Persistent Disk snapshot estimates are missing.",
+      "D": "This option is incorrect because the GCP Pricing Calculator lets you generate self-service estimates immediately without waiting for a manual quotation."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/disks/local-ssd",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_090",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Your mobile app development company uses Google Workspace to run your regular daily communication and team collaboration. You need to give some of these Google Workspace users access to a newly created GCP project. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Go to the IAM page and grant the Google Workspace email addresses appropriate IAM roles to access the project."
+      },
+      {
+        "id": "B",
+        "text": "Generate a CSV file that contains a list of users. Utilize the gcloud tool to convert the CSV into Google Cloud accounts."
+      },
+      {
+        "id": "C",
+        "text": "Create a Google group called gcp-console-users@example.com. Wait for Google Cloud to automatically grant the permissions needed to access the project once users join the newly created group."
+      },
+      {
+        "id": "D",
+        "text": "Activate the Cloud Identity API in the GCP Console for your domain."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Google Workspace accounts are valid Google Cloud IAM principals out of the box. To give specific Google Workspace users access to a GCP project, navigate to the IAM page for that project and bind the appropriate IAM roles to their Workspace email addresses (or a group containing them).",
+    "optionExplanations": {
+      "A": "Google Workspace email addresses are already valid IAM principals, so assigning them the appropriate IAM roles on the project's IAM page immediately grants access.",
+      "B": "This option is incorrect because Google Workspace users do not need to be converted via CSV; importing accounts alone does not assign project IAM permissions.",
+      "C": "This option is incorrect because Google Cloud does not automatically grant project IAM roles simply based on creating or joining a Google Group; you must explicitly bind IAM roles.",
+      "D": "This option is incorrect because enabling the Cloud Identity API does not grant any user permissions to access a GCP project."
+    },
+    "sourceUrl": "https://cloud.google.com/iam/docs/granting-changing-revoking-access",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_091",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "multiple",
+    "prompt": "You are developing an application that stores and processes files from thousands of producers. Data security and expiration of obsolete data are your top priorities in building the application. Moreover, the application has to: provide producers write permissions to data for 30 minutes only, delete files that are stored for over 45 days, and restrict producers from reading files they don't own. The development timeline for the application is short, and you need to ensure that the solution has a low maintenance overhead. Which strategies should you implement to satisfy the requirements? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Generate signed URLs to give limited-time access for producers to store objects."
+      },
+      {
+        "id": "B",
+        "text": "Deploy a Cloud Function that triggers a countdown timer of 45 days and deletes the expired objects."
+      },
+      {
+        "id": "C",
+        "text": "Set up an SFTP server on a Compute Engine instance and create user accounts for each producer."
+      },
+      {
+        "id": "D",
+        "text": "Create a script written in Python that loops through all objects inside a Cloud Storage bucket and deletes objects that are 45 days old."
+      },
+      {
+        "id": "E",
+        "text": "Create an object lifecycle configuration to delete Cloud Storage objects after 45 days of storage."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "Cloud Storage provides built-in, low-maintenance features for both requirements: signed URLs grant time-limited (e.g., 30-minute) write access to upload specific objects without exposing other producers' files, and Object Lifecycle Management automatically deletes objects after 45 days without custom servers or scripts.",
+    "optionExplanations": {
+      "A": "Signed URLs let producers upload objects with scoped, time-limited write permission (30 minutes) while preventing them from listing or reading other producers' files.",
+      "B": "This option is incorrect because building and maintaining a Cloud Function with long-running timers adds unnecessary development and operational complexity compared to built-in lifecycle rules.",
+      "C": "This option is incorrect because managing an SFTP server and thousands of user accounts on Compute Engine requires high maintenance and longer development time.",
+      "D": "This option is incorrect because writing and scheduling a custom Python script to scan buckets adds maintenance overhead that Object Lifecycle Management avoids.",
+      "E": "Object Lifecycle Management rules natively delete Cloud Storage objects once they reach 45 days of age with zero server maintenance or custom code."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/access-control/signed-urls",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_092",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You are working for a tech company that plans to deploy a web application that serves HTTPS requests. You need to build a managed instance group that scales automatically for this application. Part of the requirement is to have the capability to recreate unhealthy virtual instances automatically. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Build an instance template and add a startup script that sends a message to a Cloud Pub/Sub topic via Cloud Function that triggers recreating the instance if it is unhealthy."
+      },
+      {
+        "id": "B",
+        "text": "Configure a health check and set the Protocol settings to HTTPS. Define the appropriate health criteria. Use this health check when you create a managed instance group."
+      },
+      {
+        "id": "C",
+        "text": "Choose the Premium Network Service Tier for your instances to ensure optimal network performance."
+      },
+      {
+        "id": "D",
+        "text": "In the Instance Group page, create a managed instance group and select Multi-Zone instead of Single-Zone."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Autohealing in a Managed Instance Group (MIG) relies on an application-level health check (using HTTPS here to match the HTTPS web app) attached to the MIG. When an instance fails the health criteria and becomes UNHEALTHY, the MIG automatically deletes and recreates it.",
+    "optionExplanations": {
+      "A": "This option is incorrect because startup scripts execute only once at VM boot time and cannot continuously monitor ongoing application health.",
+      "B": "Attaching an HTTPS health check to the Managed Instance Group enables autohealing so Compute Engine periodically probes the app and recreates unhealthy VMs automatically.",
+      "C": "This option is incorrect because Network Service Tier controls packet routing and network performance, not VM health monitoring or autohealing.",
+      "D": "This option is incorrect because selecting Multi-Zone distributes instances across zones for zonal resiliency but does not detect or recreate application-unhealthy VMs."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/instance-groups/autohealing-instances-in-migs#viewing_historical_autohealing_operations",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_093",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Your company decided to use the Google Kubernetes Engine service with local PersistentVolumes to handle its batch processing jobs. These jobs only run overnight to process non-critical workloads and can be restarted at any time. You are tasked to deploy the most cost-effective solution. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a Google Kubernetes Engine Cluster and enable Vertical Pod Autoscaling using the VerticalPodAutoscaler custom resource."
+      },
+      {
+        "id": "B",
+        "text": "Create a Google Kubernetes Engine Cluster and enable the node auto-provisioning feature."
+      },
+      {
+        "id": "C",
+        "text": "Create a Google Kubernetes Engine Cluster. Create a node pool and select the Enable preemptible nodes checkbox."
+      },
+      {
+        "id": "D",
+        "text": "Create a Google Kubernetes Engine Cluster. Enable autoscaling to automatically create and delete nodes."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Preemptible (and Spot) nodes in GKE run on excess Compute Engine capacity at a steep discount compared to standard VMs, making them ideal for overnight, non-critical, fault-tolerant batch workloads that can tolerate interruptions and restarts.",
+    "optionExplanations": {
+      "A": "This option is incorrect because Vertical Pod Autoscaling adjusts container CPU and memory requests rather than offering discounted compute pricing for batch nodes.",
+      "B": "This option is incorrect because node auto-provisioning dynamically creates node pools, and clusters relying on local PersistentVolumes have constraints with node auto-provisioning while yielding smaller savings than preemptible nodes.",
+      "C": "Creating a GKE node pool with preemptible nodes significantly lowers compute costs for restartable overnight batch jobs.",
+      "D": "This option is incorrect because standard cluster autoscaling alone still uses full-priced standard VM nodes when running jobs, costing more than preemptible nodes."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/how-to/preemptible-vms",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_094",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You are sharing a GCP project with your company's mobile app development team. You are ready to deploy your web application, and you need to provision a Compute Engine instance. You don't want the mobile development team accidentally deleting your instance from the project. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Build an instance group."
+      },
+      {
+        "id": "B",
+        "text": "Utilize a Shielded VM."
+      },
+      {
+        "id": "C",
+        "text": "Provision a Preemptible VM."
+      },
+      {
+        "id": "D",
+        "text": "Activate the Enable Deletion Protection setting in the Compute Engine page using the Cloud Console."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Enabling the deletionProtection flag on a Compute Engine VM instance blocks deletion requests until an authorized user with compute.instances.create permission explicitly disables deletion protection, protecting shared-project VMs from accidental removal.",
+    "optionExplanations": {
+      "A": "This option is incorrect because an instance group manages a collection of VMs as a single entity and does not prevent accidental deletion of the group or standalone instance.",
+      "B": "This option is incorrect because Shielded VMs harden boot and firmware integrity against rootkits and bootkits rather than blocking accidental VM deletion.",
+      "C": "This option is incorrect because Preemptible VMs are short-lived, lower-cost instances that Compute Engine can stop at any time and do not protect against deletion.",
+      "D": "Activating Enable Deletion Protection sets the deletionProtection flag so any accidental attempt to delete the VM fails unless the protection is explicitly turned off."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/instances/preventing-accidental-vm-deletion#console",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_095",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Your company has hundreds of user identities in Microsoft Active Directory. Your company needs to retain the use of your Active Directory as your source of truth for user identities and authorization. Your company requires to have full control over the employees' Google accounts for all Google services as well as your Google Cloud Platform (GCP) organization. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Export the company's users from the Microsoft Active Directory as a CSV file. Import them into Google Cloud Identity via the Admin Console."
+      },
+      {
+        "id": "B",
+        "text": "Write a custom script using the Cloud Identity APIs to synchronize users to Cloud Identity."
+      },
+      {
+        "id": "C",
+        "text": "Utilize Google Cloud Directory Sync (GCDS) to synchronize users into Google Cloud Identity."
+      },
+      {
+        "id": "D",
+        "text": "Require each employee to set up a Google account using the self signup process. Mandate each employee to use their corporate email address and password."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Google Cloud Directory Sync (GCDS) synchronizes users, groups, and organizational data one-way from an authoritative Microsoft Active Directory or LDAP server to Google Cloud Identity (or Google Workspace), keeping Active Directory as the single source of truth.",
+    "optionExplanations": {
+      "A": "This option is incorrect because a one-time CSV import does not continuously synchronize changes or keep Active Directory as the live source of truth.",
+      "B": "This option is incorrect because building and maintaining a custom sync script using Cloud Identity APIs is unnecessary when GCDS is provided out of the box.",
+      "C": "Using Google Cloud Directory Sync (GCDS) automates synchronization of users and groups from Active Directory into Google Cloud Identity while retaining AD as the authoritative source.",
+      "D": "This option is incorrect because self-signup creates unmanaged consumer-style accounts and does not enforce Active Directory as the source of truth."
+    },
+    "sourceUrl": "https://cloud.google.com/architecture/identity/federating-gcp-with-active-directory-introduction",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_096",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Your company runs hundreds of projects on the Google Cloud Platform. You are tasked with storing the company's audit log files for three years for compliance purposes. You need to implement a solution to store these audit logs in a cost-effective manner. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "On the Logs Router, create a sink with Cloud BigQuery as a destination to save audit logs."
+      },
+      {
+        "id": "B",
+        "text": "Create a Cloud Storage bucket using a Coldline storage class. Then on the Logs Router, create a sink. Choose Cloud Storage as a sink service and select the bucket you previously created."
+      },
+      {
+        "id": "C",
+        "text": "Develop a custom script written in Python that utilizes the Logging API to duplicate the logs generated by Operations Suite to BigQuery."
+      },
+      {
+        "id": "D",
+        "text": "Configure all resources to be a publisher on a Cloud Pub/Sub topic and publish all the message logs received from the topic to Cloud SQL to store the logs."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "To retain Cloud Audit Logs for long-term compliance (such as three years) at minimal cost, configure a Logs Router sink exporting logs to a Cloud Storage bucket using a colder storage class such as Coldline (or Archive).",
+    "optionExplanations": {
+      "A": "This option is incorrect because storing three years of raw audit logs in BigQuery costs significantly more than archiving them as JSON files in Cloud Storage.",
+      "B": "Routing audit logs through a Logs Router sink into a Coldline Cloud Storage bucket provides native, automated, and highly cost-effective multi-year log retention.",
+      "C": "This option is incorrect because duplicating logs with a custom Python script and storing them in BigQuery increases both operational effort and storage costs.",
+      "D": "This option is incorrect because publishing logs through Pub/Sub into a Cloud SQL database is complex and far more expensive than a Logs Router sink to Cloud Storage."
+    },
+    "sourceUrl": "https://cloud.google.com/logging/docs/export#sink-terms",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_097",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You have a project that has a single non-default VPC with a subnetwork configured in the us-central1 region. A Compute Engine instance was deployed in this subnetwork that serves web traffic. Another instance needs to be deployed in the us-west3 in the same project. You need to ensure that this newly created instance can connect to the other instance in the us-central1 region. You want to follow Google-recommended practices. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1. Using the same VPC, create a subnetwork in us-west3. 2. Utilize Cloud VPN to establish a connection between the two subnetworks. 3. Provision a new instance in the new subnetwork. 4. Use the first instance's private IP address as the endpoint."
+      },
+      {
+        "id": "B",
+        "text": "1. Configure a subnetwork in the same VPC, located in us-west3. 2. Build the new instance into the new subnetwork. 3. Use the IP address of the instance in us-central1 as the endpoint."
+      },
+      {
+        "id": "C",
+        "text": "1. Configure a VPC with a subnetwork in us-west3. 2. Expose the instance using an internal load balancer. 3. Provision a new instance in the new subnetwork. 4. Use the load balancer's IP address as the endpoint."
+      },
+      {
+        "id": "D",
+        "text": "1. Configure a VPC with a subnetwork in the us-west3 region. 2. Use VPC Peering to allow connectivity between the two VPCs. 3. Provision a new instance in the new subnetwork. 4. Use the first instance's private IP address as the endpoint."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "A single VPC network in Google Cloud is global and automatically routes private internal traffic across subnets in different regions (such as us-central1 and us-west3) without needing Cloud VPN, VPC peering, or extra routing configuration.",
+    "optionExplanations": {
+      "A": "This option is incorrect because Cloud VPN is meant for hybrid connectivity to on-premises networks or external clouds, not between subnets inside the same VPC.",
+      "B": "Creating a us-west3 subnetwork in the same global VPC allows the new VM to reach the us-central1 VM directly over its internal IP address with minimal overhead.",
+      "C": "This option is incorrect because creating a separate VPC requires peering or other connectivity, and an internal load balancer alone does not connect two isolated VPCs.",
+      "D": "This option is incorrect because creating a second VPC and configuring VPC Peering is unnecessary overhead when both subnets can simply belong to the same global VPC."
+    },
+    "sourceUrl": "https://cloud.google.com/solutions/best-practices-vpc-design#custom-mode",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_098",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "A new auditor joins your organization and you need to add him to your team's Google Cloud project. The auditor needs to have read access permissions but should be restricted from modifying resources in the project. How should you grant the necessary permissions to the new auditor?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the built-in existing IAM service Viewer role to grant the required permissions. Attach this role to the user's account."
+      },
+      {
+        "id": "B",
+        "text": "Build a custom IAM role with view-only project permissions and attach it to the user's account."
+      },
+      {
+        "id": "C",
+        "text": "Use the built-in IAM project Viewer role to grant the required permissions. Attach this role to the user's account."
+      },
+      {
+        "id": "D",
+        "text": "Build a custom IAM role with view-only service permissions and attach it to the user's account."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "The built-in IAM basic Viewer role (roles/viewer) applied at the project level provides read-only (get and list) access across all resources within that specific project without allowing creation, modification, or deletion.",
+    "optionExplanations": {
+      "A": "This option is incorrect because there is no single broad IAM 'service Viewer' role meant to scope read-only access cleanly across one project without risking over-broad or incomplete permissions.",
+      "B": "This option is incorrect because creating and maintaining a custom view-only project role duplicates the built-in Viewer role unnecessarily and adds administrative effort.",
+      "C": "Assigning the built-in IAM project Viewer role (roles/viewer) grants read-only access across resources in the team's project while blocking any modifications.",
+      "D": "This option is incorrect because crafting a custom role across services is unnecessary effort and could grant unintended access outside the required project scope."
+    },
+    "sourceUrl": "https://cloud.google.com/resource-manager/docs/access-control-proj",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
   }
 ]

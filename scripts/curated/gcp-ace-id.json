@@ -3232,5 +3232,893 @@
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_078",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda ditugaskan untuk menyiapkan solusi yang menyimpan data keuangan dalam jumlah besar secara hemat biaya dan mengarsipkannya setelah 30 hari. Data tersebut hanya akan diakses sekali setahun untuk keperluan audit. Sebagai bagian dari tujuan kepatuhan, Anda juga harus memastikan bahwa data disimpan di satu lokasi geografis tunggal. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat bucket Cloud Storage dan atur lokasinya ke Regional. Konfigurasikan aturan lifecycle objek yang mengalihkan bucket ke Nearline Storage setelah 30 hari."
+      },
+      {
+        "id": "B",
+        "text": "Buat bucket Cloud Storage dan atur lokasinya ke Regional. Konfigurasikan aturan lifecycle objek yang mengalihkan bucket ke Coldline Storage setelah 30 hari."
+      },
+      {
+        "id": "C",
+        "text": "Buat bucket Cloud Storage dan atur lokasinya ke Multi-Regional. Konfigurasikan aturan lifecycle objek yang mengalihkan bucket ke Cloud Storage setelah 30 hari."
+      },
+      {
+        "id": "D",
+        "text": "Buat bucket Cloud Storage dan atur lokasinya ke Dual-Region. Konfigurasikan aturan lifecycle objek yang mengalihkan bucket ke Nearline Storage setelah 30 hari."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Cloud Storage mendukung lokasi bucket Regional, Dual-Region, dan Multi-Regional. Karena kepatuhan mewajibkan penyimpanan data di satu lokasi geografis tunggal, Regional adalah pilihan lokasi yang tepat. Untuk data yang hanya diakses setahun sekali, Archive Storage sebenarnya paling ideal, namun karena Archive tidak tersedia pada pilihan, Coldline Storage adalah solusi paling hemat biaya berikutnya dengan biaya penyimpanan diam lebih rendah dibandingkan Nearline Storage.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena Nearline Storage cocok untuk data yang diakses rata-rata sebulan sekali, sedangkan Coldline Storage lebih hemat biaya untuk data audit tahunan.",
+      "B": "Lokasi Regional memenuhi persyaratan kepatuhan satu lokasi geografis, dan transisi ke Coldline Storage setelah 30 hari merupakan pilihan paling hemat biaya di antara opsi yang tersedia untuk arsip audit jarang diakses.",
+      "C": "Opsi ini tidak tepat karena Multi-Regional menyimpan data di wilayah geografis luas yang mencakup lebih dari satu tempat, bukan satu lokasi geografis tunggal, serta tidak beralih ke kelas penyimpanan arsip.",
+      "D": "Opsi ini tidak tepat karena Dual-Region menyimpan data di dua lokasi geografis berbeda, dan Nearline Storage ditujukan untuk akses bulanan, bukan tahunan."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/storage-classes",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_079",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda adalah pengembang web lepas yang disewa untuk membangun aplikasi web yang melayani pengguna di seluruh dunia. Aplikasi tersebut menyimpan data relasional dari pengguna ke dalam database. Klien Anda khawatir tentang bagaimana database akan melakukan penskalaan seiring pertumbuhan bisnisnya. Anda berencana mengimplementasikan solusi database yang dapat diskalakan secara otomatis dan praktis tanpa banyak perubahan konfigurasi. Solusi penyimpanan database mana yang harus Anda gunakan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Spanner"
+      },
+      {
+        "id": "B",
+        "text": "Cloud SQL"
+      },
+      {
+        "id": "C",
+        "text": "Cloud Bigtable"
+      },
+      {
+        "id": "D",
+        "text": "Cloud BigQuery"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Cloud Spanner adalah database relasional terkelola penuh yang terdistribusi secara global dengan konsistensi kuat dan sharding otomatis berdasarkan beban permintaan serta ukuran data. Layanan ini memisahkan komputasi dari penyimpanan, mendukung deployment multi-region dengan ketersediaan hingga 99,999%, dan mudah diskalakan seiring pertumbuhan pengguna global tanpa perubahan konfigurasi yang rumit.",
+    "optionExplanations": {
+      "A": "Cloud Spanner menyediakan database SQL relasional terdistribusi secara global dengan konsistensi kuat dan penskalaan horizontal otomatis tanpa konfigurasi ulang manual yang rumit.",
+      "B": "Opsi ini tidak tepat karena Cloud SQL tidak mendukung penskalaan horizontal tanpa batas lintas banyak region untuk melayani lalu lintas tulis global.",
+      "C": "Opsi ini tidak tepat karena Cloud Bigtable adalah layanan database NoSQL untuk beban kerja analitik dan operasional besar, bukan untuk data relasional.",
+      "D": "Opsi ini tidak tepat karena BigQuery adalah data warehouse skala petabyte yang berorientasi pada kueri analitik, bukan operasi CRUD transaksional aplikasi web."
+    },
+    "sourceUrl": "https://cloud.google.com/spanner",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_080",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Sebuah perusahaan mempekerjakan Anda untuk menyiapkan VM pengujian dan produksi di Google Compute Engine. Anda harus memastikan seluruh mesin virtual produksi berada di subnet terpisah dari beban kerja pengujian. Selain itu, Anda perlu mengonfigurasi VM agar dapat berkomunikasi menggunakan alamat IP Internal dalam satu VPC tanpa perlu membuat rute kustom tambahan. Bagaimana Anda harus menyiapkan VPC untuk memenuhi persyaratan ini?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Siapkan 2 VPC mode kustom, masing-masing dengan satu subnet dan rentang CIDR yang serupa. Buat setiap subnet di region yang berbeda."
+      },
+      {
+        "id": "B",
+        "text": "Siapkan satu VPC mode kustom yang dikonfigurasi dengan 2 subnet di region berbeda. Konfigurasikan subnet agar memiliki rentang CIDR yang berbeda."
+      },
+      {
+        "id": "C",
+        "text": "Siapkan satu VPC mode kustom yang dikonfigurasi dengan 2 subnet di region yang sama. Konfigurasikan subnet dengan rentang CIDR yang serupa."
+      },
+      {
+        "id": "D",
+        "text": "Siapkan 2 VPC mode kustom, dengan satu subnet di masing-masing VPC. Buat setiap subnet di region yang sama dan dengan rentang CIDR yang sama."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Satu jaringan VPC mode kustom bersifat global lintas region dan memungkinkan sumber daya di subnet berbeda berkomunikasi langsung menggunakan alamat IPv4 internal (tunduk pada aturan firewall) tanpa rute kustom tambahan. Di dalam satu VPC, seluruh rentang CIDR subnet harus unik dan tidak tumpang tindih.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena skenario meminta komunikasi dalam satu VPC, dan dua VPC terpisah dengan rentang CIDR yang tumpang tindih tidak dapat saling berkomunikasi.",
+      "B": "Satu VPC mode kustom dengan dua subnet berrentang CIDR berbeda memisahkan VM pengujian dan produksi sekaligus memungkinkan komunikasi IP internal secara otomatis tanpa rute kustom tambahan.",
+      "C": "Opsi ini tidak tepat karena subnet dalam satu VPC harus unik dan tidak boleh memiliki rentang CIDR yang sama atau tumpang tindih.",
+      "D": "Opsi ini tidak tepat karena membuat dua VPC terpisah tidak diperlukan untuk kebutuhan satu VPC, dan CIDR yang identik tidak mendukung interkoneksi langsung."
+    },
+    "sourceUrl": "https://cloud.google.com/vpc/docs/vpc",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_081",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Perusahaan Anda menggunakan Cloud Storage untuk menawarkan layanan penyimpanan, pengarsipan, dan pencadangan kepada pelanggan. Seorang klien meminta Anda mengarsipkan file yang memiliki beberapa versi setelah 30 hari. Ia juga memerlukan versi file sebelumnya untuk diakses sebulan sekali guna keperluan audit serta memastikan data arsip dapat dimodifikasi pada akhir bulan jika diperlukan. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat konfigurasi lifecycle bucket yang mengalihkan versi terbaru data setelah 30 hari ke Coldline Storage."
+      },
+      {
+        "id": "B",
+        "text": "Buat konfigurasi lifecycle bucket yang mengalihkan data dari bucket penyimpanan regional setelah 30 hari ke Nearline Storage."
+      },
+      {
+        "id": "C",
+        "text": "Buat konfigurasi lifecycle bucket yang mengalihkan data dari bucket penyimpanan regional setelah 30 hari ke Coldline Storage."
+      },
+      {
+        "id": "D",
+        "text": "Buat konfigurasi lifecycle bucket yang mengalihkan versi terbaru data setelah 30 hari ke Nearline Storage."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Nearline Storage ideal untuk data yang dibaca atau dimodifikasi rata-rata sebulan sekali atau kurang, dengan durasi penyimpanan minimum 30 hari. Menargetkan aturan lifecycle secara spesifik pada objek berversi dan mengalihkannya ke Nearline Storage setelah 30 hari memenuhi kebutuhan akses serta modifikasi bulanan secara hemat biaya.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena Coldline Storage ditujukan untuk data yang diakses paling sering sekali per kuartal (minimum 90 hari), sehingga kurang tepat untuk akses bulanan.",
+      "B": "Opsi ini tidak tepat karena aturan tersebut akan mengalihkan seluruh objek di dalam bucket, bukan hanya file yang memiliki beberapa versi.",
+      "C": "Opsi ini tidak tepat karena mengalihkan seluruh objek tanpa syarat versi sekaligus menggunakan Coldline Storage yang tidak sesuai untuk akses bulanan.",
+      "D": "Mengalihkan objek berversi setelah 30 hari ke Nearline Storage memenuhi kebutuhan pengarsipan file berversi serta akses dan modifikasi audit bulanan secara optimal."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/lifecycle#setstorageclass",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_082",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "Perusahaan Anda baru mulai menggunakan Google Cloud Platform untuk menghosting aplikasinya. Anda ditugaskan untuk memastikan departemen keuangan hanya dapat melihat laporan penagihan dari seluruh proyek GCP perusahaan. Anda ingin mengikuti praktik terbaik yang direkomendasikan Google. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat grup untuk departemen keuangan. Berikan peran roles/billing.viewer ke grup keuangan tersebut."
+      },
+      {
+        "id": "B",
+        "text": "Buat grup untuk departemen keuangan. Berikan peran roles/billing.user ke grup keuangan tersebut."
+      },
+      {
+        "id": "C",
+        "text": "Berikan peran roles/billing.viewer kepada pengguna bagian keuangan secara individual."
+      },
+      {
+        "id": "D",
+        "text": "Berikan peran roles/billing.user kepada pengguna bagian keuangan secara individual."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Untuk melihat laporan Cloud Billing dan tren biaya di seluruh proyek yang tertaut ke akun Cloud Billing tanpa hak ubah, pengguna memerlukan peran Billing Account Viewer (roles/billing.viewer). Praktik terbaik Google Cloud juga merekomendasikan pemberian peran IAM ke Google Group, bukan ke akun pengguna secara individual.",
+    "optionExplanations": {
+      "A": "Membuat Google Group untuk departemen keuangan dan memberikan roles/billing.viewer memenuhi prinsip hak akses paling minimal untuk melihat laporan tagihan sekaligus praktik terbaik pengelolaan akses berbasis grup.",
+      "B": "Opsi ini tidak tepat karena peran roles/billing.user hanya mengizinkan penautan proyek ke akun penagihan, bukan melihat laporan tagihan.",
+      "C": "Opsi ini tidak tepat karena memberikan peran secara individual menyalahi praktik terbaik Google untuk mengelola akses IAM melalui grup.",
+      "D": "Opsi ini tidak tepat karena roles/billing.user tidak memberikan akses membaca laporan penagihan dan pemberian akses secara individual bukan praktik terbaik."
+    },
+    "sourceUrl": "https://cloud.google.com/billing/docs/how-to/billing-access",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_083",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda sedang menyiapkan billing account baru untuk tim Anda. Anda ingin menautkan billing account baru tersebut dengan proyek yang sudah ada bernama proj-dev. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pastikan Anda memiliki peran Project Billing Manager pada proyek tersebut. Menggunakan Cloud Console, tautkan billing account yang sudah ada ke proyek proj-dev."
+      },
+      {
+        "id": "B",
+        "text": "Pastikan Anda memiliki peran Project Billing Manager pada proyek tersebut. Buat billing account baru. Perbarui proyek proj-dev agar menggunakan billing account yang baru Anda buat."
+      },
+      {
+        "id": "C",
+        "text": "Pastikan Anda memiliki peran Billing Administrator pada billing account. Buat proyek baru. Tautkan proyek yang baru dibuat ke billing account yang sudah ada."
+      },
+      {
+        "id": "D",
+        "text": "Pastikan Anda memiliki peran Billing Administrator pada billing account. Menggunakan Cloud Console, tautkan billing account yang sudah ada ke proyek proj-dev."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Jika tidak dibatasi oleh kebijakan Organization, Anda dapat membuat Cloud Billing account baru lalu menautkannya ke proyek yang sudah ada selama Anda memiliki peran Project Billing Manager pada proyek tersebut. Membuat billing account baru dan memperbarui proj-dev untuk menggunakannya memenuhi seluruh persyaratan skenario.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena menautkan billing account yang sudah ada alih-alih menyiapkan billing account baru.",
+      "B": "Memastikan peran Project Billing Manager pada proj-dev memberi izin untuk mengubah penautan tagihan proyek, lalu membuat billing account baru dan menerapkannya ke proj-dev memenuhi skenario dengan tepat.",
+      "C": "Opsi ini tidak tepat karena skenario meminta menautkan billing account baru ke proyek proj-dev yang sudah ada, bukan membuat proyek baru.",
+      "D": "Opsi ini tidak tepat karena Billing Administrator hanya mengelola billing account yang sudah ada dan tidak membuat billing account baru."
+    },
+    "sourceUrl": "https://cloud.google.com/billing/docs/how-to/manage-billing-account",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_084",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Manajer Anda meminta Anda untuk memastikan waktu pembuatan sebuah service account Google Cloud tertentu yang digunakan oleh tim pengembangan. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Di Logs Explorer, pilih activity sebagai jenis log dan Service Account sebagai jenis sumber daya. Klik Run Query."
+      },
+      {
+        "id": "B",
+        "text": "Di Logs Explorer, buka Library Queries. Jalankan kueri untuk log pembuatan kunci Service Account di bawah layanan IAM."
+      },
+      {
+        "id": "C",
+        "text": "Di Logs Explorer, pilih Project sebagai cakupan dan pilih policy sebagai jenis log. Klik Run Query."
+      },
+      {
+        "id": "D",
+        "text": "Di Logs Explorer, pilih activity sebagai jenis log dan Service Account sebagai jenis sumber daya. Klik Stream logs."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Admin Activity audit logs mencatat panggilan API yang membuat atau memodifikasi konfigurasi sumber daya, termasuk pembuatan service account. Di Logs Explorer Cloud Logging, memilih jenis log 'activity' dan jenis sumber daya 'Service Account' lalu mengklik Run Query akan menampilkan catatan waktu pembuatan historis.",
+    "optionExplanations": {
+      "A": "Memilih jenis log 'activity' (Admin Activity audit logs) serta sumber daya 'Service Account' di Logs Explorer lalu menjalankan Run Query menampilkan log historis waktu pembuatan service account tersebut.",
+      "B": "Opsi ini tidak tepat karena kueri pembuatan kunci hanya menampilkan waktu pembuatan key service account, bukan waktu pembuatan service account itu sendiri.",
+      "C": "Opsi ini tidak tepat karena log audit 'policy' (Policy Denied) hanya mencatat penolakan akses akibat pelanggaran kebijakan keamanan.",
+      "D": "Opsi ini tidak tepat karena Stream logs hanya menampilkan log baru secara real-time, bukan menelusuri log historis dari service account yang sudah dibuat sebelumnya."
+    },
+    "sourceUrl": "https://cloud.google.com/logging/docs/audit/understanding-audit-logs#viewing_audit_logs",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_085",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Perusahaan Anda banyak menggunakan BigQuery untuk menyimpan sebagian besar data relasionalnya. Saat ini perusahaan memiliki ribuan dataset di ratusan proyek GCP. Anda diminta menemukan tabel-tabel yang memiliki kolom customer_id di seluruh dataset tersebut secepat mungkin. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat skrip kustom yang menjalankan kueri pada INFORMATION_SCHEMA semalaman untuk menemukan tabel dengan kolom customer_id."
+      },
+      {
+        "id": "B",
+        "text": "Buka halaman BigQuery di Cloud Console. Gunakan kotak Query Editor untuk menjalankan kueri pada INFORMATION_SCHEMA."
+      },
+      {
+        "id": "C",
+        "text": "Gunakan perintah bq ls untuk mencantumkan semua dataset. Periksa semua dataset dengan menjalankan kueri pada INFORMATION_SCHEMA.TABLES."
+      },
+      {
+        "id": "D",
+        "text": "Buka halaman Data Catalog di Cloud Console. Masukkan customer_id pada kotak pencarian lalu klik cari."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Data Catalog adalah layanan penemuan data dan manajemen metadata terkelola penuh di GCP yang terintegrasi otomatis dengan BigQuery di berbagai proyek. Dengan Data Catalog, Anda dapat langsung mencari nama kolom seperti 'customer_id' di ribuan dataset secara instan.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena membuat skrip kustom yang berjalan semalaman memakan waktu jauh lebih lama daripada pencarian metadata instan di Data Catalog.",
+      "B": "Opsi ini tidak tepat karena menjalankan kueri INFORMATION_SCHEMA secara manual di ratusan proyek dan ribuan dataset sangat lambat.",
+      "C": "Opsi ini tidak tepat karena mencantumkan ribuan dataset dengan bq ls lalu memeriksanya satu per satu memerlukan banyak waktu dan tenaga.",
+      "D": "Data Catalog mengindeks metadata dan skema BigQuery lintas proyek secara terpusat, sehingga pencarian kolom customer_id dapat diselesaikan dalam hitungan detik."
+    },
+    "sourceUrl": "https://cloud.google.com/data-catalog/docs/how-to/search",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_086",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda ditugaskan untuk meluncurkan tiga instance Compute Engine baru di lingkungan pengujian GCP. Server-server ini harus menerima lalu lintas TCP masuk pada port 8080 dan dapat dikelola menggunakan RDP. Anda ingin mengikuti praktik terbaik yang direkomendasikan Google dalam mengonfigurasi firewall instance. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat network tag untuk ketiga instance tersebut. Buat aturan firewall ingress yang mengizinkan lalu lintas TCP pada port 8080 dan 3389 lalu tentukan network tag instance sebagai target tags."
+      },
+      {
+        "id": "B",
+        "text": "Buat aturan firewall untuk mengizinkan lalu lintas TCP masuk pada port 8080 dan 3389, lalu biarkan target firewall pada pengaturan default."
+      },
+      {
+        "id": "C",
+        "text": "Tambahkan network tag untuk ketiga instance tersebut. Buat aturan firewall ingress yang mengizinkan lalu lintas UDP pada port 8080 dan 636, lalu tentukan network tag instance sebagai target tag."
+      },
+      {
+        "id": "D",
+        "text": "Buat aturan firewall egress menggunakan perintah gcloud compute firewall-rules create dan tentukan network tags serta port-nya."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Aturan firewall VPC diterapkan di tingkat jaringan, dan penggunaan target tags (atau target service account) membatasi aturan agar hanya berlaku bagi VM tertentu, bukan seluruh VM di VPC. Lalu lintas aplikasi masuk pada port 8080 dan akses RDP pada TCP port 3389 memerlukan aturan firewall ingress untuk TCP port 8080 dan 3389 yang diarahkan ke network tag ketiga instance tersebut.",
+    "optionExplanations": {
+      "A": "Menambahkan network tag pada ketiga VM dan menargetkan aturan ingress TCP port 8080 serta 3389 (RDP) memastikan hanya server terkait yang membuka port tersebut.",
+      "B": "Opsi ini tidak tepat karena membiarkan target firewall pada default akan menerapkan aturan ke semua instance di dalam VPC.",
+      "C": "Opsi ini tidak tepat karena menggunakan protokol UDP serta port 636 (LDAPS), padahal RDP menggunakan TCP port 3389.",
+      "D": "Opsi ini tidak tepat karena lalu lintas masuk ke port 8080 dan RDP memerlukan aturan ingress, bukan egress."
+    },
+    "sourceUrl": "https://cloud.google.com/vpc/docs/using-firewalls",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_087",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "Tim Data Analytics Anda meminta akses ke dataset yang ada di BigQuery. Anda harus memastikan bahwa tim tersebut hanya dapat melakukan operasi baca pada dataset di BigQuery dan dilarang menghapusnya. Anda ingin menggunakan solusi yang direkomendasikan Google dan mengikuti praktik terbaik. Apa yang harus Anda lakukan sebagai administrator?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tautkan peran roles/bigquery.user ke akun pengguna tim Data Analytics."
+      },
+      {
+        "id": "B",
+        "text": "Tautkan peran roles/bigquery.dataEditor ke akun pengguna tim Data Analytics."
+      },
+      {
+        "id": "C",
+        "text": "Tambahkan peran roles/bigquery.resourceViewer ke akun pengguna tim Data Analytics."
+      },
+      {
+        "id": "D",
+        "text": "Tambahkan peran roles/bigquery.dataViewer ke akun pengguna tim Data Analytics."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Peran IAM bawaan roles/bigquery.dataViewer memberikan akses hanya-baca (read-only) untuk melihat dan melakukan kueri pada dataset, tabel, dan view di BigQuery tanpa izin untuk mengubah atau menghapus dataset tersebut, sesuai prinsip least privilege.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena roles/bigquery.user mengizinkan pembuatan dataset dan menjalankan job di proyek, melebihi kebutuhan akses baca dataset.",
+      "B": "Opsi ini tidak tepat karena roles/bigquery.dataEditor mengizinkan pengguna mengedit dan menghapus isi dataset.",
+      "C": "Opsi ini tidak tepat karena roles/bigquery.resourceViewer hanya memungkinkan melihat metadata sumber daya tanpa izin membaca data di dalamnya.",
+      "D": "Memberikan roles/bigquery.dataViewer menyediakan akses baca data BigQuery tanpa mengizinkan modifikasi atau penghapusan dataset."
+    },
+    "sourceUrl": "https://cloud.google.com/bigquery/docs/access-control",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_088",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Tim Anda membangun aplikasi e-commerce terpisah pada kluster Google Kubernetes Engine (GKE) yang menjalankan beberapa pod. Node pada node pool default menggunakan tipe mesin n2-standard-2. Anda diminta men-deploy pod tambahan yang dikonfigurasi untuk menggunakan tipe mesin n2-highmem-48. Aplikasi melayani permintaan kritis, dan Anda harus menerapkan perubahan ini tanpa menyebabkan downtime. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat kluster baru dengan node pool yang berisi node n2-highmem-48. Deploy ulang semua pod aplikasi dan hapus kluster lama."
+      },
+      {
+        "id": "B",
+        "text": "Buat node pool baru dan tentukan agar node menggunakan tipe mesin n2-highmem-48. Deploy pod tambahan tersebut."
+      },
+      {
+        "id": "C",
+        "text": "Buat kluster baru dengan node pool yang berisi node n2-standard-2 dan n2-highmem-48. Deploy ulang semua pod aplikasi termasuk pod baru, lalu hapus kluster lama."
+      },
+      {
+        "id": "D",
+        "text": "Menggunakan Cloud Console, jalankan perintah gcloud container clusters upgrade. Deploy pod tambahan tersebut."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Di GKE, seluruh node dalam satu node pool memiliki konfigurasi mesin yang seragam. Anda dapat menambahkan node pool kustom baru dengan tipe mesin berbeda (seperti n2-highmem-48) ke dalam kluster yang sudah ada tanpa mengganggu node pool default maupun menyebabkan downtime, lalu men-deploy pod tambahan ke node pool baru tersebut.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena membangun kluster baru dan menghapus kluster lama membutuhkan pengalihan lalu lintas dan menyebabkan downtime.",
+      "B": "Menambahkan node pool baru bertipe n2-highmem-48 di kluster yang sama menjaga aplikasi yang berjalan tetap aktif tanpa gangguan atau downtime.",
+      "C": "Opsi ini tidak tepat karena mengganti seluruh kluster menyebabkan gangguan pada layanan kritis.",
+      "D": "Opsi ini tidak tepat karena perintah gcloud container clusters upgrade hanya memperbarui versi Kubernetes kluster, bukan menambah node pool dengan tipe mesin baru."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/concepts/node-pools",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_089",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda mengembangkan aplikasi terpisah yang siap di-deploy di kluster Kubernetes pada Google Kubernetes Engine (GKE). Anda membutuhkan performa IOPS tinggi untuk komputasi berkinerja tinggi aplikasi sekaligus menggunakan snapshot disk sebagai bagian dari strategi pemulihan bencana (DR). Anda menggunakan GCP Pricing Calculator untuk membuat estimasi biaya dan sudah memasukkan jumlah node, rata-rata hari, serta rata-rata jam. Apa langkah berikutnya yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Masukkan jumlah Local SSD yang ingin digunakan. Isi kolom penyimpanan Persistent Disk dan penyimpanan snapshot."
+      },
+      {
+        "id": "B",
+        "text": "Masukkan jumlah Local SSD yang ingin digunakan. Centang opsi untuk menambahkan estimasi biaya manajemen kluster GKE."
+      },
+      {
+        "id": "C",
+        "text": "Centang opsi tambah GPU. Centang opsi untuk menambahkan estimasi biaya manajemen kluster GKE."
+      },
+      {
+        "id": "D",
+        "text": "Ajukan permintaan penawaran harga resmi dari Tim Dukungan Google Cloud."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Local SSD terpasang langsung secara fisik ke server host sehingga memberikan latensi sangat rendah dan IOPS tinggi untuk beban kerja HPC, sedangkan Persistent Disk mendukung snapshot untuk strategi pemulihan bencana. Di GCP Pricing Calculator, biaya manajemen kluster GKE diterapkan otomatis, sehingga langkah selanjutnya adalah mengisi jumlah Local SSD serta kapasitas Persistent Disk dan snapshot.",
+    "optionExplanations": {
+      "A": "Local SSD memenuhi kebutuhan IOPS tinggi untuk HPC, sementara Persistent Disk dan penyimpanan snapshot menghitung kebutuhan pencadangan DR di Pricing Calculator.",
+      "B": "Opsi ini tidak tepat karena biaya manajemen kluster GKE dihitung otomatis dan opsi ini tidak memasukkan kebutuhan Persistent Disk serta snapshot.",
+      "C": "Opsi ini tidak tepat karena GPU tidak meningkatkan performa IOPS disk dan tidak menghitung kebutuhan snapshot.",
+      "D": "Opsi ini tidak tepat karena GCP Pricing Calculator memang dirancang untuk menghasilkan estimasi biaya mandiri secara cepat."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/disks/local-ssd",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_090",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Perusahaan pengembang aplikasi seluler Anda menggunakan Google Workspace untuk komunikasi harian dan kolaborasi tim. Anda perlu memberikan akses kepada beberapa pengguna Google Workspace tersebut ke proyek GCP yang baru dibuat. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buka halaman IAM dan berikan peran IAM yang sesuai kepada alamat email Google Workspace untuk mengakses proyek."
+      },
+      {
+        "id": "B",
+        "text": "Buat file CSV berisi daftar pengguna. Gunakan alat gcloud untuk mengonversi CSV tersebut menjadi akun Google Cloud."
+      },
+      {
+        "id": "C",
+        "text": "Buat Google Group bernama gcp-console-users@example.com. Tunggu Google Cloud secara otomatis memberikan izin yang dibutuhkan begitu pengguna bergabung ke grup tersebut."
+      },
+      {
+        "id": "D",
+        "text": "Aktifkan Cloud Identity API di GCP Console untuk domain Anda."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Akun Google Workspace sudah merupakan prinsipal IAM yang sah di Google Cloud. Untuk memberikan akses ke proyek GCP baru, buka halaman IAM pada proyek tersebut dan ikatkan peran IAM yang sesuai ke alamat email Google Workspace pengguna terkait.",
+    "optionExplanations": {
+      "A": "Alamat email Google Workspace langsung dikenali sebagai prinsipal IAM di GCP, sehingga pemberian peran IAM yang tepat di halaman IAM langsung membuka akses proyek.",
+      "B": "Opsi ini tidak tepat karena pengguna Google Workspace tidak perlu dikonversi dari CSV, dan impor akun tidak otomatis memberikan izin proyek.",
+      "C": "Opsi ini tidak tepat karena Google Cloud tidak otomatis memberikan peran IAM hanya dari keanggotaan grup tanpa pengikatan peran IAM secara eksplisit.",
+      "D": "Opsi ini tidak tepat karena mengaktifkan Cloud Identity API saja tidak memberikan hak akses ke proyek GCP."
+    },
+    "sourceUrl": "https://cloud.google.com/iam/docs/granting-changing-revoking-access",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_091",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "multiple",
+    "prompt": "Anda sedang mengembangkan aplikasi yang menyimpan dan memproses file dari ribuan produsen data. Keamanan data serta penghapusan data usang adalah prioritas utama. Selain itu, aplikasi harus memberikan izin tulis kepada produsen hanya selama 30 menit, menghapus file yang disimpan lebih dari 45 hari, dan membatasi produsen agar tidak dapat membaca file milik pihak lain. Jadwal pengembangan singkat dan Anda harus memastikan beban pemeliharaan rendah. Strategi mana yang harus Anda terapkan untuk memenuhi persyaratan tersebut? (Pilih dua.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat signed URL untuk memberikan akses terbatas waktu bagi produsen guna menyimpan objek."
+      },
+      {
+        "id": "B",
+        "text": "Deploy Cloud Function yang memicu penghitung mundur 45 hari dan menghapus objek yang kedaluwarsa."
+      },
+      {
+        "id": "C",
+        "text": "Siapkan server SFTP di instance Compute Engine dan buat akun pengguna untuk masing-masing produsen."
+      },
+      {
+        "id": "D",
+        "text": "Buat skrip Python yang melakukan loop pada seluruh objek di bucket Cloud Storage dan menghapus objek berusia 45 hari."
+      },
+      {
+        "id": "E",
+        "text": "Buat konfigurasi object lifecycle untuk menghapus objek Cloud Storage setelah 45 hari penyimpanan."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "Cloud Storage menyediakan fitur bawaan berpemeliharaan rendah untuk kedua kebutuhan tersebut: signed URL memberikan izin tulis berbatas waktu (30 menit) pada objek tertentu tanpa memberi akses baca ke file pihak lain, sedangkan konfigurasi Object Lifecycle otomatis menghapus objek setelah 45 hari tanpa server atau skrip kustom.",
+    "optionExplanations": {
+      "A": "Signed URL memberikan izin unggah terbatas waktu (30 menit) secara terisolasi tanpa memungkinkan produsen membaca objek milik produsen lain.",
+      "B": "Opsi ini tidak tepat karena mengembangkan Cloud Function dengan timer 45 hari menambah kompleksitas pengembangan dan pemeliharaan.",
+      "C": "Opsi ini tidak tepat karena mengelola server SFTP serta ribuan akun pengguna di Compute Engine memakan waktu dan pemeliharaan tinggi.",
+      "D": "Opsi ini tidak tepat karena menulis serta memelihara skrip Python untuk memindai bucket menambah beban operasional yang tidak perlu.",
+      "E": "Konfigurasi object lifecycle di Cloud Storage secara native menghapus objek berusia lebih dari 45 hari tanpa kode kustom atau pemeliharaan server."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/access-control/signed-urls",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_092",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda bekerja di perusahaan teknologi yang berencana men-deploy aplikasi web yang melayani permintaan HTTPS. Anda perlu membangun managed instance group (MIG) yang melakukan penskalaan otomatis untuk aplikasi ini serta mampu membuat ulang instance virtual yang tidak sehat secara otomatis. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat instance template dan tambahkan skrip startup yang mengirim pesan ke topik Cloud Pub/Sub melalui Cloud Function untuk memicu pembuatan ulang instance jika tidak sehat."
+      },
+      {
+        "id": "B",
+        "text": "Konfigurasikan health check dan atur pengaturan Protocol ke HTTPS. Tentukan kriteria kesehatan yang sesuai. Gunakan health check ini saat membuat managed instance group."
+      },
+      {
+        "id": "C",
+        "text": "Pilih Premium Network Service Tier untuk instance Anda guna memastikan performa jaringan yang optimal."
+      },
+      {
+        "id": "D",
+        "text": "Di halaman Instance Group, buat managed instance group dan pilih Multi-Zone alih-alih Single-Zone."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Fitur autohealing pada Managed Instance Group (MIG) bergantung pada health check tingkat aplikasi (dengan protokol HTTPS sesuai aplikasi) yang dipasang saat membuat MIG. Jika sebuah instance gagal memenuhi kriteria health check dan berstatus UNHEALTHY, MIG otomatis menghapus dan membuatnya ulang.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena skrip startup hanya berjalan satu kali saat instance pertama kali menyala, bukan memantau kesehatan secara berkala.",
+      "B": "Memasang health check berprotokol HTTPS pada Managed Instance Group mengaktifkan autohealing agar Compute Engine otomatis mendeteksi dan membuat ulang instance yang tidak sehat.",
+      "C": "Opsi ini tidak tepat karena Network Service Tier hanya memengaruhi perutean dan performa jaringan, bukan pemulihan otomatis VM.",
+      "D": "Opsi ini tidak tepat karena memilih Multi-Zone hanya menyebarkan instance ke beberapa zona tanpa melakukan pemeriksaan kesehatan aplikasi untuk autohealing."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/instance-groups/autohealing-instances-in-migs#viewing_historical_autohealing_operations",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_093",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Perusahaan Anda memutuskan menggunakan layanan Google Kubernetes Engine dengan local PersistentVolumes untuk menangani pekerjaan pemrosesan batch. Pekerjaan ini hanya berjalan semalaman untuk memproses beban kerja non-kritis dan dapat dimulai ulang kapan saja. Anda ditugaskan untuk men-deploy solusi yang paling hemat biaya. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat Kluster Google Kubernetes Engine dan aktifkan Vertical Pod Autoscaling menggunakan sumber daya kustom VerticalPodAutoscaler."
+      },
+      {
+        "id": "B",
+        "text": "Buat Kluster Google Kubernetes Engine dan aktifkan fitur node auto-provisioning."
+      },
+      {
+        "id": "C",
+        "text": "Buat Kluster Google Kubernetes Engine. Buat node pool dan centang kotak Enable preemptible nodes."
+      },
+      {
+        "id": "D",
+        "text": "Buat Kluster Google Kubernetes Engine. Aktifkan autoscaling untuk membuat dan menghapus node secara otomatis."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Preemptible nodes di GKE memanfaatkan kapasitas berlebih Compute Engine dengan biaya jauh lebih murah dibandingkan VM standar, sehingga sangat ideal untuk pekerjaan batch semalaman yang non-kritis dan tahan gangguan atau restart.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena Vertical Pod Autoscaling hanya menyesuaikan permintaan CPU/memori pod, bukan menurunkan tarif komputasi node secara drastis.",
+      "B": "Opsi ini tidak tepat karena node auto-provisioning hanya mengelola pembuatan node pool otomatis dan tidak mendukung seluruh skenario local PersistentVolumes serta tidak semurah preemptible nodes.",
+      "C": "Menggunakan node pool dengan opsi Enable preemptible nodes memberikan penghematan biaya terbesar untuk pekerjaan batch malam yang dapat dimulai ulang.",
+      "D": "Opsi ini tidak tepat karena cluster autoscaling standar tetap memakai VM reguler bertarif penuh saat job berjalan sehingga lebih mahal dibandingkan preemptible nodes."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/how-to/preemptible-vms",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_094",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda berbagi proyek GCP dengan tim pengembang aplikasi seluler perusahaan Anda. Anda siap men-deploy aplikasi web dan perlu menyediakan instance Compute Engine. Anda tidak ingin tim pengembang seluler secara tidak sengaja menghapus instance Anda dari proyek tersebut. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat instance group."
+      },
+      {
+        "id": "B",
+        "text": "Gunakan Shielded VM."
+      },
+      {
+        "id": "C",
+        "text": "Sediakan Preemptible VM."
+      },
+      {
+        "id": "D",
+        "text": "Aktifkan pengaturan Enable Deletion Protection di halaman Compute Engine menggunakan Cloud Console."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Mengaktifkan flag deletionProtection pada instance Compute Engine akan menolak setiap permintaan penghapusan VM sampai pengguna berwenang dengan izin compute.instances.create menonaktifkan perlindungan tersebut secara eksplisit.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena instance group hanya mengelompokkan beberapa VM untuk dikelola bersama dan tidak mencegah penghapusan yang tidak disengaja.",
+      "B": "Opsi ini tidak tepat karena Shielded VM berfungsi melindungi integritas boot dan firmware terhadap rootkit, bukan mencegah penghapusan VM.",
+      "C": "Opsi ini tidak tepat karena Preemptible VM justru berumur pendek dan dapat dihentikan sewaktu-waktu oleh Compute Engine.",
+      "D": "Mengaktifkan Enable Deletion Protection melindungi instance VM dari penghapusan tidak sengaja selama flag perlindungan tersebut masih aktif."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/instances/preventing-accidental-vm-deletion#console",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_095",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Perusahaan Anda memiliki ratusan identitas pengguna di Microsoft Active Directory. Perusahaan perlu mempertahankan Active Directory sebagai sumber kebenaran (source of truth) untuk identitas dan otorisasi pengguna, serta memegang kendali penuh atas akun Google karyawan untuk seluruh layanan Google dan organisasi GCP. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ekspor pengguna perusahaan dari Microsoft Active Directory sebagai file CSV. Impor file tersebut ke Google Cloud Identity melalui Admin Console."
+      },
+      {
+        "id": "B",
+        "text": "Tulis skrip kustom menggunakan Cloud Identity API untuk menyinkronkan pengguna ke Cloud Identity."
+      },
+      {
+        "id": "C",
+        "text": "Gunakan Google Cloud Directory Sync (GCDS) untuk menyinkronkan pengguna ke Google Cloud Identity."
+      },
+      {
+        "id": "D",
+        "text": "Wajibkan setiap karyawan membuat akun Google melalui proses pendaftaran mandiri menggunakan alamat email dan kata sandi perusahaan."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Google Cloud Directory Sync (GCDS) memungkinkan administrator menyinkronkan data pengguna dan grup secara otomatis dari Microsoft Active Directory atau LDAP ke domain Google Cloud Identity, sehingga Active Directory tetap menjadi sumber kebenaran utama.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena ekspor-impor CSV hanya menyalin data satu kali dan tidak menjaga sinkronisasi berkelanjutan dengan Active Directory.",
+      "B": "Opsi ini tidak tepat karena membuat skrip kustom membuang waktu ketika Google sudah menyediakan GCDS siap pakai.",
+      "C": "Google Cloud Directory Sync (GCDS) menyinkronkan pengguna dan grup dari Active Directory ke Cloud Identity secara terkelola sambil mempertahankan AD sebagai otoritas utama.",
+      "D": "Opsi ini tidak tepat karena pendaftaran mandiri membuat akun terpisah dan tidak menjadikan Active Directory sebagai sumber kebenaran identitas."
+    },
+    "sourceUrl": "https://cloud.google.com/architecture/identity/federating-gcp-with-active-directory-introduction",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_096",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Perusahaan Anda menjalankan ratusan proyek di Google Cloud Platform. Anda ditugaskan untuk menyimpan file log audit perusahaan selama tiga tahun untuk tujuan kepatuhan dengan cara yang hemat biaya. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Di Logs Router, buat sink dengan Cloud BigQuery sebagai tujuan untuk menyimpan log audit."
+      },
+      {
+        "id": "B",
+        "text": "Buat bucket Cloud Storage menggunakan kelas penyimpanan Coldline. Lalu di Logs Router, buat sink dengan memilih Cloud Storage sebagai layanan sink dan pilih bucket yang baru dibuat."
+      },
+      {
+        "id": "C",
+        "text": "Kembangkan skrip kustom Python yang memanfaatkan Logging API untuk menduplikasi log yang dihasilkan Operations Suite ke BigQuery."
+      },
+      {
+        "id": "D",
+        "text": "Konfigurasikan semua sumber daya menjadi publisher pada topik Cloud Pub/Sub dan kirimkan seluruh pesan log dari topik tersebut ke Cloud SQL untuk disimpan."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Untuk menyimpan log audit jangka panjang (seperti tiga tahun) demi kepatuhan secara paling hemat biaya, buat sink di Logs Router yang mengekspor log langsung ke bucket Cloud Storage dengan kelas penyimpanan arsip seperti Coldline.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena menyimpan log audit selama tiga tahun di BigQuery jauh lebih mahal dibandingkan menyimpannya di Cloud Storage.",
+      "B": "Membuat sink di Logs Router menuju bucket Coldline Cloud Storage menyediakan penyimpanan arsip log jangka panjang yang otomatis dan paling hemat biaya.",
+      "C": "Opsi ini tidak tepat karena skrip kustom untuk menduplikasi log ke BigQuery menambah beban pemeliharaan serta biaya penyimpanan.",
+      "D": "Opsi ini tidak tepat karena mem-publish log lewat Pub/Sub lalu menyimpannya ke Cloud SQL jauh lebih mahal dan rumit."
+    },
+    "sourceUrl": "https://cloud.google.com/logging/docs/export#sink-terms",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_097",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda memiliki proyek dengan satu VPC non-default yang memiliki subnetwork di region us-central1. Sebuah instance Compute Engine telah di-deploy di subnetwork tersebut untuk melayani lalu lintas web. Instance lain perlu di-deploy di region us-west3 pada proyek yang sama dan harus dapat terhubung ke instance di us-central1. Anda ingin mengikuti praktik terbaik yang direkomendasikan Google. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1. Menggunakan VPC yang sama, buat subnetwork di us-west3. 2. Gunakan Cloud VPN untuk menghubungkan kedua subnetwork. 3. Sediakan instance baru di subnetwork baru. 4. Gunakan alamat IP privat instance pertama sebagai endpoint."
+      },
+      {
+        "id": "B",
+        "text": "1. Konfigurasikan subnetwork di VPC yang sama pada region us-west3. 2. Buat instance baru ke dalam subnetwork baru tersebut. 3. Gunakan alamat IP instance di us-central1 sebagai endpoint."
+      },
+      {
+        "id": "C",
+        "text": "1. Konfigurasikan VPC dengan subnetwork di us-west3. 2. Ekspos instance menggunakan internal load balancer. 3. Sediakan instance baru di subnetwork baru. 4. Gunakan alamat IP load balancer sebagai endpoint."
+      },
+      {
+        "id": "D",
+        "text": "1. Konfigurasikan VPC dengan subnetwork di region us-west3. 2. Gunakan VPC Peering untuk mengizinkan konektivitas antar kedua VPC. 3. Sediakan instance baru di subnetwork baru. 4. Gunakan alamat IP privat instance pertama sebagai endpoint."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Jaringan VPC di Google Cloud bersifat global sehingga subnet di region berbeda (seperti us-central1 dan us-west3) dalam satu VPC dapat langsung berkomunikasi menggunakan IP internal privat tanpa Cloud VPN atau VPC Peering.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena Cloud VPN digunakan untuk konektivitas hybrid dengan jaringan on-premises, bukan menghubungkan dua subnet di dalam VPC yang sama.",
+      "B": "Membuat subnetwork us-west3 di dalam VPC global yang sama memungkinkan instance baru berkomunikasi langsung dengan instance di us-central1 melalui IP internalnya.",
+      "C": "Opsi ini tidak tepat karena membuat VPC terpisah justru memutus konektivitas default dan internal load balancer saja tidak menghubungkan dua VPC terpisah.",
+      "D": "Opsi ini tidak tepat karena membuat VPC kedua dan menyiapkan VPC Peering tidak diperlukan apabila kedua subnet dapat ditempatkan di dalam satu VPC."
+    },
+    "sourceUrl": "https://cloud.google.com/solutions/best-practices-vpc-design#custom-mode",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_098",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Seorang auditor baru bergabung dengan organisasi Anda dan Anda perlu menambahkannya ke proyek Google Cloud tim Anda. Auditor tersebut harus memiliki izin akses baca tetapi dibatasi agar tidak dapat memodifikasi sumber daya di proyek. Bagaimana Anda harus memberikan izin yang diperlukan kepada auditor baru tersebut?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Gunakan peran bawaan IAM service Viewer yang ada untuk memberikan izin yang diperlukan. Kaitkan peran ini ke akun pengguna tersebut."
+      },
+      {
+        "id": "B",
+        "text": "Buat peran IAM kustom dengan izin proyek hanya-lihat dan kaitkan ke akun pengguna tersebut."
+      },
+      {
+        "id": "C",
+        "text": "Gunakan peran bawaan IAM project Viewer untuk memberikan izin yang diperlukan. Kaitkan peran ini ke akun pengguna tersebut."
+      },
+      {
+        "id": "D",
+        "text": "Buat peran IAM kustom dengan izin layanan hanya-lihat dan kaitkan ke akun pengguna tersebut."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Peran dasar bawaan IAM project Viewer (roles/viewer) memberikan akses hanya-baca (get dan list) ke seluruh sumber daya di dalam proyek terkait tanpa mengizinkan pembuatan, perubahan, atau penghapusan sumber daya.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena memberikan peran service Viewer di luar cakupan proyek tidak membatasi akses baca secara tepat hanya pada proyek tim.",
+      "B": "Opsi ini tidak tepat karena membuat peran kustom hanya-lihat untuk seluruh proyek membuang waktu ketika peran bawaan Viewer sudah tersedia.",
+      "C": "Menggunakan peran bawaan IAM project Viewer (roles/viewer) pada proyek tersebut memberikan hak baca penuh kepada auditor tanpa izin memodifikasi sumber daya.",
+      "D": "Opsi ini tidak tepat karena membangun peran kustom tingkat layanan menambah kerumitan yang tidak perlu serta berisiko tidak sesuai cakupan proyek."
+    },
+    "sourceUrl": "https://cloud.google.com/resource-manager/docs/access-control-proj",
+    "verifiedAt": "2026-12-10",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
   }
 ]
