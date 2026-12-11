@@ -496,6 +496,7 @@ export default function App() {
         remaining: duration ? duration * 60 : null,
         elapsed: 0,
         questionTimes: {},
+        checked: [],
         savedAt: now,
         state: "active",
         assignmentId,
@@ -925,7 +926,27 @@ export default function App() {
                           : old.length < q.correctAnswers.length
                             ? [...old, option]
                             : old;
-                    return { ...s, answers: { ...s.answers, [q.id]: answer } };
+                    return {
+                      ...s,
+                      answers: { ...s.answers, [q.id]: answer },
+                      ...(s.checked?.includes(q.id)
+                        ? { checked: s.checked.filter((v) => v !== q.id) }
+                        : {}),
+                    };
+                  })
+                }
+                onCheck={(value) =>
+                  update((s) => {
+                    const id = s.questions[s.index].id,
+                      old = s.checked || [];
+                    return {
+                      ...s,
+                      checked: value
+                        ? old.includes(id)
+                          ? old
+                          : [...old, id]
+                        : old.filter((v) => v !== id),
+                    };
                   })
                 }
                 onNavigate={(index) => update((s) => ({ ...s, index }))}
@@ -941,10 +962,16 @@ export default function App() {
                   })
                 }
                 onClear={() =>
-                  update((s) => ({
-                    ...s,
-                    answers: { ...s.answers, [s.questions[s.index].id]: [] },
-                  }))
+                  update((s) => {
+                    const id = s.questions[s.index].id;
+                    return {
+                      ...s,
+                      answers: { ...s.answers, [id]: [] },
+                      ...(s.checked?.includes(id)
+                        ? { checked: s.checked.filter((v) => v !== id) }
+                        : {}),
+                    };
+                  })
                 }
                 onPause={() => void pause()}
                 onReview={(value) => navigate(value ? "review" : "exam")}

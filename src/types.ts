@@ -59,6 +59,7 @@ export type Session = {
   state: "active" | "paused";
   assignmentId?: string;
   confidence?: Record<string, "sure" | "unsure">;
+  checked?: string[];
 };
 export type DomainPerformance = {
   domain: string;

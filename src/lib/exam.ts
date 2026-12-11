@@ -137,6 +137,12 @@ export function isSession(value: unknown): value is Session {
   )
     return false;
   if (
+    s.checked !== undefined &&
+    (!Array.isArray(s.checked) ||
+      !s.checked.every((v) => typeof v === "string" && ids.has(v)))
+  )
+    return false;
+  if (
     s.confidence &&
     (typeof s.confidence !== "object" ||
       Object.entries(s.confidence).some(

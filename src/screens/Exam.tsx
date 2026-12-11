@@ -12,6 +12,7 @@ export default function Exam({
   reviewing,
   busy,
   onAnswer,
+  onCheck,
   onNavigate,
   onFlag,
   onClear,
@@ -25,6 +26,7 @@ export default function Exam({
   reviewing: boolean;
   busy: boolean;
   onAnswer: (option: string) => void;
+  onCheck: (value: boolean) => void;
   onNavigate: (index: number) => void;
   onFlag: () => void;
   onClear: () => void;
@@ -35,11 +37,27 @@ export default function Exam({
   onConfidence: (value: "sure" | "unsure") => void;
 }) {
   const { t } = useLanguage();
-  const [open, setOpen] = useState(false),
-    [feedback, setFeedback] = useState(false);
+  const [open, setOpen] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const q = session.questions[session.index],
-    selected = q ? session.answers[q.id] || [] : [];
+    selected = q ? session.answers[q.id] || [] : [],
+    checked = session.config.mode === "practice" ? session.checked || [] : [],
+    feedback = Boolean(q && checked.includes(q.id));
+  function questionStatus(question: Session["questions"][number]) {
+    const done = answered(question, session.answers);
+    const isChecked =
+      session.config.mode === "practice" &&
+      checked.includes(question.id) &&
+      done;
+    const isWrong =
+      isChecked &&
+      !matches(session.answers[question.id], question.correctAnswers);
+    return {
+      done,
+      isWrong,
+      isRight: isChecked && !isWrong,
+    };
+  }
   useEffect(() => {
     if (!open) heading.current?.focus();
   }, [session.index, reviewing, open]);
@@ -122,18 +140,30 @@ export default function Exam({
           />
           <div className="navigator-grid">
             {session.questions.map((question, index) => {
-              const done = answered(question, session.answers),
-                flag = session.flags.includes(question.id);
+              const { done, isWrong, isRight } = questionStatus(question),
+                flag = session.flags.includes(question.id),
+                stateClass = isWrong
+                  ? "incorrect"
+                  : done
+                    ? `answered${isRight ? " correct" : ""}`
+                    : "",
+                statusLabel = isWrong
+                  ? t("jawaban salah")
+                  : isRight
+                    ? t("jawaban benar")
+                    : done
+                      ? t("jawaban lengkap")
+                      : t("belum lengkap");
               return (
                 <button
                   key={question.id}
                   aria-current={index === session.index ? "step" : undefined}
                   aria-label={t("Soal {index}, {status}{flag}", {
                     index: index + 1,
-                    status: done ? t("jawaban lengkap") : t("belum lengkap"),
+                    status: statusLabel,
                     flag: flag ? t(", ditandai") : "",
                   })}
-                  className={`${done ? "answered" : ""} ${flag ? "flagged" : ""} ${index === session.index ? "current" : ""}`}
+                  className={`${stateClass} ${flag ? "flagged" : ""} ${index === session.index ? "current" : ""}`}
                   onClick={() => navigate(index)}
                 >
                   {index + 1}
@@ -142,7 +172,11 @@ export default function Exam({
               );
             })}
           </div>
-          <small>{t("● Ditandai · Hijau: jawaban lengkap")}</small>
+          <small>
+            {session.config.mode === "practice"
+              ? t("● Ditandai · Hijau: benar / lengkap · Merah: jawaban salah")
+              : t("● Ditandai · Hijau: jawaban lengkap")}
+          </small>
           <button
             className="secondary full-width"
             onClick={() => onReview(true)}
@@ -165,21 +199,34 @@ export default function Exam({
                 )}
               </p>
               <div className="review-list">
-                {session.questions.map((question, index) => (
-                  <button key={question.id} onClick={() => navigate(index)}>
-                    <strong>
-                      {t("Soal")} {index + 1}
-                    </strong>
-                    <span>
-                      {answered(question, session.answers)
-                        ? t("Lengkap")
-                        : t("Belum lengkap")}
-                      {session.flags.includes(question.id)
-                        ? t(" · Ditandai")
-                        : ""}
-                    </span>
-                  </button>
-                ))}
+                {session.questions.map((question, index) => {
+                  const { done, isWrong, isRight } = questionStatus(question);
+                  return (
+                    <button
+                      key={question.id}
+                      className={
+                        isWrong ? "incorrect" : isRight ? "correct" : ""
+                      }
+                      onClick={() => navigate(index)}
+                    >
+                      <strong>
+                        {t("Soal")} {index + 1}
+                      </strong>
+                      <span>
+                        {isWrong
+                          ? t("Salah")
+                          : isRight
+                            ? t("Benar")
+                            : done
+                              ? t("Lengkap")
+                              : t("Belum lengkap")}
+                        {session.flags.includes(question.id)
+                          ? t(" · Ditandai")
+                          : ""}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </>
           ) : (
@@ -261,7 +308,7 @@ export default function Exam({
                       <button
                         className="secondary"
                         disabled={!answered(q, session.answers)}
-                        onClick={() => setFeedback(true)}
+                        onClick={() => onCheck(true)}
                       >
                         {" "}
                         {t("Periksa jawaban & pembahasan")}{" "}
@@ -283,7 +330,7 @@ export default function Exam({
                         <QuestionReview question={q} selected={selected} />
                         <button
                           className="text-button"
-                          onClick={() => setFeedback(false)}
+                          onClick={() => onCheck(false)}
                         >
                           {" "}
                           {t("Ubah jawaban")}{" "}
@@ -302,12 +349,7 @@ export default function Exam({
       </div>
       <footer className="exam-footer">
         <div className="secondary-actions">
-          <button
-            onClick={() => {
-              setFeedback(false);
-              onClear();
-            }}
-          >
+          <button onClick={onClear}>
             {" "}
             {t("Hapus jawaban")}{" "}
           </button>

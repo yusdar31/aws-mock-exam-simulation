@@ -317,10 +317,29 @@
   color: #076d4b;
   border-color: #a5d2bc;
 }
+.navigator-grid button.incorrect {
+  background: #fff0f2;
+  color: #9f202b;
+  border-color: #d13939;
+}
 .navigator-grid button.current {
   background: #17263e;
   color: white;
   border-color: #17263e;
+}
+.navigator-grid button.incorrect.current {
+  background: #fff0f2;
+  color: #9f202b;
+  border-color: #d13939;
+  outline: 2px solid var(--action, #17263e);
+  outline-offset: 2px;
+}
+.navigator-grid button.correct.current {
+  background: #e8f6ee;
+  color: #076d4b;
+  border-color: #16834a;
+  outline: 2px solid var(--action, #17263e);
+  outline-offset: 2px;
 }
 .navigator-grid button.flagged {
   box-shadow: inset 0 -4px #f2a638;
@@ -512,6 +531,22 @@
 .review-list button span {
   font-size: 13px;
   color: var(--muted);
+}
+.review-list button.incorrect {
+  background: #fff0f2;
+  color: #9f202b;
+  border-color: #d13939;
+}
+.review-list button.incorrect span {
+  color: #9f202b;
+}
+.review-list button.correct {
+  background: #e8f6ee;
+  color: #076d4b;
+  border-color: #a5d2bc;
+}
+.review-list button.correct span {
+  color: #076d4b;
 }
 .result-summary {
   display: grid;
@@ -1219,14 +1254,36 @@ html[data-theme="dark"] .auth-facts span {
   color: var(--muted);
 }
 html[data-theme="dark"]
-  :is(.success, .choice.correct, .navigator-grid .answered) {
+  :is(
+    .success,
+    .choice.correct,
+    .navigator-grid .answered,
+    .review-list button.correct
+  ) {
   background: #173f34;
   color: #b4f5d2;
+  border-color: #4ea57d;
 }
-html[data-theme="dark"] :is(.notice, .choice.incorrect) {
+html[data-theme="dark"] .review-list button.correct span {
+  color: #b4f5d2;
+}
+html[data-theme="dark"] .notice {
   background: #46351f;
   color: #ffe1af;
   border-color: #b98d4c;
+}
+html[data-theme="dark"]
+  :is(
+    .choice.incorrect,
+    .navigator-grid button.incorrect,
+    .review-list button.incorrect
+  ) {
+  background: #42232c;
+  color: #ffb4be;
+  border-color: #e06c7f;
+}
+html[data-theme="dark"] .review-list button.incorrect span {
+  color: #ffb4be;
 }
 html[data-theme="dark"] .navigator-grid .current {
   background: #b1d1ff;

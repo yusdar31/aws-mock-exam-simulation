@@ -154,3 +154,50 @@ test("malformed persisted sessions are rejected before rendering", () => {
     false,
   );
 });
+
+test("session checked question IDs validate against session questions", () => {
+  const baseSession = {
+    id: "sess-1",
+    userId: "user",
+    config: {
+      examType: "ccp",
+      lang: "id",
+      mode: "practice",
+      limit: 1,
+      duration: 0,
+      domains: ["Cloud Concepts"],
+    },
+    questions: [
+      {
+        id: "q1",
+        examType: "ccp",
+        lang: "id",
+        domain: "Cloud Concepts",
+        type: "single",
+        prompt: "Question 1",
+        options: [
+          { id: "A", text: "Option A" },
+          { id: "B", text: "Option B" },
+          { id: "C", text: "Option C" },
+          { id: "D", text: "Option D" },
+        ],
+        correctAnswers: ["A"],
+        explanation: "Because A.",
+        version: 1,
+      },
+    ],
+    index: 0,
+    answers: { q1: ["B"] },
+    flags: [],
+    deadline: null,
+    remaining: null,
+    elapsed: 5,
+    questionTimes: { q1: 5 },
+    savedAt: 1000,
+    state: "active",
+    checked: ["q1"],
+  };
+  assert.equal(isSession(baseSession), true);
+  assert.equal(isSession({ ...baseSession, checked: ["unknown-id"] }), false);
+  assert.equal(isSession({ ...baseSession, checked: "q1" }), false);
+});

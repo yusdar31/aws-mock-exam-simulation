@@ -340,6 +340,73 @@ try {
   await start().click();
   await expect(page.locator(".choice-list")).toBeVisible();
   const twelve = await snapshot();
+  const q1 = twelve.questions[0];
+  const q1WrongIds = [
+    ...q1.options.filter((o) => !q1.correctAnswers.includes(o.id)),
+    ...q1.options.filter((o) => q1.correctAnswers.includes(o.id)),
+  ]
+    .slice(0, q1.correctAnswers.length)
+    .map((o) => o.id);
+  for (const id of q1WrongIds) {
+    const idx = q1.options.findIndex((o) => o.id === id);
+    await page.locator(".choice input").nth(idx).check();
+  }
+  await page
+    .getByRole("button", { name: "Periksa jawaban & pembahasan", exact: true })
+    .click();
+  const navFirst = page.locator(".navigator-grid button").first();
+  await expect(navFirst).toHaveClass(/\bincorrect\b/);
+  await expect(navFirst).not.toHaveClass(/\banswered\b/);
+  const parseRgb = (css) => css.match(/\d+/g).slice(0, 3).map(Number);
+  const darkColors = await navFirst.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return {
+      bg: s.backgroundColor,
+      color: s.color,
+      border: s.borderTopColor,
+    };
+  });
+  for (const value of [darkColors.bg, darkColors.color, darkColors.border]) {
+    const [r, g, b] = parseRgb(value);
+    expect(r).toBeGreaterThan(g);
+    expect(r).toBeGreaterThan(b);
+  }
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = "light";
+  });
+  const lightColors = await navFirst.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return {
+      bg: s.backgroundColor,
+      color: s.color,
+      border: s.borderTopColor,
+    };
+  });
+  for (const value of [lightColors.bg, lightColors.color, lightColors.border]) {
+    const [r, g, b] = parseRgb(value);
+    expect(r).toBeGreaterThan(g);
+    expect(r).toBeGreaterThan(b);
+  }
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = "dark";
+  });
+  await page.getByRole("button", { name: "Berikutnya", exact: true }).click();
+  await expect(navFirst).toHaveClass(/\bincorrect\b/);
+  await expect(navFirst).not.toHaveClass(/\banswered\b/);
+  const q2 = twelve.questions[1];
+  for (const id of q2.correctAnswers) {
+    const idx = q2.options.findIndex((o) => o.id === id);
+    await page.locator(".choice input").nth(idx).check();
+  }
+  await page
+    .getByRole("button", { name: "Periksa jawaban & pembahasan", exact: true })
+    .click();
+  const navSecond = page.locator(".navigator-grid button").nth(1);
+  await expect(navSecond).toHaveClass(/\banswered\b/);
+  await expect(navSecond).toHaveClass(/\bcorrect\b/);
+  results.push(
+    "Checked incorrect practice answers render red in the navigator in light and dark themes",
+  );
   await page
     .getByRole("button", { name: "Review semua soal", exact: true })
     .click();

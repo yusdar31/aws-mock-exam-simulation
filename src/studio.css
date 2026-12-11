@@ -718,6 +718,37 @@ html[data-theme="dark"] .navigator-grid button.current {
   border-color: var(--action);
   color: var(--on-action);
 }
+.navigator-grid button.incorrect,
+.navigator-grid button.incorrect.current,
+.navigator-grid button.incorrect:hover:not(:disabled) {
+  background: #fff0f2;
+  border-color: #d13939;
+  color: #9f202b;
+}
+.navigator-grid button.incorrect.current,
+.navigator-grid button.correct.current {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.navigator-grid button.correct.current,
+.navigator-grid button.correct:hover:not(:disabled) {
+  background: #e8f6ee;
+  border-color: #16834a;
+  color: #076d4b;
+}
+html[data-theme="dark"] .navigator-grid button.incorrect,
+html[data-theme="dark"] .navigator-grid button.incorrect.current,
+html[data-theme="dark"] .navigator-grid button.incorrect:hover:not(:disabled) {
+  background: #42232c;
+  border-color: #e06c7f;
+  color: #ffb4be;
+}
+html[data-theme="dark"] .navigator-grid button.correct.current,
+html[data-theme="dark"] .navigator-grid button.correct:hover:not(:disabled) {
+  background: #173f34;
+  border-color: #4ea57d;
+  color: #b4f5d2;
+}
 html[data-theme="dark"]
   :is(
     .panel,
@@ -800,8 +831,9 @@ html[data-theme="dark"] .choice.correct.selected {
   color: #b4f5d2;
 }
 html[data-theme="dark"] .choice.incorrect.selected {
-  background: #46351f;
-  color: #ffe1af;
+  background: #42232c;
+  color: #ffb4be;
+  border-color: #e06c7f;
 }
 .rationale {
   background: var(--surface-soft);
