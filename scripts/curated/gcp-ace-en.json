@@ -4456,5 +4456,1025 @@
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_107",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "A training project may use at most 32 vCPUs from the regional CPU quota used by its VMs. A scripting mistake previously created too many VMs. You want to directly enforce this capacity limit. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Lower the relevant regional CPU quota limit to 32 vCPUs"
+      },
+      {
+        "id": "B",
+        "text": "Create a budget for the estimated monthly cost of 32 vCPUs"
+      },
+      {
+        "id": "C",
+        "text": "Create a CPU usage alert when utilization reaches 80%"
+      },
+      {
+        "id": "D",
+        "text": "Purchase committed use discounts for 32 vCPUs of capacity"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Quotas restrict the resource capacity that can be allocated within their scope. Also verify quotas for the specific machine family used; this vCPU limit does not cap overall project costs.",
+    "optionExplanations": {
+      "A": "Quotas restrict the resource capacity that can be allocated within their scope. Also verify quotas for the specific machine family used; this vCPU limit does not cap overall project costs.",
+      "B": "Budgets help monitor spend and send notifications, but they do not automatically block VM creation above 32 vCPUs.",
+      "C": "CPU utilization measures how busy existing VMs are rather than the number of allocated vCPUs; alerts also do not prevent allocation.",
+      "D": "Purchase commitments apply billing discounts to eligible usage, not hard limits on creating VMs."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/docs/quotas/view-manage",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_108",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Analysts run on-demand BigQuery jobs in a research project querying tables owned by an archive project. The finance team wants to monitor those analysts' query compute charges using a budget. Which project should the budget scope cover for those query compute costs?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The archive project, because all source tables reside there"
+      },
+      {
+        "id": "B",
+        "text": "Both projects separately because each job is billed for query compute twice"
+      },
+      {
+        "id": "C",
+        "text": "Whichever project is configured as the quota project across the analysts' laptops"
+      },
+      {
+        "id": "D",
+        "text": "The research project, where the query jobs execute and are billed"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "On-demand BigQuery query compute charges are billed to the project running the job; hosting the tables in another project does not move those compute charges.",
+    "optionExplanations": {
+      "A": "The dataset-owning project incurs table storage charges, not the compute charges for queries run from the research project.",
+      "B": "Cross-project querying does not bill the same job for query compute twice.",
+      "C": "The API quota project for client calls does not determine BigQuery job compute billing in this scenario.",
+      "D": "On-demand BigQuery query compute charges are billed to the project running the job; hosting the tables in another project does not move those compute charges."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/bigquery/docs/resource-hierarchy",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_109",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "All production projects sit inside a production folder. An auditors group needs roles/logging.viewer on existing projects and every newly created project in that folder. Development projects live in a separate folder. You want to avoid adding role bindings each time a project is created. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Grant roles/logging.viewer individually to each auditor on every current production project"
+      },
+      {
+        "id": "B",
+        "text": "Grant roles/logging.viewer to a service account on one production project"
+      },
+      {
+        "id": "C",
+        "text": "Grant roles/logging.viewer to the auditors group at the production folder level"
+      },
+      {
+        "id": "D",
+        "text": "Grant roles/logging.viewer to the auditors group at the organization level"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "IAM allow policies are inherited by child resources in a folder, including newly created projects. Scoping the binding to the production folder avoids exposing the development folder.",
+    "optionExplanations": {
+      "A": "Individual project bindings require manual updates whenever team membership changes or new projects are created.",
+      "B": "This binding grants access to a service account on a single project rather than the auditors group across the production folder.",
+      "C": "IAM allow policies are inherited by child resources in a folder, including newly created projects. Scoping the binding to the production folder avoids exposing the development folder.",
+      "D": "Organization-level bindings inherit across all folders, including development projects that should not be included."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_110",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "The platform team must be able to enable and disable APIs on a single project. They do not need to modify IAM policies or manage application resources. Which predefined role fits this task?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Project IAM Admin on that project"
+      },
+      {
+        "id": "B",
+        "text": "Service Usage Admin on that project"
+      },
+      {
+        "id": "C",
+        "text": "Service Usage Consumer on that project"
+      },
+      {
+        "id": "D",
+        "text": "Service Usage Viewer on that project"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "roles/serviceusage.serviceUsageAdmin allows enabling and disabling Google Cloud services on a project without granting IAM Owner privileges.",
+    "optionExplanations": {
+      "A": "Project IAM Admin manages IAM allow policies on the project rather than enabling or disabling APIs.",
+      "B": "roles/serviceusage.serviceUsageAdmin allows enabling and disabling Google Cloud services on a project without granting IAM Owner privileges.",
+      "C": "Service Usage Consumer permits using enabled APIs and project quota, not enabling or disabling services.",
+      "D": "Service Usage Viewer allows viewing service status and quota, not modifying enabled services."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/service-usage/docs/access-control",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_111",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "JSON messages published to a Pub/Sub topic must land directly in a BigQuery table. The message schema already matches the table, and no transformations are needed. The team wants to avoid writing custom subscriber code or managing workers. Which configuration is simplest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a BigQuery subscription specifying the target table and appropriate service account permissions"
+      },
+      {
+        "id": "B",
+        "text": "Create a pull subscription and run workers on a managed instance group to write rows"
+      },
+      {
+        "id": "C",
+        "text": "Create a push subscription sending messages directly to the BigQuery table console URL"
+      },
+      {
+        "id": "D",
+        "text": "Create a Cloud Storage subscription without configuring loads into BigQuery"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "A BigQuery subscription is a managed export subscription that writes Pub/Sub messages directly to a destination table without self-managed subscriber code, provided schema compatibility and write permissions are configured.",
+    "optionExplanations": {
+      "A": "A BigQuery subscription is a managed export subscription that writes Pub/Sub messages directly to a destination table without self-managed subscriber code, provided schema compatibility and write permissions are configured.",
+      "B": "Self-managed pull workers can ingest data, but they introduce custom code and compute management that the team wants to avoid.",
+      "C": "The Cloud Console URL of a table is not a valid Pub/Sub push endpoint for writing records.",
+      "D": "A Cloud Storage subscription writes objects to Cloud Storage buckets rather than directly to the target BigQuery table."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/pubsub/docs/bigquery",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_112",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A Cloud Run HTTP API is rarely called at night. The team accepts the cost of keeping one instance warm because the first request after idle periods is often slow. What is the most direct change to reduce these cold starts?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set maximum instances to 1 on the Cloud Run service"
+      },
+      {
+        "id": "B",
+        "text": "Increase the request timeout of the Cloud Run service"
+      },
+      {
+        "id": "C",
+        "text": "Reduce service concurrency to 1"
+      },
+      {
+        "id": "D",
+        "text": "Set minimum instances to 1 on the Cloud Run service"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Minimum instances keeps warm capacity ready to reduce cold starts after idle traffic. While it incurs idle billing and does not eliminate cold starts during scale-out or instance replacement, it directly prevents scaling to zero.",
+    "optionExplanations": {
+      "A": "Maximum instances caps peak scale-out rather than keeping a warm instance running when minimum instances remains zero.",
+      "B": "A longer request timeout gives requests more time before timing out, but does not keep an instance initialized beforehand.",
+      "C": "Concurrency limits simultaneous requests per instance; it does not prevent the service from scaling down to zero.",
+      "D": "Minimum instances keeps warm capacity ready to reduce cold starts after idle traffic. While it incurs idle billing and does not eliminate cold starts during scale-out or instance replacement, it directly prevents scaling to zero."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/run/docs/configuring/min-instances",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_113",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A GKE cluster is already running. A reconciliation container must run every night at 01:00, process one batch, and exit cleanly. You want Kubernetes to manage the schedule without deploying an external scheduler. Which resource should you choose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A DaemonSet so one container runs on every node"
+      },
+      {
+        "id": "B",
+        "text": "A standalone Job without a CronJob or other schedule trigger"
+      },
+      {
+        "id": "C",
+        "text": "A CronJob with a daily schedule and Job template for the reconciliation container"
+      },
+      {
+        "id": "D",
+        "text": "A Deployment with one replica and restartPolicy Always"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "A CronJob creates Jobs on a recurring cron schedule, while each Job runs the batch Pod to completion.",
+    "optionExplanations": {
+      "A": "A DaemonSet keeps one Pod running continuously on every eligible node rather than executing a scheduled nightly batch.",
+      "B": "A standalone Job runs once to completion and will not automatically repeat each night without a CronJob schedule.",
+      "C": "A CronJob creates Jobs on a recurring cron schedule, while each Job runs the batch Pod to completion.",
+      "D": "A Deployment keeps Pods running continuously instead of running a nightly batch job to completion."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cronjobs",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_114",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A legacy application running on several Linux VMs reads and updates a shared directory over NFS. You want to migrate it to Google Cloud without changing how the application accesses files and without managing file server infrastructure yourself. Which service should you choose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An additional Compute Engine VM running a team-managed NFS server"
+      },
+      {
+        "id": "B",
+        "text": "Cloud Filestore mounted by the application VMs over NFS"
+      },
+      {
+        "id": "C",
+        "text": "Cloud Storage accessed via the object REST API"
+      },
+      {
+        "id": "D",
+        "text": "Separate Persistent Disks attached to each application VM"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Cloud Filestore provides a fully managed NFS file server suitable for shared POSIX directories without self-managing VM file servers.",
+    "optionExplanations": {
+      "A": "Running a self-managed NFS server on a VM supports NFS, but adds OS and server maintenance overhead you want to avoid.",
+      "B": "Cloud Filestore provides a fully managed NFS file server suitable for shared POSIX directories without self-managing VM file servers.",
+      "C": "Object API access requires rewriting application I/O logic rather than using a drop-in shared NFS mount.",
+      "D": "Individual Persistent Disks do not provide a shared multi-writer NFS directory across VMs."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/filestore/docs/overview",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_115",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "An on-demand BigQuery table is daily partitioned by event_date. A report only needs the last seven days of data, yet the current query scans the entire history. You want to reduce bytes scanned without changing the report output. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add a seven-day range filter directly on the event_date column"
+      },
+      {
+        "id": "B",
+        "text": "Add LIMIT 100 to the existing query"
+      },
+      {
+        "id": "C",
+        "text": "Add ORDER BY event_date DESC without a date filter"
+      },
+      {
+        "id": "D",
+        "text": "Add a table label retention=7days"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Filtering directly on the partitioning column (event_date) enables BigQuery partition pruning, skipping partitions outside the seven-day window.",
+    "optionExplanations": {
+      "A": "Filtering directly on the partitioning column (event_date) enables BigQuery partition pruning, skipping partitions outside the seven-day window.",
+      "B": "LIMIT restricts returned rows rather than automatically reducing bytes scanned in a full partitioned table query.",
+      "C": "Sorting all rows does not prune partitions and does not filter the output to the last seven days.",
+      "D": "Table labels are metadata only; they neither filter query results nor prune partitions."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_116",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Two VPC networks use the same 10.20.0.0/24 subnet range and will be connected via VPC Network Peering. No VMs or data have been deployed yet, so IP ranges can still change. You want direct private connectivity using VPC Peering. What should you do before deployment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Enable custom route exchange so both VPCs can share the same subnet range"
+      },
+      {
+        "id": "B",
+        "text": "Add ingress allow firewall rules on both subnets without changing their ranges"
+      },
+      {
+        "id": "C",
+        "text": "Enable Public Cloud NAT on both subnets prior to creating peering"
+      },
+      {
+        "id": "D",
+        "text": "Reassign one VPC's subnet to a non-overlapping range, then configure VPC Peering"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Overlapping IPv4 subnet ranges prevent VPC Network Peering. Planning non-overlapping CIDR ranges prior to deployment avoids costly migrations of running workloads.",
+    "optionExplanations": {
+      "A": "Custom route exchange does not override the requirement that peered VPC subnets must not have overlapping IP ranges.",
+      "B": "Firewall rules control allowed traffic but cannot resolve CIDR overlap blocking VPC Peering.",
+      "C": "Public Cloud NAT translates outbound internet traffic rather than resolving overlapping subnet CIDRs between peered VPCs.",
+      "D": "Overlapping IPv4 subnet ranges prevent VPC Network Peering. Planning non-overlapping CIDR ranges prior to deployment avoids costly migrations of running workloads."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/vpc/docs/vpc-peering",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_117",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A partner provides thousands of files via publicly accessible HTTPS URLs. You need a one-time copy into Cloud Storage without provisioning transfer VMs. A URL list and bucket permissions are ready. Which managed approach fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a Cloud Storage notification to download each URL into the bucket"
+      },
+      {
+        "id": "B",
+        "text": "Use Storage Transfer Service with a file system source and install transfer agents on a new VM"
+      },
+      {
+        "id": "C",
+        "text": "Create a Storage Transfer Service job from a list of HTTP/HTTPS URLs to the destination bucket"
+      },
+      {
+        "id": "D",
+        "text": "Run gcloud storage rsync from a newly provisioned Compute Engine VM"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Storage Transfer Service natively supports transferring data from an HTTP/HTTPS URL list (manifest) directly into Cloud Storage without managing transfer VMs.",
+    "optionExplanations": {
+      "A": "Cloud Storage notifications publish object change events rather than fetching external HTTP/HTTPS URLs.",
+      "B": "Storage Transfer Service agents are meant for on-premises POSIX file systems, violating the requirement to avoid managing transfer VMs.",
+      "C": "Storage Transfer Service natively supports transferring data from an HTTP/HTTPS URL list (manifest) directly into Cloud Storage without managing transfer VMs.",
+      "D": "Running rsync on a Compute Engine VM requires provisioning and managing a VM that you want to avoid."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/storage-transfer/docs/create-url-list",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_118",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "The domain example.com already has a public Cloud DNS zone. VMs inside a specific VPC must resolve api.example.com to an internal IP address, while internet users continue receiving the public IP. You want centralized Cloud DNS management. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create the same private zone without authorizing any VPC network"
+      },
+      {
+        "id": "B",
+        "text": "Create a private zone for api.example.com authorized for that VPC, and set the apex A record to the internal IP"
+      },
+      {
+        "id": "C",
+        "text": "Replace the api.example.com A record in the public zone with the internal IP"
+      },
+      {
+        "id": "D",
+        "text": "Add both the public and internal IPs to the same A record in the public zone"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "A Cloud DNS private zone scoped and authorized for the target VPC provides split-horizon internal resolution for that hostname while keeping the public zone unchanged for external users.",
+    "optionExplanations": {
+      "A": "A private zone must be explicitly authorized for the target VPC networks; without authorization, VMs will not resolve records from it.",
+      "B": "A Cloud DNS private zone scoped and authorized for the target VPC provides split-horizon internal resolution for that hostname while keeping the public zone unchanged for external users.",
+      "C": "Updating the public zone affects internet clients too, returning an unreachable RFC 1918 internal IP publicly.",
+      "D": "Returning both IPs in a public record does not route clients by VPC membership and leaks private IPs to external users."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/dns/docs/zones/zones-overview",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_119",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "A Cloud Storage bucket contains logical folders exports/ and contracts/. Only objects prefixed with exports/ should be automatically deleted after 30 days. Objects under contracts/ must be retained. No retention policy or object holds exist. Which configuration meets this requirement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure a Delete lifecycle rule with age 30 and matchesPrefix exports/ in the same rule"
+      },
+      {
+        "id": "B",
+        "text": "Configure a Delete lifecycle rule with age 30 and no prefix condition"
+      },
+      {
+        "id": "C",
+        "text": "Create two separate Delete rules: one with age 30 and one with matchesPrefix exports/"
+      },
+      {
+        "id": "D",
+        "text": "Set the bucket's default storage class to Archive"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Conditions within a single Object Lifecycle Management rule are combined with AND logic, ensuring only exports/ objects older than 30 days are asynchronously deleted.",
+    "optionExplanations": {
+      "A": "Conditions within a single Object Lifecycle Management rule are combined with AND logic, ensuring only exports/ objects older than 30 days are asynchronously deleted.",
+      "B": "Without a prefix condition, contracts/ objects older than 30 days would also be deleted.",
+      "C": "Separate rules are evaluated independently (OR logic): the age rule would delete contracts/ after 30 days and the prefix rule would delete exports/ immediately.",
+      "D": "Default storage class sets the tier for new objects rather than scheduling prefix-scoped deletion."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/storage/docs/lifecycle",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_120",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "A managed instance group runs 20 VMs using instance template v1. You want to test template v2 on two VMs first while keeping v1 on the remaining VMs. Which action satisfies this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Perform a full rolling update of the MIG to template v2 with maxUnavailable set to two VMs"
+      },
+      {
+        "id": "B",
+        "text": "Increase the autoscaler minimum size to 22 VMs without changing the version configuration"
+      },
+      {
+        "id": "C",
+        "text": "Edit the boot disk directly on the existing v1 instance template without creating a new template"
+      },
+      {
+        "id": "D",
+        "text": "Start a canary update on the MIG with template v2 and a target size of two VMs"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "A MIG canary update supports running two templates simultaneously with a specified target size for the canary version, letting you validate v2 on two instances before rolling out globally.",
+    "optionExplanations": {
+      "A": "Setting maxUnavailable limits concurrent disruption during an update rather than limiting the final rollout of v2 to two canary instances.",
+      "B": "Raising minimum capacity merely adds instances using the existing template rather than testing template v2 on two VMs.",
+      "C": "Compute Engine instance templates are immutable; updating VM configuration requires creating a new template version.",
+      "D": "A MIG canary update supports running two templates simultaneously with a specified target size for the canary version, letting you validate v2 on two instances before rolling out globally."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/compute/docs/instance-groups/updating-migs",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_121",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "A single request traverses three Cloud Run services. All services already emit structured logs containing the same trace field for that request. You want to inspect the logs for that request across all three services without mixing in other requests. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Filter only by the revision name of one Cloud Run service"
+      },
+      {
+        "id": "B",
+        "text": "Filter all project logs for the minute when the request occurred"
+      },
+      {
+        "id": "C",
+        "text": "Filter Logs Explorer using the full trace value belonging to that request"
+      },
+      {
+        "id": "D",
+        "text": "Filter by severity ERROR across all Cloud Run services"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "A consistent trace field correlates structured log entries emitted by multiple services handling the same request, isolating that exact trace cleanly from concurrent traffic.",
+    "optionExplanations": {
+      "A": "Filtering by one revision restricts results to a single service and excludes correlated entries from the other two services.",
+      "B": "A time-window filter still mixes logs from many unrelated concurrent requests within that minute.",
+      "C": "A consistent trace field correlates structured log entries emitted by multiple services handling the same request, isolating that exact trace cleanly from concurrent traffic.",
+      "D": "Filtering by ERROR misses non-error trace steps and pulls in errors from unrelated requests."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/logging/docs/view/correlate-logs",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_122",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "multiple",
+    "prompt": "BigQuery queries are failing with quotaExceeded. You want to review job history and error details before deciding on remediation. You have the required permissions, and audit logs are enabled. Which two sources should you inspect most directly? (Choose 2.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "The INFORMATION_SCHEMA.JOBS_BY_PROJECT view for job metadata and errors"
+      },
+      {
+        "id": "B",
+        "text": "BigQuery Cloud Audit Logs for failed job entries and detailed error messages"
+      },
+      {
+        "id": "C",
+        "text": "Cloud Trace for application frontend HTTP spans"
+      },
+      {
+        "id": "D",
+        "text": "BigQuery BI Engine to increase caching before reading error details"
+      },
+      {
+        "id": "E",
+        "text": "Cloud Profiler for application process CPU sampling"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "INFORMATION_SCHEMA.JOBS_BY_PROJECT provides BigQuery job execution metadata and error_result details, while Cloud Audit Logs records failed BigQuery API/job operations and exact failure messages to determine whether query optimization or quota increases are required.",
+    "optionExplanations": {
+      "A": "INFORMATION_SCHEMA.JOBS_BY_PROJECT provides job execution metadata and error_result columns to inspect failed jobs and quota error patterns directly.",
+      "B": "BigQuery Cloud Audit Logs record failed job operations and detailed error messages to help identify root cause before modifying usage or requesting quota adjustments.",
+      "C": "Cloud Trace focuses on application request latency spans rather than BigQuery internal job history and quotaExceeded metadata.",
+      "D": "BI Engine accelerates BI caching rather than serving as a diagnostic log or job error history source.",
+      "E": "Cloud Profiler samples application CPU and memory usage rather than inspecting BigQuery job failure metadata."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_123",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Some Pub/Sub messages consistently fail due to malformed payloads. The team wants to move them to a separate inspection topic after a few delivery attempts while continuing to process valid messages. You want to use a built-in service feature rather than building a custom dead-letter queue. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure a dead-letter topic, max delivery attempts, and required service agent IAM permissions on the subscription"
+      },
+      {
+        "id": "B",
+        "text": "Enable message ordering without adding a dead-letter policy"
+      },
+      {
+        "id": "C",
+        "text": "Acknowledge malformed messages and expect Pub/Sub to route them to the inspection topic"
+      },
+      {
+        "id": "D",
+        "text": "Only increase the acknowledgment deadline for all messages"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "A Pub/Sub dead-letter policy forwards undeliverable messages to a designated dead-letter topic after the configured maximum delivery attempts (best-effort), provided the Pub/Sub service agent has the required publish/subscribe permissions.",
+    "optionExplanations": {
+      "A": "A Pub/Sub dead-letter policy forwards undeliverable messages to a designated dead-letter topic after the configured maximum delivery attempts (best-effort), provided the Pub/Sub service agent has the required publish/subscribe permissions.",
+      "B": "Message ordering preserves key ordering; it does not isolate or forward poison messages to an inspection topic.",
+      "C": "Acknowledging a message signals successful processing and drops it from the subscription rather than routing it to an inspection topic.",
+      "D": "Increasing the acknowledgment deadline delays redelivery rather than routing permanently malformed messages elsewhere."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/pubsub/docs/dead-letter-topics",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_124",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Cloud Monitoring shows a failing uptime check, yet the on-call team received no email. The alerting policy for that check already opens incidents, but it has no notification channel attached. What is the most direct fix?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a second uptime check with the same URL and check period"
+      },
+      {
+        "id": "B",
+        "text": "Edit the dashboard chart so uptime graphs use a one-minute interval"
+      },
+      {
+        "id": "C",
+        "text": "Add team members' email addresses as resource labels on the application"
+      },
+      {
+        "id": "D",
+        "text": "Attach a valid email notification channel to the alerting policy and verify the address if prompted"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Uptime checks produce signals, alerting policies create incidents, and notification channels route notifications to recipients—so the verified notification channel must be bound directly to the alerting policy.",
+    "optionExplanations": {
+      "A": "Adding a duplicate uptime check does not configure alert delivery for existing policy incidents.",
+      "B": "Dashboard chart intervals only affect visual display, not email notification routing.",
+      "C": "Resource labels are metadata tags and do not trigger Monitoring email notifications.",
+      "D": "Uptime checks produce signals, alerting policies create incidents, and notification channels route notifications to recipients—so the verified notification channel must be bound directly to the alerting policy."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/monitoring/support/notification-options",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_125",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "A Cloud Storage object was deleted two days ago. Soft delete with a seven-day retention period was enabled prior to deletion, the bucket still exists, and the object has not yet been restored. You have the required permissions. What is the most direct step to recover the object?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a SetStorageClass lifecycle rule to Standard for the deleted object name"
+      },
+      {
+        "id": "B",
+        "text": "Disable soft delete and upload an empty object with the same name"
+      },
+      {
+        "id": "C",
+        "text": "Locate the soft-deleted object along with its generation number and run a restore operation within the retention window"
+      },
+      {
+        "id": "D",
+        "text": "Enable Object Versioning now and read the previous generation normally"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Objects within a bucket's soft delete retention window can be recovered using the Cloud Storage restore operation specifying the soft-deleted object and generation.",
+    "optionExplanations": {
+      "A": "Changing storage classes via lifecycle rules does not restore soft-deleted objects.",
+      "B": "Uploading an empty placeholder does not recover deleted data and risks losing the original content if not restored first.",
+      "C": "Objects within a bucket's soft delete retention window can be recovered using the Cloud Storage restore operation specifying the soft-deleted object and generation.",
+      "D": "Enabling Object Versioning retroactively does not recover objects that were deleted before versioning was turned on."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/storage/docs/soft-delete",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_126",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "A transactions dataset contains customer names and account numbers. Analysts may only query sales summaries without seeing those two columns. They already hold BigQuery Job User in the execution project. You want to keep using the source table without periodically copying data. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a standard view in a separate dataset and grant Data Viewer on both datasets"
+      },
+      {
+        "id": "B",
+        "text": "Create a summary authorized view in a separate dataset and grant analysts Data Viewer only on the view's dataset"
+      },
+      {
+        "id": "C",
+        "text": "Grant Data Viewer on the source dataset and save the summary SQL as a saved query"
+      },
+      {
+        "id": "D",
+        "text": "Grant Metadata Viewer on the source dataset and send the summary SQL to analysts"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "An authorized view queries the source dataset using view authorization while restricting analysts' Data Viewer access solely to the view dataset, hiding sensitive columns without copying data.",
+    "optionExplanations": {
+      "A": "Granting Data Viewer on the source dataset exposes sensitive columns directly and bypasses view-level restriction.",
+      "B": "An authorized view queries the source dataset using view authorization while restricting analysts' Data Viewer access solely to the view dataset, hiding sensitive columns without copying data.",
+      "C": "Saved queries do not enforce access controls; Data Viewer on the source dataset lets analysts query sensitive columns.",
+      "D": "Metadata Viewer allows viewing schema metadata only and does not permit reading query results from restricted tables."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/bigquery/docs/authorized-views",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_127",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "multiple",
+    "prompt": "An engineer must run gcloud impersonating a bucket-reader service account without downloading a key. The engineer cannot yet mint tokens for that identity, and the service account cannot yet read bucket objects. Which two role grants fulfill the requirements with least-privilege scoping? (Choose 2.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Grant Service Account Token Creator to the engineer on the target service account"
+      },
+      {
+        "id": "B",
+        "text": "Grant Storage Object Viewer to the target service account on the target bucket"
+      },
+      {
+        "id": "C",
+        "text": "Grant Service Account User to the engineer instead of Token Creator"
+      },
+      {
+        "id": "D",
+        "text": "Grant Storage Object Viewer directly only to the engineer on the bucket"
+      },
+      {
+        "id": "E",
+        "text": "Grant Service Account Key Admin to the engineer to use keyless impersonation"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Service Account Token Creator scoped on the target service account allows the engineer to mint short-lived impersonation credentials without keys, and Storage Object Viewer scoped on the bucket grants the service account the required object-read access.",
+    "optionExplanations": {
+      "A": "Service Account Token Creator scoped directly on the target service account lets the engineer generate short-lived impersonation access tokens without exporting keys.",
+      "B": "Impersonated requests execute with the service account's permissions, so the target service account must hold Storage Object Viewer on the bucket.",
+      "C": "Service Account User grants actAs permission to attach a service account to resources rather than minting impersonation access tokens.",
+      "D": "Granting Storage Object Viewer only to the engineer does not grant read access to the impersonated service account identity.",
+      "E": "Service Account Key Admin manages persistent keys rather than short-lived keyless token impersonation."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/iam/docs/service-account-impersonation",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_128",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "A VM uses a service account that already has Storage Object Creator on the target bucket. An application using metadata-server tokens receives an 'insufficient authentication scopes' error on upload because the VM still has the storage-ro scope. What needs to be fixed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Grant Storage Admin to the service account without changing the VM access scope"
+      },
+      {
+        "id": "B",
+        "text": "Add an egress firewall rule allowing TCP 443 without changing the VM access scope"
+      },
+      {
+        "id": "C",
+        "text": "Grant Storage Object Creator to the user account that created the VM"
+      },
+      {
+        "id": "D",
+        "text": "Change the VM access scope to cloud-platform while keeping granular permissions controlled through IAM"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "VM metadata-server tokens are constrained by both IAM roles and legacy OAuth access scopes. A read-only storage-ro scope blocks uploads even when IAM allows them; setting cloud-platform delegates full control to IAM.",
+    "optionExplanations": {
+      "A": "Widening IAM roles cannot bypass the restrictive storage-ro OAuth access scope configured on the VM instance.",
+      "B": "An 'insufficient authentication scopes' error indicates token scope restrictions rather than a blocked TCP 443 firewall path.",
+      "C": "Applications running on the VM authenticate via the attached service account from the metadata server rather than the VM creator's user account.",
+      "D": "VM metadata-server tokens are constrained by both IAM roles and legacy OAuth access scopes. A read-only storage-ro scope blocks uploads even when IAM allows them; setting cloud-platform delegates full control to IAM."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/compute/docs/access/service-accounts",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_129",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "A vendor without a Google account must download one file from a private bucket during a 15-minute window. Public access prevention is enabled and must remain enforced. You want to avoid modifying bucket IAM policies for every vendor. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Share the gs:// URI and schedule deletion of the object 15 minutes later"
+      },
+      {
+        "id": "B",
+        "text": "Create a service account key and send the key along with the bucket name to the vendor"
+      },
+      {
+        "id": "C",
+        "text": "Generate a GET signed URL for that object with a 15-minute expiration"
+      },
+      {
+        "id": "D",
+        "text": "Grant Storage Object Viewer to allUsers on the bucket for 15 minutes"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "A Signed URL grants time-limited access scoped to a single HTTP method and object without making the bucket public, and works even when public access prevention is enabled.",
+    "optionExplanations": {
+      "A": "A gs:// URI does not authorize anonymous downloads from a private bucket, and deleting the object is unrelated to granting temporary read access.",
+      "B": "Sharing long-lived service account keys introduces severe credential leakage risk and grants broad access beyond one 15-minute GET operation.",
+      "C": "A Signed URL grants time-limited access scoped to a single HTTP method and object without making the bucket public, and works even when public access prevention is enabled.",
+      "D": "Granting allUsers makes objects public and is explicitly blocked when public access prevention is enforced."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/storage/docs/access-control/signed-urls",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_130",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "One service account key is suspected of still being used by a legacy script, with no sign of compromise. The team wants a reversible way to stop that key's usage for testing without disabling the service account itself, which keyless workloads rely on. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Disable the entire service account until the legacy script is found"
+      },
+      {
+        "id": "B",
+        "text": "Disable the specific key and monitor workloads before permanently deleting it"
+      },
+      {
+        "id": "C",
+        "text": "Delete the service account and recreate one with the same name if issues occur"
+      },
+      {
+        "id": "D",
+        "text": "Delete the key now and re-enable that same key if the script fails"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Service account keys can be temporarily disabled and re-enabled cleanly during validation while keeping keyless authentication on the same service account operational.",
+    "optionExplanations": {
+      "A": "Disabling the entire service account breaks keyless workloads that depend on that identity.",
+      "B": "Service account keys can be temporarily disabled and re-enabled cleanly during validation while keeping keyless authentication on the same service account operational.",
+      "C": "Deleting the service account disrupts all dependents, and recreating the same name produces a distinct IAM unique ID.",
+      "D": "Deleting a service account key is permanent and irreversible; a deleted key cannot be re-enabled."
+    },
+    "sourceUrl": "https://docs.cloud.google.com/iam/docs/keys-disable-enable",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "gear-calibrated-practice"
   }
 ]

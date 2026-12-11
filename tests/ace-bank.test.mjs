@@ -36,17 +36,17 @@ const normalized = (text) =>
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
-test("ACE English and Indonesian banks have 106 unique, publishable questions with zero duplicates", () => {
-  assert.equal(bankEn.length, 106);
-  assert.equal(bankId.length, 106);
+test("ACE English and Indonesian banks have 130 unique, publishable questions with zero duplicates", () => {
+  assert.equal(bankEn.length, 130);
+  assert.equal(bankId.length, 130);
   for (const [lang, bank] of [
     ["en", bankEn],
     ["id", bankId],
   ]) {
-    assert.equal(new Set(bank.map((q) => q.id)).size, 106);
+    assert.equal(new Set(bank.map((q) => q.id)).size, 130);
     assert.equal(
       new Set(bank.map((q) => normalized(q.prompt))).size,
-      106,
+      130,
       `${lang} duplicate normalized prompts`,
     );
     const seen = [];
@@ -132,7 +132,7 @@ test("ACE simulations use the 10/15/15/10 domain allocation in both languages an
   }
 });
 
-test("release API publishes and paginates all 106 ACE questions in both languages", async () => {
+test("release API publishes and paginates all 130 ACE questions in both languages", async () => {
   const previous = process.env.QUESTION_API_ORIGIN;
   delete process.env.QUESTION_API_ORIGIN;
   try {
@@ -141,7 +141,7 @@ test("release API publishes and paginates all 106 ACE questions in both language
       ["en", bankEn],
     ]) {
       const items = [];
-      for (const page of [1, 2, 3, 4]) {
+      for (const page of [1, 2, 3, 4, 5]) {
         let body, status;
         await gateway(
           {
@@ -161,7 +161,7 @@ test("release API publishes and paginates all 106 ACE questions in both language
           },
         );
         assert.equal(status, 200);
-        assert.equal(body.total, 106);
+        assert.equal(body.total, 130);
         assert.equal(body.source, "release");
         items.push(...body.items);
       }
