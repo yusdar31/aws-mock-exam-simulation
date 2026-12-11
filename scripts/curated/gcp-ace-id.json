@@ -4120,5 +4120,341 @@
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_099",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Ketua tim Anda menugaskan Anda untuk men-deploy aplikasi baru ke klaster Kubernetes. Kebutuhan resource aplikasi saat ini belum diketahui dan dapat berfluktuasi berdasarkan interaksi pengguna, titik integrasi, serta faktor dinamis lainnya. Anda memerlukan metode yang memberikan rekomendasi alokasi CPU dan memori secara efisien dan hemat biaya sekaligus menjaga performa tetap stabil di berbagai kondisi. Anda ingin mengikuti praktik terbaik yang direkomendasikan Google untuk mengelola resource Kubernetes. Pendekatan apa yang harus Anda ambil?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Gunakan Horizontal Pod Autoscaler untuk memastikan ketersediaan aplikasi yang memadai, lalu gunakan Vertical Pod Autoscaler untuk memperoleh rekomendasi alokasi resource."
+      },
+      {
+        "id": "B",
+        "text": "Siapkan Horizontal Pod Autoscaler untuk menskalakan jumlah pod berdasarkan permintaan CPU yang teramati. Gunakan Kubernetes Resource Quotas untuk mengelola batas resource di dalam namespace."
+      },
+      {
+        "id": "C",
+        "text": "Implementasikan Horizontal Pod Autoscaler untuk mengelola penskalaan pod berdasarkan utilisasi CPU, dan gunakan Cluster Autoscaler untuk menyesuaikan ukuran klaster berdasarkan data rekomendasi resource."
+      },
+      {
+        "id": "D",
+        "text": "Manfaatkan Vertical Pod Autoscaler untuk menyetel otomatis alokasi CPU dan memori guna performa aplikasi yang optimal, dan gunakan Cluster Autoscaler untuk menyesuaikan jumlah node di klaster secara dinamis sesuai kebutuhan."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Horizontal Pod Autoscaler (HPA) menyesuaikan jumlah replika pod secara dinamis agar aplikasi tetap tersedia saat beban berubah, sedangkan Vertical Pod Autoscaler (VPA) mempelajari konsumsi CPU dan memori aktual untuk memberikan rekomendasi alokasi resource yang tepat ukuran (right-sized). Mengombinasikan HPA untuk ketersediaan dengan VPA untuk rekomendasi alokasi CPU/memori sesuai praktik terbaik Google Cloud bagi workload yang kebutuhannya belum pasti dan fluktuatif.",
+    "optionExplanations": {
+      "A": "Tepat. Mengombinasikan Horizontal Pod Autoscaler (untuk menjaga ketersediaan melalui penskalaan jumlah pod) dengan Vertical Pod Autoscaler (untuk memperoleh rekomendasi alokasi CPU dan memori sesuai pola pemakaian aktual) memenuhi target performa dan efisiensi biaya.",
+      "B": "Opsi ini tidak tepat karena Kubernetes Resource Quotas bersifat statis untuk membatasi total resource di tingkat namespace dan tidak memberikan penyesuaian atau rekomendasi dinamis per pod.",
+      "C": "Opsi ini tidak tepat karena Cluster Autoscaler menyesuaikan jumlah node berdasarkan pod yang tertunda (unschedulable), bukan menghitung rekomendasi alokasi CPU dan memori tiap pod.",
+      "D": "Opsi ini tidak tepat karena tanpa Horizontal Pod Autoscaler, jumlah replika pod tidak dapat bertambah atau berkurang otomatis mengikuti fluktuasi trafik pengguna."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/concepts/verticalpodautoscaler",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_100",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda ditugaskan untuk mengembangkan proses ekstraksi teks otomatis dari file audio yang diunggah ke bucket Google Cloud Storage. Solusi Anda harus serverless, terkelola penuh, dan mematuhi praktik terbaik Google, termasuk persyaratan autentikasi. Tujuannya adalah agar setiap file audio otomatis dikirim ke Google Speech-to-Text API segera setelah file tiba di bucket. Tindakan apa yang harus Anda ambil?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Jadwalkan layanan Google Cloud Run yang secara berkala memeriksa bucket Cloud Storage untuk mencari file audio baru dan mengirimkan setiap file yang ditemukan ke Speech-to-Text API."
+      },
+      {
+        "id": "B",
+        "text": "Deploy layanan yang dikonfigurasi untuk merespons notifikasi bucket Cloud Storage di lingkungan App Engine standard. Konfigurasikan layanan agar mengirim URI file audio ke Google Speech-to-Text API untuk diproses."
+      },
+      {
+        "id": "C",
+        "text": "Implementasikan Kubernetes job berkelanjutan yang memantau bucket Cloud Storage untuk file baru. Saat mendeteksi unggahan baru, job memanggil Speech-to-Text API untuk setiap file yang ditemukan."
+      },
+      {
+        "id": "D",
+        "text": "Gunakan Cloud Run function yang dirancang untuk dipicu oleh unggahan file baru ke bucket Cloud Storage guna meneruskan URI file tersebut secara otomatis ke Google Speech-to-Text API."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Cloud Run functions menyediakan lapisan komputasi serverless berbasis event dengan pemicu bawaan (event trigger) Cloud Storage saat objek selesai diunggah. Begitu file audio tiba di bucket, fungsi langsung terpanggil secara otomatis menggunakan service account terautentikasi untuk meneruskan URI file ke Google Speech-to-Text API tanpa polling maupun pengelolaan infrastruktur.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena melakukan pengecekan berkala (polling) melalui Cloud Run menimbulkan jeda waktu dan pemanggilan berulang yang tidak efisien dibandingkan eksekusi langsung berbasis event unggahan.",
+      "B": "Opsi ini tidak tepat karena App Engine standard ditujukan untuk hosting aplikasi web/backend dan memerlukan integrasi notifikasi tambahan dibandingkan pemicu event bawaan Cloud Storage pada Cloud Run functions.",
+      "C": "Opsi ini tidak tepat karena menjalankan Kubernetes job secara terus-menerus bukan solusi serverless dan menambah kompleksitas serta biaya pengelolaan klaster GKE.",
+      "D": "Tepat. Memanfaatkan Cloud Run function yang dipicu langsung oleh event unggahan Cloud Storage menjalankan logika secara serverless dan otomatis meneruskan URI audio ke Speech-to-Text API begitu file tiba."
+    },
+    "sourceUrl": "https://cloud.google.com/functions/docs/calling/storage",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_101",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda telah mengonfigurasi Google Cloud CLI di server on-premises Anda. Selama penyiapan, Anda juga mengonfigurasi server proxy untuk merutekan permintaan Anda. Untuk menjaga keamanan, kredensial proxy harus dicegah agar tidak tercatat di dalam log Google Cloud CLI. Solusi mana yang memenuhi persyaratan ini?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Gunakan perintah gcloud config set proxy/username dan gcloud config set proxy/password untuk mengonfigurasi nama pengguna dan kata sandi."
+      },
+      {
+        "id": "B",
+        "text": "Gunakan variabel lingkungan (environment variable) di CLI dan atur properti CLOUDSDK_PROXY_USERNAME serta CLOUDSDK_PROXY_PASSWORD."
+      },
+      {
+        "id": "C",
+        "text": "Enkripsi kredensial proxy menggunakan SHA-256, simpan ke dalam sebuah file, lalu referensikan file tersebut pada perintah gcloud config set core/custom_ca_certs_file."
+      },
+      {
+        "id": "D",
+        "text": "Konfigurasikan aturan firewall untuk memblokir lalu lintas keluar ke server proxy agar kredensial tidak digunakan."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Agar nama pengguna dan kata sandi proxy tidak tersimpan secara permanen di file konfigurasi gcloud maupun terekam di log gcloud CLI dan riwayat perintah, Google Cloud menyarankan pengaturan autentikasi proxy melalui variabel lingkungan CLOUDSDK_PROXY_USERNAME dan CLOUDSDK_PROXY_PASSWORD.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena menjalankan gcloud config set dengan nilai kredensial secara langsung menyimpan kredensial tersebut di file konfigurasi dan berisiko tercatat dalam log atau shell history.",
+      "B": "Tepat. Mengatur CLOUDSDK_PROXY_USERNAME dan CLOUDSDK_PROXY_PASSWORD melalui variabel lingkungan menyediakan autentikasi proxy bagi gcloud tanpa menuliskannya ke file konfigurasi atau log gcloud CLI.",
+      "C": "Opsi ini tidak tepat karena properti core/custom_ca_certs_file digunakan untuk menentukan file sertifikat CA guna validasi TLS, bukan untuk menyimpan hash kredensial proxy.",
+      "D": "Opsi ini tidak tepat karena memblokir trafik keluar ke proxy akan memutus konektivitas gcloud melalui proxy alih-alih mengamankan kredensial dari pencatatan log."
+    },
+    "sourceUrl": "https://cloud.google.com/sdk/docs/proxy-settings",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_102",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "Perusahaan Anda mewajibkan kredensial berumur pendek (short-lived) untuk service account key guna meningkatkan keamanan selama pengembangan. Seluruh service account yang diperlukan harus dikonsolidasikan di dalam satu proyek khusus bernama td-service-accounts. Selain itu, masa berlaku setiap service account key harus dibatasi hingga dua hari. Tujuan Anda adalah mengadopsi solusi yang direkomendasikan Google dan efisien secara biaya. Solusi mana yang paling tepat memenuhi kebutuhan ini?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Terapkan batasan organizational policy DENY yang membatasi validitas service account key hingga 48 jam. Larang pengaitan service account ke resource di seluruh proyek, dengan pengecualian untuk td-service-accounts."
+      },
+      {
+        "id": "B",
+        "text": "Konfigurasikan Kubernetes CronJob untuk merotasi seluruh service account key di dalam td-service-accounts setiap 48 jam. Larang pengaitan service account ke resource di seluruh proyek, kecuali untuk td-service-accounts."
+      },
+      {
+        "id": "C",
+        "text": "Deploy Scheduled Cloud Function yang otomatis menghapus service account key lama dan membuat key baru di td-service-accounts setiap 48 jam sembari menerapkan kebijakan batas umur key."
+      },
+      {
+        "id": "D",
+        "text": "Terapkan organizational policy constraint yang membatasi masa berlaku service account key hingga 48 jam. Selain itu, terapkan organizational policy constraint untuk menolak pembuatan service account key baru, dengan pengecualian bagi td-service-accounts."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Organization Policy di Google Cloud menyediakan pagar pengaman (guardrail) bawaan tanpa biaya tambahan di tingkat organisasi. Menerapkan constraints/iam.serviceAccountKeyExpiryHours sebesar 48 jam membatasi masa berlaku key maksimal dua hari, sedangkan mengaktifkan constraints/iam.disableServiceAccountKeyCreation di level organisasi dengan pengecualian pada proyek td-service-accounts memastikan seluruh pembuatan key hanya terpusat di proyek tersebut.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena list constraint validitas key hanya mendukung nilai yang diizinkan (bukan DENY), dan melarang pengaitan service account ke resource lintas proyek justru mengganggu workload tanpa membatasi pembuatan key.",
+      "B": "Opsi ini tidak tepat karena menjalankan Kubernetes CronJob menambah biaya komputasi serta kompleksitas operasional, dan melarang pengaitan service account ke resource lintas proyek tidak sesuai kebutuhan.",
+      "C": "Opsi ini tidak tepat karena membangun skrip rotasi otomatis berbasis Cloud Function menambah beban pengelolaan yang tidak perlu dan tidak mencegah pembuatan key di proyek lain.",
+      "D": "Tepat. Menerapkan Organization Policy untuk membatasi masa berlaku service account key selama 48 jam dan melarang pembuatan key baru kecuali di proyek td-service-accounts memenuhi seluruh aturan keamanan secara native dan tanpa biaya tambahan."
+    },
+    "sourceUrl": "https://cloud.google.com/resource-manager/docs/organization-policy/restricting-service-accounts",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_103",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda mengelola resource di berbagai proyek Google Cloud yang masing-masing tertaut ke billing account berbeda. Untuk memproyeksikan biaya masa depan secara lebih akurat, Anda ingin mengonsolidasikan dan memvisualisasikan seluruh data biaya di satu tempat serta memastikan data biaya baru terintegrasi dengan cepat. Pendekatan mana yang sebaiknya Anda ambil?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Gunakan Google Cloud Pricing Calculator untuk setiap proyek guna memperkirakan biaya bulanan mendatang."
+      },
+      {
+        "id": "B",
+        "text": "Aktifkan Billing Data Export ke BigQuery untuk semua proyek dan gunakan Looker Studio untuk visualisasi data."
+      },
+      {
+        "id": "C",
+        "text": "Akses alat Cost Management di Google Cloud Console untuk melihat ringkasan pengeluaran secara menyeluruh."
+      },
+      {
+        "id": "D",
+        "text": "Buka halaman Cost Table untuk mengekspor data biaya sebagai file CSV, lalu analisis menggunakan Looker Studio."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Mengaktifkan ekspor Cloud Billing ke dataset BigQuery secara otomatis mengalirkan data penagihan terperinci dari berbagai proyek dan billing account yang terpisah ke satu tempat terpusat secara berkala. Menghubungkan BigQuery sebagai sumber data di Looker Studio menghasilkan dasbor terpadu yang selalu mutakhir untuk memantau pola pengeluaran dan memproyeksikan biaya secara akurat.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena Pricing Calculator hanya dipakai untuk simulasi estimasi awal sebelum resource di-deploy, bukan untuk mengonsolidasikan data tagihan aktual lintas akun secara berkelanjutan.",
+      "B": "Tepat. Mengekspor data Cloud Billing ke BigQuery lalu memvisualisasikannya di Looker Studio mengonsolidasikan tagihan dari banyak billing account secara otomatis dan selalu terbarui.",
+      "C": "Opsi ini tidak tepat karena tampilan Cost Management di konsol beroperasi pada cakupan per billing account sehingga tidak menggabungkan berbagai billing account menjadi satu dasbor kustom terpusat dengan Looker Studio.",
+      "D": "Opsi ini tidak tepat karena mengunduh file CSV dari Cost Table membutuhkan proses ekspor dan unggah ulang secara manual sehingga tidak mengintegrasikan data biaya baru secara cepat dan otomatis."
+    },
+    "sourceUrl": "https://cloud.google.com/billing/docs/how-to/visualize-data",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_104",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda men-deploy aplikasi web baru di Google Kubernetes Engine (GKE) yang membutuhkan penyimpanan persisten untuk komponen basis datanya. Aplikasi harus memastikan setiap instance basis data mempertahankan state-nya meskipun dijadwalkan ulang (rescheduled). Selain itu, aplikasi perlu menangani rolling update tanpa downtime serta menjaga identitas jaringan yang stabil bagi setiap instance basis data. Solusi mana yang memenuhi kebutuhan ini?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat StatefulSet dengan PersistentVolumeClaims (PVC) untuk penyimpanan dan definisikan Headless Service untuk identitas jaringan yang stabil."
+      },
+      {
+        "id": "B",
+        "text": "Implementasikan deployment basis data menggunakan ReplicaSet dengan PersistentVolumeClaims (PVC) dan NodePort Service untuk identitas jaringan yang stabil."
+      },
+      {
+        "id": "C",
+        "text": "Deploy basis data menggunakan Deployment dengan PersistentVolumes (PV) dan LoadBalancer Service untuk identitas jaringan yang stabil."
+      },
+      {
+        "id": "D",
+        "text": "Gunakan DaemonSet dengan volume HostPath untuk penyimpanan dan definisikan ClusterIP Service untuk identitas jaringan."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "StatefulSet di Kubernetes/GKE dirancang khusus untuk aplikasi stateful seperti basis data. Setiap pod memiliki indeks tetap, mendapatkan PersistentVolumeClaim (PVC) terpisah yang tetap terpasang meski pod dipindahkan ke node lain, mendukung rolling update teratur, dan bila dipasangkan dengan Headless Service (clusterIP: None) memberikan nama host DNS stabil yang unik untuk masing-masing instance.",
+    "optionExplanations": {
+      "A": "Tepat. StatefulSet memadukan PVC per replika agar state tetap terjaga saat rescheduling, mendukung rolling update berurutan tanpa downtime, dan bekerja bersama Headless Service guna menyediakan identitas DNS unik tiap instance.",
+      "B": "Opsi ini tidak tepat karena ReplicaSet ditujukan untuk pod stateless yang seragam tanpa identitas persisten terurut, sedangkan NodePort mengekspos port node ke luar dan tidak memberi DNS stabil per pod.",
+      "C": "Opsi ini tidak tepat karena Deployment standar tidak mengikat identitas volume secara unik per pod saat rescheduling, dan LoadBalancer Service hanya membagi trafik alih-alih memberi identitas jaringan individual.",
+      "D": "Opsi ini tidak tepat karena DaemonSet menempatkan satu pod pada setiap node, sedangkan volume HostPath terikat ke node fisik tertentu sehingga data tidak portabel saat pod berpindah node."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/how-to/stateful-apps#overview",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_105",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Startup Anda baru saja mengalami insiden pelanggaran keamanan. Sebagai respons, perusahaan berupaya meningkatkan visibilitas terhadap aktivitas di infrastruktur Google Cloud, khususnya untuk mendeteksi perubahan tak terduga pada pengaturan firewall serta pembuatan instance baru. Perusahaan menginginkan solusi yang sederhana dan langsung untuk mencapai tujuan ini. Solusi mana yang harus Anda lakukan untuk memenuhi persyaratan tersebut?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Terapkan filter Cloud Logging untuk membuat log-based metrics guna melacak perubahan pengaturan firewall dan pembuatan instance. Manfaatkan metrik tersebut untuk memantau perubahan serta mengonfigurasi peringatan berdasarkan kriteria yang telah ditentukan."
+      },
+      {
+        "id": "B",
+        "text": "Konfigurasikan log sink untuk menyalurkan Cloud Audit Logs atas modifikasi firewall dan pembuatan instance baru ke bucket Cloud Storage. Gunakan Cloud BigQuery untuk memeriksa data log di bucket tersebut secara berkala."
+      },
+      {
+        "id": "C",
+        "text": "Aktifkan pencatatan aktivitas untuk aturan firewall Google Cloud. Konfigurasikan notifikasi untuk setiap operasi pembuatan, modifikasi, atau penghapusan yang terkait aturan firewall."
+      },
+      {
+        "id": "D",
+        "text": "Deploy sebuah instance yang terinstal Kibana. Siapkan logging sink untuk merutekan Cloud Audit Logs atas perubahan firewall dan deployment resource komputasi ke topik Cloud Pub/Sub agar diteruskan ke Kibana untuk analisis real-time."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Cloud Logging terintegrasi langsung dengan Cloud Audit Logs yang secara otomatis merekam aktivitas administratif seperti modifikasi firewall maupun pembuatan VM. Membuat filter menjadi log-based metrics di Cloud Logging lalu menautkannya ke kebijakan alert Cloud Monitoring merupakan solusi native yang paling sederhana, cepat, dan terkelola penuh untuk deteksi dini.",
+    "optionExplanations": {
+      "A": "Tepat. Menggunakan filter Cloud Logging untuk membentuk log-based metrics atas perubahan firewall dan pembuatan instance lalu memicu alerting policy memberikan pemantauan dan notifikasi langsung tanpa mengelola server tambahan.",
+      "B": "Opsi ini tidak tepat karena menyimpan log ke Cloud Storage untuk diperiksa berkala tidak memberikan deteksi dan peringatan otomatis secara cepat (real-time).",
+      "C": "Opsi ini tidak tepat karena hanya memantau perubahan aturan firewall tanpa mendeteksi pembuatan instance Compute Engine baru.",
+      "D": "Opsi ini tidak tepat karena men-deploy dan merawat server Kibana tersendiri beserta pipeline Pub/Sub menambah kompleksitas operasional yang bertentangan dengan permintaan solusi sederhana."
+    },
+    "sourceUrl": "https://cloud.google.com/logging/docs/logs-based-metrics",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_106",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda baru saja selesai membangun aplikasi dan men-deploy-nya di klaster Google Kubernetes Engine (GKE) dalam custom-mode VPC di region us-west1. Aplikasi tersebut mengekspos endpoint TCP yang didukung oleh beberapa replika aplikasi. Anda menjalankan instance Compute Engine lain di region yang sama dengan klaster, namun berada di custom-mode VPC berbeda bernama td-compute-network. Rentang CIDR kedua VPC tidak saling tumpang tindih. Anda harus membangun koneksi antara instance Compute Engine dan aplikasi di GKE dengan upaya konfigurasi seminimal mungkin. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1. Sediakan Service bertipe LoadBalancer yang menggunakan Pod aplikasi sebagai backend-nya. 2. Atur nilai externalTrafficPolicy menjadi Cluster di file konfigurasi Service. 3. Konfigurasikan instance Compute Engine agar menggunakan alamat IP load balancer yang baru dibuat."
+      },
+      {
+        "id": "B",
+        "text": "1. Sediakan Service bertipe NodePort yang menggunakan Pod aplikasi sebagai backend-nya. 2. Buat instance Compute Engine baru bernama proxy dengan dua antarmuka jaringan, masing-masing terhubung ke satu VPC. 3. Kelola aturan iptables di instance baru untuk meneruskan trafik dari td-compute-network ke node GKE. 4. Atur instance Compute Engine agar memakai alamat proxy di td-compute-network sebagai endpoint."
+      },
+      {
+        "id": "C",
+        "text": "1. Sediakan Service bertipe LoadBalancer yang menggunakan Pod aplikasi sebagai backend-nya. 2. Atur anotasi metadata service ke cloud.google.com/load-balancer-type: \"Internal\". 3. Hubungkan kedua VPC menggunakan VPC Peering. 4. Konfigurasikan instance Compute Engine agar menggunakan alamat IP load balancer yang baru dibuat."
+      },
+      {
+        "id": "D",
+        "text": "1. Sediakan Service bertipe LoadBalancer yang menggunakan Pod aplikasi sebagai backend-nya. 2. Gunakan Cloud Armor Security Policy pada load balancer untuk memasukkannya ke whitelist IP internal instance di managed instance group. 3. Hubungkan kedua VPC menggunakan VPC Peering. 4. Konfigurasikan instance Compute Engine agar menggunakan alamat IP load balancer yang baru dibuat."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Untuk mengekspos endpoint TCP di GKE secara privat ke VPC lain yang tidak tumpang tindih di region yang sama dengan usaha minimal, buatlah Kubernetes Service bertipe LoadBalancer dengan anotasi cloud.google.com/load-balancer-type: \"Internal\" agar GKE otomatis menyediakan Internal TCP/UDP Load Balancer. Selanjutnya, tautkan kedua VPC melalui VPC Network Peering sehingga instance Compute Engine di td-compute-network dapat langsung mengakses VIP internal load balancer tersebut.",
+    "optionExplanations": {
+      "A": "Opsi ini tidak tepat karena tanpa anotasi internal, tipe LoadBalancer akan membuat load balancer publik eksternal dan tidak menghubungkan dua VPC yang terpisah secara internal.",
+      "B": "Opsi ini tidak tepat karena membangun VM proxy berantarmuka ganda serta mengelola aturan iptables secara manual membutuhkan usaha operasional yang besar dan tidak efisien.",
+      "C": "Tepat. Anotasi internal pada GKE LoadBalancer Service menghasilkan Internal TCP/UDP Load Balancer yang aman, dan VPC Peering memungkinkan Compute Engine di VPC lain terhubung langsung dengan langkah minimal.",
+      "D": "Opsi ini tidak tepat karena Cloud Armor hanya berlaku untuk External HTTP(S) Load Balancer di edge Google Cloud, bukan untuk Internal TCP/UDP Load Balancer GKE, dan skenario ini tidak menggunakan managed instance group."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
   }
 ]

@@ -4120,5 +4120,341 @@
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_099",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Your team leader has assigned you the task of deploying a new application to a Kubernetes cluster. The application's resource demands are currently unknown and may fluctuate based on user interactions, integration points, and other dynamic factors. You need a method that provides efficient and cost-effective recommendations for CPU and memory allocations while ensuring stable performance under varying conditions. You aim to adhere to Google-recommended practices for managing Kubernetes resources. What approach should you take?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Employ the Horizontal Pod Autoscaler to ensure sufficient application availability, then use the Vertical Pod Autoscaler to obtain resource allocation recommendations."
+      },
+      {
+        "id": "B",
+        "text": "Set up the Horizontal Pod Autoscaler to scale the number of pods based on observed CPU demand. Use Kubernetes Resource Quotas to manage resource limits within the namespace."
+      },
+      {
+        "id": "C",
+        "text": "Implement the Horizontal Pod Autoscaler to manage pod scaling based on CPU utilization, and use the Cluster Autoscaler to adjust cluster size based on resource recommendation data."
+      },
+      {
+        "id": "D",
+        "text": "Utilize the Vertical Pod Autoscaler to auto-tune CPU and memory allocations for optimal application performance, and employ the Cluster Autoscaler to dynamically adjust the number of nodes in the cluster as needed."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Horizontal Pod Autoscaler (HPA) dynamically adjusts the number of pod replicas to maintain availability as load varies, while Vertical Pod Autoscaler (VPA) analyzes actual pod CPU and memory consumption over time and provides or applies right-sized resource allocation recommendations. Using HPA for replica scaling together with VPA recommendations (off or recommendation mode alongside CPU/memory HPA) aligns with Google Cloud best practices for workloads with unknown and fluctuating resource demands.",
+    "optionExplanations": {
+      "A": "Correct. Combining Horizontal Pod Autoscaler (to scale pod counts for availability) with Vertical Pod Autoscaler (to obtain right-sized CPU and memory allocation recommendations based on observed usage) meets both performance and cost-efficiency goals.",
+      "B": "This option is incorrect because Kubernetes Resource Quotas enforce static aggregate limits at the namespace level rather than dynamically adapting or recommending per-pod CPU and memory allocations.",
+      "C": "This option is incorrect because Cluster Autoscaler scales cluster nodes based on unschedulable pods rather than tuning or recommending individual pod CPU and memory requests.",
+      "D": "This option is incorrect because without Horizontal Pod Autoscaler, the deployment cannot horizontally add or remove pod replicas to handle fluctuating concurrent traffic loads."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/concepts/verticalpodautoscaler",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_100",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You are tasked with developing a process to automatically extract text from audio files uploaded to a Google Cloud Storage bucket. Your solution must be serverless, fully managed, and comply with Google's best practices, including authentication requirements. The goal is to have each audio file automatically submitted to the Google Speech-to-Text API as soon as it arrives in the bucket. What actions should you take?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Schedule a Google Cloud Run service that periodically checks the Cloud Storage bucket for new audio files and submits each one found to the Speech-to-Text API."
+      },
+      {
+        "id": "B",
+        "text": "Deploy a service configured to respond to Cloud Storage bucket notifications in the App Engine standard environment. Configure the service to send audio file URIs to the Google Speech-to-Text API for processing."
+      },
+      {
+        "id": "C",
+        "text": "Implement a continuous Kubernetes job that monitors the Cloud Storage bucket for new files. Upon detecting new uploads, it invokes the Speech-to-Text API for each new file found."
+      },
+      {
+        "id": "D",
+        "text": "Utilize a Cloud Run function designed to be triggered by new file uploads to the Cloud Storage bucket to pass the file URIs to the Google Speech-to-Text API automatically."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Cloud Run functions (formerly Cloud Functions) provides an event-driven, serverless compute layer with native Cloud Storage object finalization triggers. When a new audio file is uploaded to the bucket, the trigger invokes the function immediately with minimal operational overhead and IAM service account authentication to forward the file URI to the Google Speech-to-Text API.",
+    "optionExplanations": {
+      "A": "This option is incorrect because periodic polling with Cloud Run introduces unnecessary delay and redundant invocations instead of reacting instantaneously to object upload events.",
+      "B": "This option is incorrect because App Engine standard is designed for web/API serving and requires extra Pub/Sub notification plumbing and application management compared to a native Cloud Run function trigger.",
+      "C": "This option is incorrect because running a continuous polling job on GKE is not serverless and adds cluster management overhead and cost for a simple event-driven task.",
+      "D": "Correct. Using a Cloud Run function with a Cloud Storage upload trigger automatically invokes lightweight serverless code with IAM authentication the moment an audio file arrives, submitting its URI directly to the Speech-to-Text API."
+    },
+    "sourceUrl": "https://cloud.google.com/functions/docs/calling/storage",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_101",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "You have configured Google Cloud CLI in your on-premises server. During the setup, you also configured a proxy server to route your requests. To maintain security, it is necessary to prevent the proxy credentials from being logged in the Google Cloud CLI logs. Which solution will meet this requirement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Utilize the commands gcloud config set proxy/username and gcloud config set proxy/password to configure the username and password."
+      },
+      {
+        "id": "B",
+        "text": "Utilize the environment variable in the CLI and set the CLOUDSDK_PROXY_USERNAME and CLOUDSDK_PROXY_PASSWORD properties"
+      },
+      {
+        "id": "C",
+        "text": "Encrypt the proxy credentials using SHA-256, save them to a file, and reference the file in the gcloud config set core/custom_ca_certs_file command."
+      },
+      {
+        "id": "D",
+        "text": "Configure a firewall rule to block outgoing traffic to the proxy server, preventing the credentials from being used."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "To prevent proxy usernames and passwords from being stored in gcloud configuration files or captured in gcloud CLI logs and command history, Google Cloud recommends passing them via the environment variables CLOUDSDK_PROXY_USERNAME and CLOUDSDK_PROXY_PASSWORD.",
+    "optionExplanations": {
+      "A": "This option is incorrect because running gcloud config set with literal proxy credentials persists them in the gcloud configuration file and can expose them in command history or CLI logs.",
+      "B": "Correct. Setting CLOUDSDK_PROXY_USERNAME and CLOUDSDK_PROXY_PASSWORD as environment variables configures proxy authentication for gcloud without writing credentials to configuration files or gcloud CLI logs.",
+      "C": "This option is incorrect because core/custom_ca_certs_file specifies Certificate Authority (CA) TLS certificates for verifying TLS connections, not hashed proxy credentials.",
+      "D": "This option is incorrect because blocking outbound traffic to the proxy server breaks all network routing through the proxy rather than securing credential handling."
+    },
+    "sourceUrl": "https://cloud.google.com/sdk/docs/proxy-settings",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_102",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "Your company requires short-lived credentials for service account keys to enhance security during development. All necessary service accounts must be consolidated within a designated project named td-service-accounts. Additionally, the validity of each service account key must be restricted to a duration of two days. Your goal is to adopt the Google-recommended solution that also ensures cost efficiency. Which solution will best meet these requirements?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Apply a DENY organizational policy constraint limiting service account key validity to 48 hours. Prohibit the association of service accounts with resources across all projects, with an exemption provided for td-service-accounts."
+      },
+      {
+        "id": "B",
+        "text": "Configure a Kubernetes CronJob to rotate all service account keys within td-service-accounts every 48 hours. Prohibit the association of service accounts with resources across all projects, except for td-service-accounts."
+      },
+      {
+        "id": "C",
+        "text": "Deploy a Scheduled Cloud Function that automatically deletes existing service account keys and creates new ones within td-service-accounts every 48 hours while enforcing a policy that limits key lifetime."
+      },
+      {
+        "id": "D",
+        "text": "Apply an organizational policy constraint that limits the lifespan of service account keys to 48 hours. Additionally, implement an organizational policy constraint to deny the creation of new service account keys, with an exemption for td-service-accounts."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Google Cloud Organization Policy constraints provide native, zero-cost, organization-wide governance guardrails. Setting constraints/iam.serviceAccountKeyExpiryHours to 48h enforces a 2-day maximum key lifespan, while enforcing constraints/iam.disableServiceAccountKeyCreation at the organization level and exempting the td-service-accounts project consolidates all key creation strictly within that project.",
+    "optionExplanations": {
+      "A": "This option is incorrect because key validity duration is configured with a list constraint allowing specific durations (not a DENY rule), and blocking service account attachment to resources across projects breaks workloads rather than restricting key creation.",
+      "B": "This option is incorrect because running a Kubernetes CronJob adds compute cost and operational complexity while needlessly prohibiting resource attachment to service accounts across projects.",
+      "C": "This option is incorrect because building custom Cloud Scheduler/Cloud Functions rotation pipelines adds unnecessary operational overhead and fails to restrict new key creation exclusively to td-service-accounts.",
+      "D": "Correct. Using Organization Policy constraints to enforce a 48-hour key expiry (constraints/iam.serviceAccountKeyExpiryHours) and deny service account key creation everywhere except td-service-accounts (constraints/iam.disableServiceAccountKeyCreation) natively fulfills both security requirements at zero extra cost."
+    },
+    "sourceUrl": "https://cloud.google.com/resource-manager/docs/organization-policy/restricting-service-accounts",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_103",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "You manage resources across multiple Google Cloud projects, each linked to a different billing account. To forecast future charges more accurately, you aim to consolidate and visualize all cost data in one place, ensuring new cost data is integrated promptly. Which approach should you consider to take?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Utilize the Google Cloud Pricing Calculator for each project to estimate upcoming monthly costs."
+      },
+      {
+        "id": "B",
+        "text": "Enable Billing Data Export to BigQuery for all projects and use Looker Studio for data visualization."
+      },
+      {
+        "id": "C",
+        "text": "Access the Cost Management tools in the Google Cloud Console for a comprehensive view of your expenditures."
+      },
+      {
+        "id": "D",
+        "text": "Navigate to the Cost Table page to export cost data as a CSV file, then analyze it using Looker Studio."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Google Cloud Billing Export continuously exports granular, near-real-time billing data from multiple billing accounts and projects into a centralized BigQuery dataset. Connecting Looker Studio to that BigQuery dataset provides an automatically updated, consolidated dashboard to analyze historical spend and build accurate cost forecasts.",
+    "optionExplanations": {
+      "A": "This option is incorrect because the Google Cloud Pricing Calculator only provides pre-deployment theoretical estimates rather than consolidating live, ongoing billing data across projects.",
+      "B": "Correct. Enabling Cloud Billing Data Export to BigQuery across billing accounts consolidates granular cost data automatically, and connecting Looker Studio visualizes live trends and forecasts in one unified dashboard.",
+      "C": "This option is incorrect because the built-in Cloud Console billing views are scoped per billing account rather than automatically consolidating multiple separate billing accounts into a single customizable Looker Studio forecast dashboard.",
+      "D": "This option is incorrect because exporting manual CSV snapshots from the Cost Table requires repetitive manual refreshes and cannot promptly integrate newly generated billing records."
+    },
+    "sourceUrl": "https://cloud.google.com/billing/docs/how-to/visualize-data",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_104",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You are deploying a new web application on Google Kubernetes Engine (GKE) that requires persistent storage for its database component. The application must ensure that each database instance retains its state even after rescheduling. Additionally, the application needs to handle rolling updates without downtime and maintain a stable network identity for each database instance. Which solution will meet this requirement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a StatefulSet with PersistentVolumeClaims (PVCs) for storage and define a Headless Service for stable network identities."
+      },
+      {
+        "id": "B",
+        "text": "Implement the database deployment using a ReplicaSet with PersistentVolumeClaims (PVCs) and a NodePort Service for stable network identities."
+      },
+      {
+        "id": "C",
+        "text": "Deploy the database using a Deployment with PersistentVolumes (PVs) and a LoadBalancer Service for stable network identities."
+      },
+      {
+        "id": "D",
+        "text": "Use a DaemonSet with HostPath volumes for storage and define a ClusterIP Service for network identities."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "In Kubernetes and GKE, a StatefulSet is purpose-built for stateful workloads like databases. Each pod receives an ordinal index, a dedicated PersistentVolumeClaim that reattaches across rescheduling, ordered rolling updates, and—when paired with a Headless Service (clusterIP: None)—a stable, predictable per-pod DNS hostname.",
+    "optionExplanations": {
+      "A": "Correct. A StatefulSet binds each database replica to its own PersistentVolumeClaim to retain state across rescheduling, supports zero-downtime rolling updates, and pairs with a Headless Service to provide stable per-pod network identities.",
+      "B": "This option is incorrect because ReplicaSets treat pods as interchangeable stateless replicas without unique persistent identity or per-pod DNS names, and NodePort exposes node ports externally rather than giving stable per-pod hostnames.",
+      "C": "This option is incorrect because standard Deployments share or swap volumes without maintaining unique pod-to-volume identity across rescheduling, and a LoadBalancer Service load-balances across pods rather than giving each database instance its own stable DNS identity.",
+      "D": "This option is incorrect because DaemonSets run one pod per node rather than managing a stateful replica quorum, and HostPath volumes tie data to a single node so state is lost if rescheduled elsewhere."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/how-to/stateful-apps#overview",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_105",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Your startup has recently experienced a security breach. In response, your company is exploring ways to enhance its visibility into activities within its Google Cloud infrastructure, specifically aiming to detect any unexpected modifications in firewall settings and the generation of new instances. The company wants straightforward solutions to achieve this objective. Which solution should you do to meet this requirement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Implement Cloud Logging filters to establish log-based metrics to track firewall setting modifications and instance creation. Utilize the metrics to monitor changes and configure alerts based on predefined criteria."
+      },
+      {
+        "id": "B",
+        "text": "Configure a log sink to channel Cloud Audit Logs for firewall modifications and new instance generation to a Cloud Storage bucket. Utilize Cloud BigQuery to regularly inspect the log data stored in the bucket."
+      },
+      {
+        "id": "C",
+        "text": "Enable logging for Google Cloud firewall rule activities. Configure notifications for any create, modify, or remove operations related to firewall rules."
+      },
+      {
+        "id": "D",
+        "text": "Deploy an instance with Kibana installed. Set up a logging sink to route Cloud Audit Logs for firewall modifications and compute resource deployments to a Cloud Pub/Sub topic. Ensure that the Pub/Sub topic should be enabled to forward log entries to the Kibana instance for real-time log analysis."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Cloud Logging integrates natively with Cloud Audit Logs (which record Admin Activity events such as firewall changes and VM instance creations automatically). Creating Cloud Logging filters as log-based metrics and attaching Cloud Monitoring alerting policies provides a straightforward, managed, real-time detection and alerting workflow with minimal operational overhead.",
+    "optionExplanations": {
+      "A": "Correct. Using Cloud Logging filters to create log-based metrics on Admin Activity audit logs for firewall updates and instance creations—paired with alerting policies—delivers immediate, straightforward visibility and alerts.",
+      "B": "This option is incorrect because exporting logs to Cloud Storage for periodic manual inspection in BigQuery lacks real-time automated alerting and introduces unnecessary delay.",
+      "C": "This option is incorrect because monitoring only firewall rule activities ignores the requirement to detect the creation of new Compute Engine VM instances.",
+      "D": "This option is incorrect because provisioning and maintaining a self-managed Kibana server plus Pub/Sub log routing adds high operational complexity when native log-based metrics already satisfy the requirement simply."
+    },
+    "sourceUrl": "https://cloud.google.com/logging/docs/logs-based-metrics",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_106",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You just finished building an application and you deployed it on a Google Kubernetes Engine (GKE) cluster in a custom-mode VPC in the us-west1 region. The application exposes a TCP endpoint backed with several replicas of the application. You are running another Compute Engine instance located in the same region as your cluster, but in a different custom-mode VPC called td-compute-network. The CIDR ranges of the two VPCs do not overlap. You have to establish a connection between your Compute Engine instance and the application on GKE. You want to reduce the amount of work required to accomplish the task. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1. Provision a Service of type LoadBalancer that uses the application's Pods as its backend. 2. Set the externalTrafficPolicy value to Cluster in the Service configuration file. 3. Configure the Compute Engine instance to use the IP address of the load balancer that you just created."
+      },
+      {
+        "id": "B",
+        "text": "1. Provision a Service of type NodePort that uses the application's Pods as its backend. 2. Build a new Compute Engine instance named proxy with two network interfaces, each assigned to a VPC. 3. Manage iptables rule on the new instance to forward traffic coming from the td-compute-network to the GKE nodes. 4. Set up your Compute Engine instance to use the address of proxy in td-compute-network as endpoint."
+      },
+      {
+        "id": "C",
+        "text": "1. Provision a Service of type LoadBalancer that uses the application's Pods as its backend. 2. Set the annotation for the service's metadata to service: cloud.google.com/load-balancer-type: \"Internal\". 3. Connect the two VPCs using VPC Peering. 4. Configure the Compute Engine instance to use the IP address of the load balancer that you just created."
+      },
+      {
+        "id": "D",
+        "text": "1. Provision a Service of type LoadBalancer that uses the application's Pods as its backend. 2. Use Cloud Armor Security Policy to the load balancer to whitelist the internal IP addresses of the instances found in the managed instance group. 3. Connect the two VPCs using VPC Peering. 4. Configure the Compute Engine instance to use the IP address of the load balancer that you just created."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Exposing a GKE TCP application privately across non-overlapping VPCs in the same region requires minimal effort when you create a Kubernetes Service of type LoadBalancer annotated with cloud.google.com/load-balancer-type: \"Internal\" (which provisions an Internal TCP/UDP Load Balancer) and connect both VPC networks using VPC Network Peering so the Compute Engine VM in td-compute-network can reach the internal load balancer VIP privately.",
+    "optionExplanations": {
+      "A": "This option is incorrect because without the Internal load balancer annotation it creates an external public load balancer and lacks VPC Peering or private internal routing between the separate VPCs.",
+      "B": "This option is incorrect because manually deploying and maintaining a dual-NIC iptables proxy VM and targeting individual NodePort endpoints adds significant operational effort instead of leveraging managed Internal Load Balancing and VPC Peering.",
+      "C": "Correct. Creating a GKE LoadBalancer Service with the internal load balancer annotation exposes the TCP replicas via an internal VIP, and peering the two non-overlapping VPCs lets the Compute Engine instance connect directly with minimal setup.",
+      "D": "This option is incorrect because Cloud Armor protects external HTTP(S) load balancers rather than internal GKE TCP LoadBalancer Services, and no managed instance group is specified in the scenario."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing",
+    "verifiedAt": "2026-12-11",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
   }
 ]
