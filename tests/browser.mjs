@@ -1,6 +1,6 @@
 import { chromium, expect } from "@playwright/test";
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
 const port = 4175,
   base = `http://127.0.0.1:${port}`;
@@ -8,7 +8,7 @@ const preview = spawn(
   process.execPath,
   [
     "node_modules/vite/bin/vite.js",
-    "preview",
+    ...(process.env.EXAM_TEST_DEV ? [] : ["preview"]),
     "--host",
     "127.0.0.1",
     "--port",
@@ -72,6 +72,7 @@ try {
   results.push("Untimed exam remains active");
   await page.locator(".choice input").first().check();
   await page.getByRole("button", { name: "Tandai untuk review" }).click();
+  await page.getByRole("button", { name: "Menu sesi" }).click();
   await page.getByRole("button", { name: "Simpan & jeda" }).click();
   await expect(
     page.getByRole("button", { name: "Lanjutkan sesi" }),
@@ -152,6 +153,7 @@ try {
   await expect(page.locator(".choice-list")).toBeVisible();
   await expect(page.locator(".exam-header")).toContainText("65");
   results.push("SAA Indonesian full simulation starts with 65 questions");
+  await page.getByRole("button", { name: "Menu sesi" }).click();
   await page.getByRole("button", { name: "Simpan & keluar" }).click();
   await page.evaluate(
     () =>
@@ -227,6 +229,7 @@ try {
   results.push(
     "Wrong-answer notebook restarts a practice in its original certification",
   );
+  await page.getByRole("button", { name: "Menu sesi" }).click();
   await page.getByRole("button", { name: "Simpan & jeda" }).click();
   await page.getByRole("button", { name: /Solutions Architect/ }).click();
   await page.getByLabel("Bahasa soal", { exact: true }).selectOption("en");
@@ -243,6 +246,14 @@ try {
   await page.getByRole("button", { name: "Review semua soal" }).click();
   await page.getByRole("button", { name: "Submit ujian" }).click();
   await page.locator(".review-explanation summary").first().click();
+  // SAA revisions differ across languages, so review must use the API.
+  const requests = [];
+  const translated = "Terjemahan uji untuk pembahasan arsitektur.";
+  await page.route("**/questions/translate", (route) => {
+    requests.push(route.request().postDataJSON());
+    return route.fulfill({ json: { translated } });
+  });
+  const explanation = await page.locator('.rationale > p[lang="en"]').first().textContent();
   await page
     .getByRole("button", { name: "Tampilkan Bahasa Indonesia" })
     .first()
@@ -250,9 +261,21 @@ try {
   await expect(
     page.getByText("Penjelasan Bahasa Indonesia", { exact: true }),
   ).toBeVisible();
-  results.push(
-    "English review provides Indonesian rationale from paired local questions",
-  );
+  await expect(page.locator(".translated-rationale p")).toHaveText(translated);
+  expect(requests).toEqual([{ text: explanation }]);
+  results.push("English SAA review requests and displays the fallback translation");
+
+  const pair = JSON.parse(readFileSync("src/data/banks/ccp-id.json", "utf8"))
+    .find((q) => q.id === "ccp-scenario-id-20261102-023");
+  await page.locator('.app-header a[href="#banks"]').click();
+  await page.locator('h2 a[href="#banks/ccp-en"]').click();
+  await page.getByLabel("Cari soal", { exact: true }).fill(pair.id.replace("-id-", "-en-"));
+  await page.locator(".bank-question summary").click();
+  await page.getByRole("button", { name: "Tampilkan Bahasa Indonesia" }).click();
+  await expect(page.getByText("Penjelasan Bahasa Indonesia", { exact: true })).toBeVisible();
+  await expect(page.locator('.translated-rationale p[lang="id"]')).toHaveText(pair.explanation);
+  expect(requests).toHaveLength(1);
+  results.push("English review provides Indonesian rationale from paired local questions");
   expect(errors).toEqual([]);
   writeFileSync(
     `${artifacts}/results.json`,

@@ -122,6 +122,18 @@ export const studyMessages: Record<string, string> = {
   "· Kunci:": "· Correct answer:",
   "Arsip latihan": "Practice archive",
   "Bacaan lebar": "Wide reading layout",
+  "Bacaan sempit": "Narrow reading layout",
+  "Tema (awal: terang)": "Theme (default: light)",
+  "Lebar bacaan (awal: standar)": "Reading width (default: standard)",
+  "Mode kertas": "Paper mode",
+  "Jarak baris": "Line spacing",
+  Otomatis: "Auto",
+  Rapat: "Compact",
+  Normal: "Normal",
+  Renggang: "Relaxed",
+  "Sembunyikan waktu": "Hide timer",
+  "Pintasan papan ketik": "Keyboard shortcuts",
+  "Atur ulang bacaan": "Reset reading settings",
   "Bank latihan GCP ACE, bukan soal resmi atau representasi ujian Google Cloud.":
     "GCP ACE practice bank, independent of the official Google Cloud exam.",
   "Belum ada materi tersimpan pada pilihan ini. Gunakan Simpan materi saat latihan atau review.":

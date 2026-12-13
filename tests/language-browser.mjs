@@ -11,7 +11,7 @@ const preview = remote
       process.execPath,
       [
         "node_modules/vite/bin/vite.js",
-        "preview",
+        ...(process.env.EXAM_TEST_DEV ? [] : ["preview"]),
         "--host",
         "127.0.0.1",
         "--port",
@@ -121,6 +121,7 @@ try {
     "Saved locally",
   );
   const before = await snapshot();
+  await page.getByRole("button", { name: "Session menu" }).click();
   await page.getByLabel("Display language", { exact: true }).selectOption("id");
   await expect(
     page.getByRole("button", { name: "Simpan & jeda" }),
@@ -158,7 +159,9 @@ try {
     fullPage: true,
   });
   results.push("English exam and language control fit mobile screens");
+  await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 1366, height: 768 });
+  await page.getByRole("button", { name: /Navigator/i }).click();
   await page.getByRole("button", { name: "Review all questions" }).click();
   await page.getByRole("button", { name: "Submit exam" }).click();
   await expect(
@@ -192,6 +195,7 @@ try {
     "lang",
     "en",
   );
+  await page.getByRole("button", { name: "Menu sesi" }).click();
   await expect(
     page.getByRole("button", { name: "Simpan & jeda" }),
   ).toBeVisible();

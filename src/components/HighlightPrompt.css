@@ -1,0 +1,30 @@
+.highlight-prompt {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.highlight-prompt mark {
+  background: #ffe681;
+  color: #302400;
+}
+html[data-theme="dark"] .highlight-prompt mark {
+  background: #705516;
+  color: #fff7d6;
+}
+.highlight-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-block: 0.5rem;
+}
+.highlight-tools button {
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.875rem;
+}
+.highlight-tools textarea {
+  flex: 0 0 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font: inherit;
+  resize: vertical;
+}

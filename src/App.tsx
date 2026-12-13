@@ -42,6 +42,7 @@ import {
 } from "./lib/storage";
 import { supabase, authConfigured } from "./lib/supabase";
 import "./App.css";
+import "./reading.css";
 import LanguageSelector from "./components/LanguageSelector";
 const Auth = lazy(() => import("./screens/Auth"));
 const Lobby = lazy(() => import("./screens/Lobby"));
@@ -900,7 +901,7 @@ export default function App() {
               />
             ) : active ? (
               <Exam
-                key={`${session.id}-${session.index}-${phase}`}
+                key={`${session.id}-${phase}`}
                 session={session}
                 storageStatus={syncStatus}
                 onConfidence={(value) =>
@@ -1107,7 +1108,7 @@ export default function App() {
             </span>
           </footer>
         )}
-        {!active && <ReadingSettings />}
+        {!active && <ReadingSettings collapsible />}
       </>
     </LearningProvider>
   );

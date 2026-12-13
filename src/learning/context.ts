@@ -23,13 +23,27 @@ export type LearningData = {
   annotations: Record<string, Annotation>;
   reports: Report[];
   plan: { weeklyGoal: number; focusDomain: string };
-  reading: { size: number; wide: boolean; dark: boolean };
+  reading: {
+    size: number | "auto";
+    theme: "light" | "paper" | "dark";
+    width: "narrow" | "normal" | "wide";
+    spacing: "compact" | "normal" | "relaxed";
+    hideTimer?: boolean;
+    shortcuts?: boolean;
+  };
 };
 export const defaults: LearningData = {
   annotations: {},
   reports: [],
   plan: { weeklyGoal: 3, focusDomain: "" },
-  reading: { size: 16, wide: false, dark: false },
+  reading: {
+    size: "auto",
+    theme: "light",
+    width: "normal",
+    spacing: "normal",
+    hideTimer: false,
+    shortcuts: true,
+  },
 };
 export function readLearning(userId: string): LearningData {
   try {
@@ -37,6 +51,7 @@ export function readLearning(userId: string): LearningData {
       localStorage.getItem(`exam-learning-${userId}`) || "null",
     );
     if (!data || typeof data !== "object") return structuredClone(defaults);
+    const r = data.reading ?? {};
     const annotations = Object.fromEntries(
       Object.entries(data.annotations || {}).filter(([, value]) => {
         const a = value as Annotation;
@@ -66,11 +81,22 @@ export function readLearning(userId: string): LearningData {
         focusDomain: String(data.plan?.focusDomain || ""),
       },
       reading: {
-        size: [16, 18, 20].includes(data.reading?.size)
-          ? data.reading.size
-          : 16,
-        wide: data.reading?.wide === true,
-        dark: data.reading?.dark === true,
+        size: [16, 18, 20].includes(r.size) ? r.size : defaults.reading.size,
+        theme: ["light", "paper", "dark"].includes(r.theme)
+          ? r.theme
+          : r.dark === true
+            ? "dark"
+            : "light",
+        width: ["narrow", "normal", "wide"].includes(r.width)
+          ? r.width
+          : r.wide === true
+            ? "wide"
+            : "normal",
+        spacing: ["compact", "relaxed"].includes(r.spacing)
+          ? r.spacing
+          : "normal",
+        hideTimer: r.hideTimer === true,
+        shortcuts: r.shortcuts !== false,
       },
     };
   } catch {

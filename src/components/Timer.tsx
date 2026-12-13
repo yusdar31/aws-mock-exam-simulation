@@ -3,9 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import { formatTime } from "../lib/exam";
 export default function Timer({
   deadline,
+  concealed,
   onExpire,
 }: {
   deadline: number | null;
+  concealed?: boolean;
   onExpire: () => void;
 }) {
   const { t } = useLanguage();
@@ -36,7 +38,7 @@ export default function Timer({
       <span
         role="timer"
         aria-live="off"
-        className={`timer ${remaining !== null && remaining < 300 ? "warning" : ""}`}
+        className={`timer${concealed ? " sr-only" : ""} ${remaining !== null && remaining < 300 ? "warning" : ""}`}
         aria-label={t("Waktu tersisa {time}", {
           time: remaining === null ? t("Tanpa batas") : formatTime(remaining),
         })}

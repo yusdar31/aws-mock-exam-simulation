@@ -1,0 +1,153 @@
+.session-view .exam-header {
+  display: flex;
+  min-height: 60px;
+  gap: 8px;
+  padding: 8px clamp(8px, 2vw, 28px);
+}
+.session-view .exam-header > div:first-child {
+  margin-right: auto;
+}
+.session-view .exam-header .navigator-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.session-view :is(button, select, summary) {
+  min-height: 44px;
+  min-width: 44px;
+}
+.session-view .session-position,
+.session-view.focus-mode .session-extra,
+.session-view.focus-mode .question-meta > span,
+.session-view .review-choice[hidden],
+.session-view dialog:not([open]) {
+  display: none;
+}
+.session-view.focus-mode .session-position {
+  display: inline;
+}
+.session-view .exam-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(12px, 2vw, 28px);
+  align-content: start;
+}
+.session-view .exam-content {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  min-width: 0;
+}
+.session-view .exam-footer {
+  justify-content: center;
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+}
+.session-view .primary-actions {
+  display: flex;
+  gap: 8px;
+  order: initial;
+  width: min(100%, 52rem);
+  justify-content: space-between;
+}
+.session-view dialog {
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.session-view dialog::backdrop {
+  background: rgb(10 20 34 / 55%);
+}
+.session-view .session-menu[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  border-radius: var(--radius);
+  margin: auto;
+  width: min(26rem, 94vw);
+  max-height: 92dvh;
+}
+.session-view .session-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.session-view .session-row h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.session-view .session-row button {
+  padding-inline: 10px;
+}
+.session-view .navigator[open] {
+  display: block;
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(23rem, 100vw);
+  max-width: 100vw;
+  border-radius: 0;
+}
+.session-view .navigator select {
+  width: 100%;
+}
+.session-view .navigator-grid {
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  max-height: none;
+  overflow: visible;
+  margin-block: 10px;
+}
+.session-view .navigator-grid button {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+}
+.session-view .navigator-grid button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -5px;
+}
+.session-view .session-pin {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .session-view .session-pin {
+    display: block;
+  }
+  .session-view .exam-layout.pinned {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+  .session-view .pinned .navigator[open] {
+    position: sticky;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 200px);
+    border-radius: var(--radius);
+  }
+}
+@media (max-width: 840px) {
+  .session-view .exam-header .session-extra {
+    display: none;
+  }
+  .session-view .exam-header .session-position {
+    display: inline;
+    white-space: nowrap;
+  }
+  .session-view .exam-header {
+    gap: 4px;
+  }
+  .session-view .exam-header .navigator-toggle,
+  .session-view .exam-header .timer {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .session-view .primary-actions button {
+    flex: 1 1 auto;
+    padding: 6px;
+    min-width: 44px;
+  }
+}

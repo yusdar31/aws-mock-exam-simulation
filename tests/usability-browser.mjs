@@ -11,7 +11,7 @@ const server = spawn(
   process.execPath,
   [
     "node_modules/vite/bin/vite.js",
-    "preview",
+    ...(process.env.EXAM_TEST_DEV ? [] : ["preview"]),
     "--host",
     "127.0.0.1",
     "--port",
@@ -219,6 +219,7 @@ try {
     page.getByRole("status").filter({ hasText: "Laporan tersimpan lokal" }),
   ).toBeVisible();
   await scan("exam-light");
+  await page.getByRole("button", { name: "Menu sesi" }).click();
   await page.getByRole("button", { name: "Simpan & jeda" }).click();
   await page
     .getByRole("link", { name: "Rencana & catatan", exact: true })
@@ -354,6 +355,23 @@ try {
   await page
     .getByRole("button", { name: "Periksa jawaban & pembahasan", exact: true })
     .click();
+  const choices = page.locator(".rationale .review-choice");
+  const visible = new Set([...q1WrongIds, ...q1.correctAnswers]);
+  await expect(choices).toHaveCount(q1.options.length);
+  for (const [i, option] of q1.options.entries()) {
+    await expect(choices.nth(i)).toBeVisible({ visible: visible.has(option.id) });
+  }
+  if (visible.size < q1.options.length) {
+    const toggle = page.locator(".rationale button[aria-expanded]");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(choices.filter({ visible: true })).toHaveCount(q1.options.length);
+    await toggle.click();
+    await expect(choices.filter({ visible: true })).toHaveCount(visible.size);
+  }
+  await page.getByRole("button", { name: /Navigator/ }).click();
+  await expect(page.locator(".navigator:modal")).toBeVisible();
   const navFirst = page.locator(".navigator-grid button").first();
   await expect(navFirst).toHaveClass(/\bincorrect\b/);
   await expect(navFirst).not.toHaveClass(/\banswered\b/);
@@ -390,6 +408,8 @@ try {
   await page.evaluate(() => {
     document.documentElement.dataset.theme = "dark";
   });
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".navigator")).toBeHidden();
   await page.getByRole("button", { name: "Berikutnya", exact: true }).click();
   await expect(navFirst).toHaveClass(/\bincorrect\b/);
   await expect(navFirst).not.toHaveClass(/\banswered\b/);
@@ -401,6 +421,10 @@ try {
   await page
     .getByRole("button", { name: "Periksa jawaban & pembahasan", exact: true })
     .click();
+  await expect(choices.filter({ visible: true })).toHaveCount(q2.correctAnswers.length);
+  await page.getByRole("button", { name: /Navigator/ }).click();
+  await expect(navFirst).toBeVisible();
+  await expect(navFirst).toHaveClass(/\bincorrect\b/);
   const navSecond = page.locator(".navigator-grid button").nth(1);
   await expect(navSecond).toHaveClass(/\banswered\b/);
   await expect(navSecond).toHaveClass(/\bcorrect\b/);

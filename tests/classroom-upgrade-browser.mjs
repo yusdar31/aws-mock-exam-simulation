@@ -25,7 +25,7 @@ const server = remote
       process.execPath,
       [
         "node_modules/vite/bin/vite.js",
-        "preview",
+        ...(process.env.EXAM_TEST_DEV ? [] : ["preview"]),
         "--host",
         "127.0.0.1",
         "--port",
@@ -544,6 +544,7 @@ try {
   await expect(bob.p.locator('.question-tools [role="status"]')).toContainText(
     "Laporan diterima",
   );
+  await bob.p.getByRole("button", { name: "Menu sesi" }).click();
   await bob.p
     .getByRole("button", { name: "Simpan & jeda", exact: true })
     .click();

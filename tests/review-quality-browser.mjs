@@ -12,7 +12,7 @@ const server = process.env.EXAM_TEST_URL ? null : spawn(
   process.execPath,
   [
     "node_modules/vite/bin/vite.js",
-    "preview",
+    ...(process.env.EXAM_TEST_DEV ? [] : ["preview"]),
     "--host",
     "127.0.0.1",
     "--port",
@@ -206,6 +206,7 @@ try {
     .poll(async () => (await snapshot(p))?.questions?.length)
     .toBe(10);
   const first = (await snapshot(p)).questions.map((q) => q.id);
+  await p.getByRole("button", { name: "Menu sesi" }).click();
   await p.getByRole("button", { name: "Simpan & jeda", exact: true }).click();
   await p.getByRole("link", { name: "Rencana & catatan", exact: true }).click();
   await p
@@ -218,6 +219,7 @@ try {
   const second = (await snapshot(p)).questions.map((q) => q.id);
   metrics.focusOverlap = first.filter((id) => second.includes(id)).length;
   expect(metrics.focusOverlap).toBe(0);
+  await p.getByRole("button", { name: "Menu sesi" }).click();
   await p.getByRole("button", { name: "Simpan & jeda", exact: true }).click();
   await p.getByRole("link", { name: "Rencana & catatan", exact: true }).click();
   await p

@@ -37,14 +37,14 @@ export function LearningProvider({
   useEffect(() => {
     document.documentElement.style.setProperty(
       "--reading-size",
-      `${data.reading.size}px`,
+      data.reading.size === "auto" ? null : `${data.reading.size}px`,
     );
-    document.documentElement.dataset.theme = data.reading.dark
-      ? "dark"
-      : "light";
-    document.documentElement.dataset.reading = data.reading.wide
-      ? "wide"
-      : "normal";
+    const { theme, width, spacing } = data.reading;
+    Object.assign(document.documentElement.dataset, {
+      theme,
+      reading: width,
+      spacing,
+    });
   }, [data.reading]);
   return (
     <LearningContext.Provider value={{ data, update, error }}>

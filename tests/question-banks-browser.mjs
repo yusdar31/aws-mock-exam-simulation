@@ -15,7 +15,7 @@ const server = remote
       process.execPath,
       [
         "node_modules/vite/bin/vite.js",
-        "preview",
+        ...(process.env.EXAM_TEST_DEV ? [] : ["preview"]),
         "--host",
         "127.0.0.1",
         "--port",
@@ -215,6 +215,7 @@ try {
     .getByRole("button", { name: "Mulai latihan", exact: true })
     .click();
   await expect(page.locator(".question-panel")).toBeVisible();
+  await page.getByRole("button", { name: "Menu sesi" }).click();
   await page
     .getByRole("button", { name: "Simpan & jeda", exact: true })
     .click();

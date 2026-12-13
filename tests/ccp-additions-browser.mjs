@@ -13,7 +13,7 @@ const server = remote
       process.execPath,
       [
         "node_modules/vite/bin/vite.js",
-        "preview",
+        ...(process.env.EXAM_TEST_DEV ? [] : ["preview"]),
         "--host",
         "127.0.0.1",
         "--port",
@@ -138,6 +138,7 @@ try {
         q.id.startsWith(`ccp-scenario-${lang}-20261102-`),
       ),
     );
+    await page.getByRole("button", { name: "Menu sesi" }).click();
     await page
       .getByRole("button", { name: "Simpan & keluar", exact: true })
       .click();

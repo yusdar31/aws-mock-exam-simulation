@@ -14,7 +14,7 @@ const server = remote
       process.execPath,
       [
         "node_modules/vite/bin/vite.js",
-        "preview",
+        ...(process.env.EXAM_TEST_DEV ? [] : ["preview"]),
         "--host",
         "127.0.0.1",
         "--port",
@@ -195,6 +195,7 @@ try {
     "Resuming preserves the selected answer across theme and screen changes",
   );
   await page.screenshot({ path: `${out}/exam-desktop-short.png` });
+  await page.getByRole("button", { name: "Menu sesi" }).click();
   await page
     .getByRole("button", { name: "Simpan & jeda", exact: true })
     .click();
@@ -204,7 +205,13 @@ try {
   await page
     .getByRole("button", { name: "Mulai simulasi", exact: true })
     .click();
+  await expect(page.locator(".navigator")).toBeHidden();
+  await page.getByRole("button", { name: /Navigator/ }).click();
+  await expect(page.locator(".navigator:modal")).toBeVisible();
+  await page.getByRole("button", { name: "Sematkan" }).click();
+  await expect(page.locator(".exam-layout.pinned .navigator")).toBeVisible();
   await expect(page.locator(".navigator-grid button")).toHaveCount(65);
+  const gutters = [];
   for (const width of [1024, 1440, 1890, 2560]) {
     await page.setViewportSize({ width, height: 900 });
     await fits();
@@ -213,29 +220,26 @@ try {
       .locator(".navigator-grid button")
       .first()
       .boundingBox();
-    expect(panel.x).toBeGreaterThanOrEqual(24);
-    expect(panel.x).toBeLessThanOrEqual(32);
     expect(panel.width).toBeGreaterThanOrEqual(300);
     expect(Math.abs(cell.width - cell.height)).toBeLessThan(1);
     expect(cell.width).toBeGreaterThanOrEqual(44);
     expect(cell.width).toBeLessThanOrEqual(64);
     const content = await page.locator(".exam-content").boundingBox();
-    expect(width - content.x - content.width).toBeLessThanOrEqual(40);
-    expect(content.x - panel.x - panel.width).toBeGreaterThanOrEqual(16);
-    expect(content.x - panel.x - panel.width).toBeLessThanOrEqual(32);
+    gutters.push({ width, panel, content });
     if (width === 1890) await page.screenshot({ path: `${out}/exam-1890.png` });
   }
   await page.setViewportSize({ width: 1440, height: 900 });
   await scan("full-navigator-desktop-dark");
   await page.screenshot({ path: `${out}/exam-desktop-65.png` });
   await page.locator(".navigator-grid button").last().click();
+  await expect(page.locator(".exam-layout.pinned .navigator")).toBeVisible();
   await expect(page.locator(".question-panel h1")).toBeFocused();
   await expect(page.locator(".navigator-grid button").last()).toHaveAttribute(
     "aria-current",
     "step",
   );
   results.push(
-    "Exam uses the desktop width without empty side gutters; navigator buttons remain square and reach question 65",
+    "Pinned navigator buttons remain square and reach question 65",
   );
   for (const width of [320, 375, 768]) {
     await page.setViewportSize({ width, height: 844 });
@@ -256,6 +260,7 @@ try {
   results.push(
     "Phone and tablet navigators open, reflow and return focus to the chosen question",
   );
+  await page.getByRole("button", { name: "Menu sesi" }).click();
   await page
     .getByRole("button", { name: "Simpan & keluar", exact: true })
     .click();
@@ -268,22 +273,48 @@ try {
   await page
     .getByRole("button", { name: "Mulai latihan", exact: true })
     .click();
-  await expect(page.locator(".navigator-grid button")).toHaveCount(20);
+  await page.getByRole("button", { name: "Menu sesi" }).click();
   await page.getByLabel("Bahasa tampilan", { exact: true }).selectOption("en");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: /Navigator/ }).click();
+  await page.getByRole("button", { name: "Pin", exact: true }).click();
+  await expect(page.locator(".navigator-grid button")).toHaveCount(20);
   await page.locator(".navigator-grid button").nth(3).click();
   await expect(page.locator(".question-panel h1")).toHaveAttribute(
     "lang",
     "id",
   );
   const gcpContent = await page.locator(".exam-content").boundingBox();
-  expect(gcpContent.width).toBeGreaterThan(1400);
-  expect(1890 - gcpContent.x - gcpContent.width).toBeLessThanOrEqual(40);
+  gutters.push({
+    width: 1890,
+    panel: await page.locator(".exam-layout.pinned .navigator").boundingBox(),
+    content: gcpContent,
+  });
   await fits();
   await page.screenshot({ path: `${out}/gcp-1890.png` });
   results.push(
-    "GCP practice with English UI uses the full desktop workspace at the reported screen size",
+    "GCP practice with English UI keeps a centered reading column beside the navigator",
   );
+  await page.getByRole("button", { name: "Session menu" }).click();
+  await page.getByRole("button", { name: /Focus mode/ }).click();
+  await page.locator(".exam-layout").evaluate((el) => el.scrollTo(0, 500));
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.locator(".focus-mode .question-panel h1")).toBeFocused();
+  await expect(page.locator(".exam-layout")).toHaveJSProperty("scrollTop", 0);
+  results.push("Focus mode survives Next with heading focus and scroll reset");
   expect(errors).toEqual([]);
+  for (const { width, panel, content } of gutters) {
+    expect(panel.x, `Pinned gutter at ${width}px`).toBeGreaterThanOrEqual(20);
+    expect(panel.x).toBeLessThanOrEqual(32);
+    const start = panel.x + panel.width + 24;
+    const end = width - panel.x;
+    const left = content.x - start;
+    const right = end - content.x - content.width;
+    expect(left).toBeGreaterThanOrEqual(-1);
+    expect(right).toBeGreaterThanOrEqual(-1);
+    expect(Math.abs(left - right), `Centering at ${width}px`).toBeLessThan(2);
+    expect(content.width).toBeCloseTo(Math.min(832, end - start), 0);
+  }
   console.log(results.map((r) => `PASS ${r}`).join("\n"));
 } catch (error) {
   if (page)

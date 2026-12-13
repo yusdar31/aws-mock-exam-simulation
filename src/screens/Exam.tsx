@@ -7,6 +7,10 @@ import QuestionReview from "../components/QuestionReview";
 import LanguageSelector from "../components/LanguageSelector";
 import QuestionTools from "../components/QuestionTools";
 import { CERTIFICATIONS } from "../lib/catalog";
+import ReadingSettings from "../components/ReadingSettings";
+import { HighlightPrompt } from "../components/HighlightPrompt";
+import { useLearning } from "../learning/context";
+import "./exam-session.css";
 export default function Exam({
   session,
   reviewing,
@@ -36,8 +40,23 @@ export default function Exam({
   storageStatus: string;
   onConfidence: (value: "sure" | "unsure") => void;
 }) {
-  const { t } = useLanguage();
-  const [open, setOpen] = useState(false);
+  const { t, language } = useLanguage();
+  const en = language === "en";
+  const { data } = useLearning();
+  const shortcuts = data.reading?.shortcuts !== false;
+  const [focused, setFocused] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const [filter, setFilter] = useState("all");
+  const [cursor, setCursor] = useState(session.index);
+  const [undo, setUndo] = useState<{
+    options: string[];
+    feedback: boolean;
+  } | null>(null);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const menu = useRef<HTMLDialogElement>(null);
+  const result = useRef<HTMLParagraphElement>(null);
+  const choices = useRef<HTMLFieldSetElement>(null);
+  const pendingFocus = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const q = session.questions[session.index],
     selected = q ? session.answers[q.id] || [] : [],
@@ -58,9 +77,120 @@ export default function Exam({
       isRight: isChecked && !isWrong,
     };
   }
+  function focusQuestion() {
+    heading.current?.focus({ preventScroll: true });
+    heading.current?.closest(".exam-layout")?.scrollTo(0, 0);
+  }
   useEffect(() => {
-    if (!open) heading.current?.focus();
-  }, [session.index, reviewing, open]);
+    pendingFocus.current = false;
+    focusQuestion();
+  }, [session.index, reviewing]);
+  useEffect(() => {
+    if (!pendingFocus.current) return;
+    pendingFocus.current = false;
+    const target = feedback
+      ? result.current
+      : choices.current?.querySelector<HTMLInputElement>(
+          "input:checked, input:enabled",
+        );
+    target?.focus();
+    target?.scrollIntoView({ block: "center" });
+  }, [feedback]);
+  useEffect(() => {
+    const desktop = matchMedia("(min-width: 1024px)");
+    function resize() {
+      if (!desktop.matches && pinned) {
+        drawer.current?.close();
+        setPinned(false);
+      }
+    }
+    desktop.addEventListener("change", resize);
+    return () => desktop.removeEventListener("change", resize);
+  }, [pinned]);
+  function toggleNavigator() {
+    const panel = drawer.current!;
+    if (panel.open) {
+      panel.close();
+      setPinned(false);
+    } else {
+      setCursor(session.index);
+      panel.showModal();
+    }
+  }
+  function check(value: boolean) {
+    pendingFocus.current = true;
+    onCheck(value);
+  }
+  function navigate(index: number) {
+    if (!pinned) drawer.current?.close();
+    setUndo(null);
+    setCursor(index);
+    if (index === session.index && !reviewing) focusQuestion();
+    onNavigate(index);
+    onReview(false);
+  }
+  function answer(id: string) {
+    setUndo(null);
+    onAnswer(id);
+  }
+  useEffect(() => {
+    if (!shortcuts || busy || !q) return;
+    function keydown(e: KeyboardEvent) {
+      if (
+        e.defaultPrevented ||
+        e.repeat ||
+        e.isComposing ||
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        document.querySelector(":modal")
+      )
+        return;
+      const el = e.target;
+      if (
+        !(el instanceof HTMLElement) ||
+        el.isContentEditable ||
+        el.closest(
+          "textarea,select,[role=textbox],input:not([type=radio]):not([type=checkbox])",
+        )
+      )
+        return;
+      const key = e.key.toLowerCase();
+      if (key === "escape") {
+        if (pinned) toggleNavigator();
+        else if (focused) setFocused(false);
+        else if (reviewing) onReview(false);
+        else return;
+      } else if (el.closest("dialog")) return;
+      else if (key === "n") toggleNavigator();
+      else if (reviewing) return;
+      else if (key === "f") onFlag();
+      else if (/^[1-9]$/.test(key) && !feedback) {
+        const input =
+          choices.current?.querySelectorAll("input")[Number(key) - 1];
+        if (!input || input.disabled) return;
+        answer(input.value);
+      } else if (
+        key === "enter" &&
+        !el.closest("button,a,summary") &&
+        session.config.mode === "practice" &&
+        !feedback &&
+        answered(q, session.answers)
+      )
+        check(true);
+      else if (
+        (key === "arrowleft" || key === "arrowright") &&
+        !el.closest("input")
+      ) {
+        const index = session.index + (key === "arrowleft" ? -1 : 1);
+        if (session.questions[index]) navigate(index);
+      } else return;
+      e.preventDefault();
+    }
+    window.addEventListener("keydown", keydown);
+    return () => window.removeEventListener("keydown", keydown);
+  });
   const count = session.questions.filter((q) =>
     answered(q, session.answers),
   ).length;
@@ -76,17 +206,32 @@ export default function Exam({
         <button onClick={onPause}>{t("Kembali")}</button>
       </main>
     );
-  const navigate = (index: number) => {
-    onNavigate(index);
-    onReview(false);
-    setOpen(false);
-  };
+  const visible = session.questions
+    .map((question, index) => ({
+      question,
+      index,
+      ...questionStatus(question),
+    }))
+    .filter(
+      ({ question, done, isWrong }) =>
+        filter === "all" ||
+        (filter === "incomplete" && !done) ||
+        (filter === "flagged" && session.flags.includes(question.id)) ||
+        (filter === "wrong" && isWrong),
+    );
+  const active = visible.some((item) => item.index === cursor)
+    ? cursor
+    : visible[0]?.index;
+  const menuTitle = en ? "Session menu" : "Menu sesi";
+  const close = en ? "Close" : "Tutup";
   return (
-    <main className="exam-shell">
+    <main className={`exam-shell session-view${focused ? " focus-mode" : ""}`}>
       <header className="exam-header">
         <div>
-          <strong>{CERTIFICATIONS[session.config.examType].code}</strong>
-          <small>
+          <strong className="session-extra">
+            {CERTIFICATIONS[session.config.examType].code}
+          </strong>
+          <small className="session-extra">
             {reviewing
               ? t("Review sebelum submit")
               : t("Soal {index} dari {total}", {
@@ -94,7 +239,10 @@ export default function Exam({
                   total: session.questions.length,
                 })}
           </small>
-          <small className="save-state" role="status">
+          <small className="session-position">
+            {session.index + 1}/{session.questions.length}
+          </small>
+          <small className="save-state session-extra" role="status">
             <span title={t(storageStatus)}>
               {t(
                 storageStatus.includes("Menyimpan")
@@ -107,25 +255,104 @@ export default function Exam({
           </small>
         </div>
         <div className="exam-tools">
-          <Timer deadline={session.deadline} onExpire={onFinish} />
-          <LanguageSelector />
+          <Timer
+            concealed={focused || data.reading?.hideTimer}
+            deadline={session.deadline}
+            onExpire={onFinish}
+          />
         </div>
         <button
           className="navigator-toggle"
-          aria-expanded={open}
+          aria-haspopup={pinned ? undefined : "dialog"}
           aria-controls="question-navigator"
-          onClick={() => setOpen(!open)}
+          onClick={toggleNavigator}
         >
           {" "}
-          {t("Navigator")} {count}/{session.questions.length}
+          {t("Navigator")}
+        </button>
+        <button
+          className="navigator-toggle"
+          aria-label={menuTitle}
+          aria-haspopup="dialog"
+          onClick={() => menu.current?.showModal()}
+        >
+          Menu
         </button>
       </header>
-      <div className="exam-layout">
-        <aside
-          id="question-navigator"
-          className={`navigator ${open ? "open" : ""}`}
+      <dialog ref={menu} className="session-menu" aria-label={menuTitle}>
+        <div className="session-row">
+          <h2>{menuTitle}</h2>
+          <button onClick={() => menu.current?.close()}>{close}</button>
+        </div>
+        <p>{t(storageStatus)}</p>
+        <button
+          disabled={busy}
+          onClick={() => {
+            menu.current?.close();
+            onPause();
+          }}
         >
-          <h2>{t("Navigator soal")}</h2>
+          {session.config.mode === "simulation"
+            ? t("Simpan & keluar")
+            : t("Simpan & jeda")}
+        </button>
+        {!reviewing && (
+          <button
+            disabled={busy || !selected.length}
+            onClick={() => {
+              setUndo({ options: selected, feedback });
+              menu.current?.close();
+              onClear();
+            }}
+          >
+            {t("Hapus jawaban")}
+          </button>
+        )}
+        <button
+          aria-pressed={focused}
+          onClick={() => {
+            if (pinned) toggleNavigator();
+            setFocused(!focused);
+            menu.current?.close();
+          }}
+        >
+          {en ? "Focus mode" : "Mode fokus"} ·{" "}
+          {focused ? (en ? "On" : "Aktif") : en ? "Off" : "Nonaktif"}
+        </button>
+        <LanguageSelector />
+        <ReadingSettings />
+        {shortcuts && (
+          <p>
+            {en
+              ? "1–9 Choose · F Flag · N Navigator · ←/→ Navigate · Enter Check (Practice) · Esc Close"
+              : "1–9 Pilih · F Tandai · N Navigator · ←/→ Pindah · Enter Periksa (Latihan) · Esc Tutup"}
+          </p>
+        )}
+      </dialog>
+      <div className={`exam-layout${pinned ? " pinned" : ""}`}>
+        <dialog
+          ref={drawer}
+          aria-label={t("Navigator soal")}
+          id="question-navigator"
+          className="navigator"
+        >
+          <div className="session-row">
+            <h2>{t("Navigator soal")}</h2>
+            {!pinned && (
+              <button
+                className="session-pin"
+                onClick={() => {
+                  drawer.current?.close();
+                  setPinned(true);
+                  drawer.current?.show();
+                  heading.current?.focus();
+                }}
+              >
+                {en ? "Pin" : "Sematkan"}
+              </button>
+            )}
+            <button onClick={toggleNavigator}>{close}</button>
+          </div>
           <p>
             {t("{count} lengkap · {flagged} ditandai", {
               count,
@@ -138,10 +365,48 @@ export default function Exam({
             max={session.questions.length}
             aria-label={t("Progres jawaban")}
           />
-          <div className="navigator-grid">
-            {session.questions.map((question, index) => {
-              const { done, isWrong, isRight } = questionStatus(question),
-                flag = session.flags.includes(question.id),
+          <select
+            aria-label={en ? "Filter questions" : "Filter soal"}
+            value={filter}
+            onChange={(e) => {
+              setFilter(e.target.value);
+              setCursor(session.index);
+            }}
+          >
+            <option value="all">{en ? "All" : "Semua"}</option>
+            <option value="incomplete">
+              {en ? "Unanswered" : "Belum dijawab"}
+            </option>
+            <option value="flagged">{en ? "Flagged" : "Ditandai"}</option>
+            {session.config.mode === "practice" && (
+              <option value="wrong">{t("Salah")}</option>
+            )}
+          </select>
+          <p role="status">
+            {visible.length} {en ? "questions shown" : "soal ditampilkan"}
+          </p>
+          <div
+            className="navigator-grid"
+            onKeyDown={(e) => {
+              const grid = e.currentTarget;
+              const columns =
+                getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+              const delta: Record<string, number> = {
+                ArrowLeft: -1,
+                ArrowRight: 1,
+                ArrowUp: -columns,
+                ArrowDown: columns,
+              };
+              if (!(e.key in delta)) return;
+              e.preventDefault();
+              const buttons = Array.from(grid.querySelectorAll("button"));
+              const next =
+                buttons.indexOf(e.target as HTMLButtonElement) + delta[e.key];
+              buttons[next]?.focus();
+            }}
+          >
+            {visible.map(({ question, index, done, isWrong, isRight }) => {
+              const flag = session.flags.includes(question.id),
                 stateClass = isWrong
                   ? "incorrect"
                   : done
@@ -157,6 +422,8 @@ export default function Exam({
               return (
                 <button
                   key={question.id}
+                  tabIndex={active === index ? 0 : -1}
+                  onFocus={() => setCursor(index)}
                   aria-current={index === session.index ? "step" : undefined}
                   aria-label={t("Soal {index}, {status}{flag}", {
                     index: index + 1,
@@ -179,13 +446,16 @@ export default function Exam({
           </small>
           <button
             className="secondary full-width"
-            onClick={() => onReview(true)}
+            onClick={() => {
+              if (!pinned) drawer.current?.close();
+              onReview(true);
+            }}
           >
             {" "}
             {t("Review semua soal")}{" "}
           </button>
-        </aside>
-        <section className="exam-content">
+        </dialog>
+        <section className="exam-content" key={q.id}>
           {reviewing ? (
             <>
               <h1 ref={heading} tabIndex={-1}>
@@ -233,13 +503,6 @@ export default function Exam({
             <>
               <div className="question-meta">
                 <span>{t(q.domain)}</span>
-                <span>
-                  {q.type === "multiple"
-                    ? t("Pilih {count} jawaban", {
-                        count: q.correctAnswers.length,
-                      })
-                    : t("Pilih satu jawaban")}
-                </span>
                 <button
                   className="text-button"
                   aria-pressed={session.flags.includes(q.id)}
@@ -255,9 +518,12 @@ export default function Exam({
                   {t("SOAL")} {session.index + 1}
                 </span>
                 <h1 ref={heading} tabIndex={-1} lang={q.lang}>
-                  {q.prompt}
+                  <HighlightPrompt
+                    text={q.prompt}
+                    questionId={`${session.id}:${q.id}`}
+                  />
                 </h1>
-                <fieldset disabled={busy || feedback}>
+                <fieldset ref={choices} disabled={busy || feedback}>
                   <legend>
                     {q.correctAnswers.length === 1
                       ? t("Pilih satu jawaban.")
@@ -275,7 +541,8 @@ export default function Exam({
                           type={q.type === "single" ? "radio" : "checkbox"}
                           name={q.id}
                           checked={selected.includes(option.id)}
-                          onChange={() => onAnswer(option.id)}
+                          value={option.id}
+                          onChange={() => answer(option.id)}
                           disabled={
                             !selected.includes(option.id) &&
                             q.type === "multiple" &&
@@ -308,7 +575,7 @@ export default function Exam({
                       <button
                         className="secondary"
                         disabled={!answered(q, session.answers)}
-                        onClick={() => onCheck(true)}
+                        onClick={() => check(true)}
                       >
                         {" "}
                         {t("Periksa jawaban & pembahasan")}{" "}
@@ -316,6 +583,8 @@ export default function Exam({
                     ) : (
                       <>
                         <p
+                          ref={result}
+                          tabIndex={-1}
                           role="status"
                           className={
                             matches(selected, q.correctAnswers)
@@ -327,10 +596,15 @@ export default function Exam({
                             ? t("Jawaban Anda benar.")
                             : t("Jawaban Anda belum tepat.")}
                         </p>
-                        <QuestionReview question={q} selected={selected} />
+                        <QuestionReview
+                          key={q.id}
+                          progressive
+                          question={q}
+                          selected={selected}
+                        />
                         <button
                           className="text-button"
-                          onClick={() => onCheck(false)}
+                          onClick={() => check(false)}
                         >
                           {" "}
                           {t("Ubah jawaban")}{" "}
@@ -348,18 +622,20 @@ export default function Exam({
         </section>
       </div>
       <footer className="exam-footer">
-        <div className="secondary-actions">
-          <button onClick={onClear}>
-            {" "}
-            {t("Hapus jawaban")}{" "}
-          </button>
-          <button onClick={onPause}>
-            {session.config.mode === "simulation"
-              ? t("Simpan & keluar")
-              : t("Simpan & jeda")}
-          </button>
-        </div>
         <div className="primary-actions">
+          {!reviewing && undo && !selected.length && (
+            <button
+              disabled={busy}
+              onClick={() => {
+                undo.options.forEach(onAnswer);
+                if (undo.feedback) check(true);
+                else heading.current?.focus();
+                setUndo(null);
+              }}
+            >
+              {en ? "Undo" : "Urungkan"}
+            </button>
+          )}
           {reviewing ? (
             <>
               <button onClick={() => onReview(false)}>

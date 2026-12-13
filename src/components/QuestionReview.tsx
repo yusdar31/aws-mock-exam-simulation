@@ -7,11 +7,17 @@ import { CERTIFICATIONS } from "../lib/catalog";
 export default function QuestionReview({
   question,
   selected,
+  progressive = false,
 }: {
   question: Question;
   selected: string[];
+  progressive?: boolean;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const [expanded, setExpanded] = useState(false);
+  const extra = question.options.filter(
+    ({ id }) => !selected.includes(id) && !question.correctAnswers.includes(id),
+  );
   const [translation, setTranslation] = useState(""),
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState("");
@@ -65,6 +71,17 @@ export default function QuestionReview({
           </button>
         ))}
       {notice && <p role="status">{t(notice)}</p>}
+      {progressive && extra.length > 0 && (
+        <button aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {language === "en"
+            ? expanded
+              ? "Hide other options"
+              : "Explain other options"
+            : expanded
+              ? "Sembunyikan opsi lain"
+              : "Bahas opsi lain"}
+        </button>
+      )}
       <ul className="review-options" role="list">
         {question.options.map((option) => {
           const correct = question.correctAnswers.includes(option.id);
@@ -72,6 +89,7 @@ export default function QuestionReview({
           const reason = question.optionExplanations?.[option.id]?.trim();
           return (
             <li
+              hidden={progressive && !expanded && !correct && !chosen}
               key={option.id}
               className={`review-choice${correct ? " is-correct" : ""}`}
             >

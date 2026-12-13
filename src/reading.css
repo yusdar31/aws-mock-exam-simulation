@@ -1,0 +1,132 @@
+html[data-theme="paper"] {
+  --canvas: #f3eddf;
+  --surface: #fff9eb;
+  --surface-soft: #f5eedc;
+  --ink: #332c22;
+  --muted: #645743;
+  --border: #cfc3a9;
+  --selected-bg: #ede1c6;
+  --selected-border: #715323;
+}
+html[data-theme="paper"] :is(.panel, .reading-settings, select) {
+  color: var(--ink);
+  background: var(--surface);
+}
+div.reading-settings {
+  margin: 0;
+  padding: 8px 0 0;
+}
+.session-view dialog.session-menu[open] {
+  width: min(34rem, 96vw);
+  gap: 8px;
+  padding: 12px;
+}
+.session-menu > p {
+  margin: 0;
+  font-size: 14px;
+}
+.session-menu .reading-settings > .reading-controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.session-menu .reading-controls button {
+  grid-column: 1 / -1;
+}
+.session-menu .reading-controls :is(legend, label) {
+  margin: 0;
+  gap: 6px;
+}
+.session-menu .reading-controls select {
+  width: 100%;
+  padding-inline: 6px;
+  font-size: 16px;
+}
+@media (min-width: 360px) and (max-width: 840px) {
+  .session-view .exam-footer .primary-actions button,
+  .session-view header.exam-header .timer {
+    font-size: 14px;
+  }
+}
+.reading-settings > .reading-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  gap: 12px 20px;
+}
+.reading-controls :is(label, fieldset, select) {
+  min-width: 0;
+  margin: 0;
+}
+.reading-controls .check-label,
+.reading-settings summary {
+  cursor: pointer;
+  min-height: 44px;
+}
+@media (max-width: 900px) {
+  body:has(details.reading-settings[open]) .mobile-launch {
+    position: static;
+  }
+  body:has(.mobile-launch) details.reading-settings {
+    padding-bottom: calc(180px + env(safe-area-inset-bottom));
+  }
+}
+html[data-reading="narrow"] {
+  --measure: 56ch;
+}
+html[data-reading="wide"] {
+  --measure: none;
+}
+html[data-spacing="compact"] {
+  --leading: 1.45;
+  --answer-gap: 8px;
+}
+html[data-spacing="relaxed"] {
+  --leading: 1.85;
+  --answer-gap: 18px;
+}
+.panel.question-panel {
+  --prompt: var(--reading-size, 18px);
+  --answer: var(--reading-size, 17px);
+  font-family: "Source Sans 3", Geist, Inter, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.question-panel :is(h1, .choice-list, .practice-feedback) {
+  max-width: var(--measure, 72ch);
+  font-size: var(--answer);
+  line-height: var(--leading, 1.65);
+}
+.panel.question-panel h1 {
+  font-size: var(--prompt);
+  letter-spacing: normal;
+}
+.question-panel .choice-list {
+  gap: var(--answer-gap, 12px);
+}
+.question-panel :is(.choice, .rationale, .rationale li, .practice-feedback p) {
+  font-size: var(--answer);
+  line-height: var(--leading, 1.65);
+}
+.question-panel .rationale {
+  max-width: 100%;
+  color: var(--ink);
+}
+.question-panel .rationale p {
+  color: var(--ink);
+}
+@media (max-width: 600px) {
+  .panel.question-panel {
+    --prompt: var(--reading-size, 17px);
+    --answer: var(--reading-size, 16px);
+    padding-inline: 12px;
+  }
+  .question-panel .choice {
+    padding: 12px 9px;
+    gap: 7px;
+  }
+  .question-panel .rationale {
+    padding: 12px;
+  }
+}

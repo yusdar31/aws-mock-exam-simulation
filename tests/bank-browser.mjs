@@ -8,7 +8,7 @@ const preview = spawn(
   process.execPath,
   [
     "node_modules/vite/bin/vite.js",
-    "preview",
+    ...(process.env.EXAM_TEST_DEV ? [] : ["preview"]),
     "--host",
     "127.0.0.1",
     "--port",
@@ -74,6 +74,7 @@ try {
   await expect(
     page.getByRole("heading", { name: "Soal terbaru dari bank pusat" }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Menu sesi" }).click();
   await page.getByRole("button", { name: "Simpan & jeda" }).click();
   offline = true;
   await page.reload();
