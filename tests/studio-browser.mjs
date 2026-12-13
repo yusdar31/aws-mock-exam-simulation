@@ -206,6 +206,12 @@ try {
     .getByRole("button", { name: "Mulai simulasi", exact: true })
     .click();
   await expect(page.locator(".navigator")).toBeHidden();
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const prompt = await page.locator(".question-panel h1").boundingBox();
+  expect(prompt.width).toBeGreaterThanOrEqual(1100);
+  expect(prompt.width).toBeLessThanOrEqual(1200);
+  const choices = await page.locator(".choice-list").boundingBox();
+  expect(choices.width).toBeCloseTo(prompt.width, 0);
   await page.getByRole("button", { name: /Navigator/ }).click();
   await expect(page.locator(".navigator:modal")).toBeVisible();
   await page.getByRole("button", { name: "Sematkan" }).click();
@@ -225,6 +231,9 @@ try {
     expect(cell.width).toBeGreaterThanOrEqual(44);
     expect(cell.width).toBeLessThanOrEqual(64);
     const content = await page.locator(".exam-content").boundingBox();
+    const actions = await page.locator(".primary-actions").boundingBox();
+    expect(actions.x).toBeCloseTo(content.x, 0);
+    expect(actions.width).toBeCloseTo(content.width, 0);
     gutters.push({ width, panel, content });
     if (width === 1890) await page.screenshot({ path: `${out}/exam-1890.png` });
   }
@@ -313,7 +322,7 @@ try {
     expect(left).toBeGreaterThanOrEqual(-1);
     expect(right).toBeGreaterThanOrEqual(-1);
     expect(Math.abs(left - right), `Centering at ${width}px`).toBeLessThan(2);
-    expect(content.width).toBeCloseTo(Math.min(832, end - start), 0);
+    expect(content.width).toBeCloseTo(Math.min(1200, end - start), 0);
   }
   console.log(results.map((r) => `PASS ${r}`).join("\n"));
 } catch (error) {

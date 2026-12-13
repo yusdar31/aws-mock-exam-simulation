@@ -1,8 +1,13 @@
+.session-view {
+  --session-gutter: clamp(12px, 2vw, 28px);
+  --nav-width: 340px;
+  --nav-gap: 24px;
+}
 .session-view .exam-header {
   display: flex;
-  min-height: 60px;
+  min-height: 52px;
   gap: 8px;
-  padding: 8px clamp(8px, 2vw, 28px);
+  padding: 4px clamp(8px, 2vw, 28px);
 }
 .session-view .exam-header > div:first-child {
   margin-right: auto;
@@ -29,24 +34,25 @@
 .session-view .exam-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  padding: clamp(12px, 2vw, 28px);
+  padding: 12px var(--session-gutter);
+  column-gap: var(--nav-gap);
   align-content: start;
 }
 .session-view .exam-content {
   width: 100%;
-  max-width: 52rem;
+  max-width: var(--session-width, 75rem);
   margin-inline: auto;
   min-width: 0;
 }
 .session-view .exam-footer {
   justify-content: center;
-  padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+  padding: 6px var(--session-gutter) max(6px, env(safe-area-inset-bottom));
 }
 .session-view .primary-actions {
   display: flex;
   gap: 8px;
   order: initial;
-  width: min(100%, 52rem);
+  width: min(100%, var(--session-width, 75rem));
   justify-content: space-between;
 }
 .session-view dialog {
@@ -119,7 +125,10 @@
     display: block;
   }
   .session-view .exam-layout.pinned {
-    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  }
+  .session-view .exam-layout.pinned ~ .exam-footer {
+    padding-left: calc(var(--session-gutter) + var(--nav-width) + var(--nav-gap));
   }
   .session-view .pinned .navigator[open] {
     position: sticky;

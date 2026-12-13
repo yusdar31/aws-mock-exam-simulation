@@ -74,10 +74,11 @@ div.reading-settings {
   }
 }
 html[data-reading="narrow"] {
+  --session-width: 52rem;
   --measure: 56ch;
 }
 html[data-reading="wide"] {
-  --measure: none;
+  --session-width: 100%;
 }
 html[data-spacing="compact"] {
   --leading: 1.45;
@@ -94,7 +95,7 @@ html[data-spacing="relaxed"] {
   overflow-wrap: anywhere;
 }
 .question-panel :is(h1, .choice-list, .practice-feedback) {
-  max-width: var(--measure, 72ch);
+  max-width: var(--measure, 100%);
   font-size: var(--answer);
   line-height: var(--leading, 1.65);
 }
@@ -103,7 +104,32 @@ html[data-spacing="relaxed"] {
   letter-spacing: normal;
 }
 .question-panel .choice-list {
-  gap: var(--answer-gap, 12px);
+  gap: var(--answer-gap, 10px);
+}
+.session-view .question-meta {
+  gap: 6px 12px;
+  margin-bottom: 8px;
+}
+.session-view .question-panel {
+  padding: 14px 20px;
+  margin-bottom: 10px;
+}
+.question-panel > .eyebrow,
+.session-view .question-panel h1 {
+  margin-bottom: 6px;
+}
+.question-panel > fieldset {
+  margin-top: 12px;
+  min-width: 0;
+}
+.question-panel .choice {
+  min-height: 44px;
+  padding: 9px 12px;
+}
+.question-panel :is(.practice-feedback, .question-tools) {
+  margin-top: 12px;
+  padding-top: 12px;
+  gap: 8px;
 }
 .question-panel :is(.choice, .rationale, .rationale li, .practice-feedback p) {
   font-size: var(--answer);
