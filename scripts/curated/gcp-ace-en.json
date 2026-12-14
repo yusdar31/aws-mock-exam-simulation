@@ -5476,5 +5476,767 @@
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_en_131",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Your team is testing a new application hosted on a general-purpose Compute Engine instance that uses Zonal SSD Persistent Disk and Cloud Storage to process and store data. Upon testing, you found out that the application encounters excessive disk read throttling. You have to provide the maximum disk throughput to improve performance in a cost-effective manner. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a Local SSD instead of Zonal SSD Persistent Disk."
+      },
+      {
+        "id": "B",
+        "text": "Use a Regional SSD Persistent Disk instead of Zonal SSD Persistent Disk."
+      },
+      {
+        "id": "C",
+        "text": "Create a disk partition on the Zonal SSD Persistent Disk."
+      },
+      {
+        "id": "D",
+        "text": "Increase the number of CPU cores of the instance."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Local SSDs are physically attached to the server hosting your Compute Engine instance and are built for ultra-high IOPS, maximum throughput, and low latency compared to Zonal SSD Persistent Disks, with the trade-off of being transient (ephemeral) storage.",
+    "optionExplanations": {
+      "A": "Correct. Local SSDs provide the highest throughput and IOPS with the lowest latency per GB at lower cost than scaling network-attached persistent disks, ideal for transient scratch or high-read caches.",
+      "B": "Incorrect. Regional SSD Persistent Disks replicate data synchronously across two zones for higher availability, so they provide similar per-disk performance rather than beating Zonal SSD throughput.",
+      "C": "Incorrect. Partitioning a Zonal SSD Persistent Disk does not raise its underlying IOPS or throughput quota.",
+      "D": "Incorrect. Adding CPU cores does not resolve disk read throttling caused by storage throughput limits unless disk size or storage tier is adjusted."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/disks/local-ssd",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_132",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Your team manager wants you to configure a group of autohealing Compute Engine instances that run across multiple zones for load balancing with the least amount of steps possible. You must ensure that all Compute Engine instances are automatically recreated if the application becomes unresponsive after three health check failures at 10-second intervals. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Provision an HTTP load balancer referencing an existing unmanaged instance group and set max RPS to 10."
+      },
+      {
+        "id": "B",
+        "text": "Build a managed instance group and enable the autoscaling setting."
+      },
+      {
+        "id": "C",
+        "text": "Build a managed instance group and configure an autohealing HTTP health check policy."
+      },
+      {
+        "id": "D",
+        "text": "Provision an HTTP load balancer referencing an existing instance group and set an HTTP health check only on the backend service."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Configuring an autohealing policy with an HTTP health check directly on a Managed Instance Group (MIG) detects application-level hangs (even while the VM OS stays RUNNING) and automatically recreates unresponsive instances after the configured failure threshold.",
+    "optionExplanations": {
+      "A": "Incorrect. Setting maximum RPS on a load balancer controls traffic distribution, not automatic VM recreation.",
+      "B": "Incorrect. Autoscaling adds or removes VMs based on load metrics, not application unresponsiveness.",
+      "C": "Correct. MIG autohealing actively monitors the application via HTTP health check and automatically recreates any VM that fails consecutive checks.",
+      "D": "Incorrect. A load balancer backend health check stops routing traffic to unhealthy VMs, but it does not recreate failed VM instances."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/instance-groups/autohealing-instances-in-migs",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_133",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You have an existing Cloud Deployment Manager template deployed in Google Cloud. After making major edits, you want to verify that all resource dependencies are satisfied before provisioning real infrastructure, using the quickest way to get feedback. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Visit Logs Explorer in Cloud Logging and filter Deployment Manager execution logs."
+      },
+      {
+        "id": "B",
+        "text": "Deploy the updated template in a separate test project and watch each resource for failures."
+      },
+      {
+        "id": "C",
+        "text": "Create or update the deployment in the same project using the --preview flag and inspect the summary for errors."
+      },
+      {
+        "id": "D",
+        "text": "Add Python logging statements inside the Deployment Manager YAML configuration."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Using the --preview flag with Deployment Manager expands templates and builds shell resources without instantiating live cloud resources, giving immediate dependency and configuration validation.",
+    "optionExplanations": {
+      "A": "Incorrect. Logs Explorer only shows logs after an execution has run, rather than validating dependencies before creation.",
+      "B": "Incorrect. Deploying real resources in another project is slow and creates unnecessary infrastructure just to check dependencies.",
+      "C": "Correct. The --preview flag performs a dry run in Deployment Manager that checks template expansion and resource dependencies without creating actual resources.",
+      "D": "Incorrect. Adding logging statements does not provide dependency resolution or pre-deployment validation feedback."
+    },
+    "sourceUrl": "https://cloud.google.com/deployment-manager/docs/configuration/preview-configuration-file",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_134",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Your team maintains an application that receives non-HTTP SSL/TLS-encrypted TCP traffic on port 443. Global customers report high latency when connecting to the application. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a global SSL Proxy Load Balancer in front of your application."
+      },
+      {
+        "id": "B",
+        "text": "Use an Internal HTTP(S) Load Balancer in front of your application."
+      },
+      {
+        "id": "C",
+        "text": "Use an External HTTP(S) Load Balancer in front of your application."
+      },
+      {
+        "id": "D",
+        "text": "Use a regional Passthrough Network Load Balancer only in one zone."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "An SSL Proxy Load Balancer (global external Proxy Network Load Balancer) terminates TLS globally near end users at Google edge locations to minimize latency for encrypted TCP traffic on supported ports such as 443.",
+    "optionExplanations": {
+      "A": "Correct. SSL Proxy Load Balancer provides global TLS offloading at edge PoPs near clients and routes encrypted TCP traffic efficiently.",
+      "B": "Incorrect. An Internal HTTP(S) Load Balancer is internal-only (VPC) and handles HTTP/HTTPS traffic, not global public TLS-encrypted TCP.",
+      "C": "Incorrect. External HTTP(S) Load Balancer is designed for HTTP/HTTPS traffic rather than generic non-HTTP SSL/TLS TCP streams.",
+      "D": "Incorrect. Terminating TLS in a single regional backend forces distant global users to traverse the full network path before TLS handshake."
+    },
+    "sourceUrl": "https://cloud.google.com/load-balancing/docs/choosing-load-balancer",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_135",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You are deploying an application on a Compute Engine Managed Instance Group (MIG). You need the MIG to keep the application running at all times while ensuring only one VM instance runs in the project at any given time to minimize costs. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set autoscaling to On with a minimum of 1 instance and a maximum of 2 instances."
+      },
+      {
+        "id": "B",
+        "text": "Set autoscaling to Don't Autoscale with a minimum of 1 and maximum of 2 instances."
+      },
+      {
+        "id": "C",
+        "text": "Set autoscaling to Don't Autoscale and configure target size parameters for min 1 and max 1."
+      },
+      {
+        "id": "D",
+        "text": "Set autoscaling to On with a minimum of 1 instance and a maximum of 1 instance."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "A Managed Instance Group with autoscaling enabled and min=1, max=1 maintains exactly one active VM instance at all times while automatically recreating the VM if it crashes or stops unexpectedly.",
+    "optionExplanations": {
+      "A": "Incorrect. Setting maximum instances to 2 permits scaling up to two VMs during load spikes, violating the single-VM cost rule.",
+      "B": "Incorrect. Disabling autoscaling removes min/max autoscaler bounds and would not match the required configuration.",
+      "C": "Incorrect. You cannot set autoscaling min/max instance bounds when autoscaling is set to Don't Autoscale.",
+      "D": "Correct. Enabling autoscaling with both min and max set to 1 guarantees at most one VM runs while preserving MIG recovery and size enforcement."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/autoscaler",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_136",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Your team is building a new mobile application under a tight deadline and wants to deploy Jenkins as the CI/CD tool on Google Cloud as quickly as possible. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Launch a new Compute Engine VM, download Jenkins packages, and install them manually."
+      },
+      {
+        "id": "B",
+        "text": "Open Google Cloud Marketplace in the Console, search for Jenkins, and deploy the preconfigured solution."
+      },
+      {
+        "id": "C",
+        "text": "Create a new GKE cluster and deploy a custom Jenkins container using kubectl manifests."
+      },
+      {
+        "id": "D",
+        "text": "Write an instance template with a Jenkins startup script and provision a Managed Instance Group."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Google Cloud Marketplace provides preconfigured, click-to-deploy software stacks including Jenkins so teams on tight schedules can launch ready-to-use infrastructure in minutes.",
+    "optionExplanations": {
+      "A": "Incorrect. Installing and configuring Jenkins manually on a raw Compute Engine VM requires multiple setup steps and takes longer.",
+      "B": "Correct. Deploying a validated Jenkins image via Google Cloud Marketplace launches the VM, networking, and software stack in just a few clicks.",
+      "C": "Incorrect. Provisioning a GKE cluster and authoring Deployment and Service manifests adds unnecessary overhead for rapid setup.",
+      "D": "Incorrect. Writing startup scripts, instance templates, and MIG configs takes significantly more time than Cloud Marketplace."
+    },
+    "sourceUrl": "https://cloud.google.com/marketplace/docs",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_137",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Your organization uses a Google Cloud project to store confidential files. You need to delegate full management of both Cloud Storage buckets and objects inside them to co-workers while following Google-recommended least-privilege practices. Which IAM role should you grant?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Project Editor"
+      },
+      {
+        "id": "B",
+        "text": "Storage Object Creator"
+      },
+      {
+        "id": "C",
+        "text": "Storage Object Admin"
+      },
+      {
+        "id": "D",
+        "text": "Storage Admin"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "The predefined role roles/storage.admin (Storage Admin) grants full control over both Cloud Storage buckets and objects without granting broad primitive Project Editor access across unrelated services.",
+    "optionExplanations": {
+      "A": "Incorrect. Project Editor is a basic/primitive role that grants excessive permissions across nearly all GCP services in the project.",
+      "B": "Incorrect. Storage Object Creator only allows creating/uploading objects, not viewing, deleting, or managing buckets.",
+      "C": "Incorrect. Storage Object Admin grants control over objects, not bucket-level configuration and management.",
+      "D": "Correct. Storage Admin grants full permissions to create, modify, and manage Cloud Storage buckets as well as objects."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/access-control/iam-roles",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_138",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You have written a Dockerfile for your application and now plan to deploy it onto an existing Google Kubernetes Engine (GKE) cluster. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Build a Docker image from the Dockerfile, push it to Artifact Registry, create a Deployment YAML referencing that image, and apply it with kubectl."
+      },
+      {
+        "id": "B",
+        "text": "Build a Docker image, upload it to a Cloud Storage bucket, and reference the bucket URL in a GKE Deployment YAML using kubectl."
+      },
+      {
+        "id": "C",
+        "text": "Run gcloud app deploy Dockerfile directly from Cloud Shell."
+      },
+      {
+        "id": "D",
+        "text": "Run kubectl app deploy Dockerfile directly against the GKE cluster."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "GKE deploys container images pulled from a container registry such as Google Artifact Registry. You build the image from the Dockerfile, push it to Artifact Registry, reference the image path in a Kubernetes Deployment YAML, and apply it using kubectl.",
+    "optionExplanations": {
+      "A": "Correct. Building the image, pushing to Artifact Registry, and applying a Deployment YAML with kubectl is the standard GKE workflow.",
+      "B": "Incorrect. GKE pulls container images from OCI/Docker registries like Artifact Registry, not raw Cloud Storage object URLs.",
+      "C": "Incorrect. gcloud app deploy targets App Engine rather than Google Kubernetes Engine.",
+      "D": "Incorrect. kubectl cannot deploy a raw Dockerfile directly and there is no kubectl app deploy command."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/quickstarts/deploy-app-container-image",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_139",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Your team deployed a new application on a Compute Engine VM and expects heavy traffic growth in the coming weeks. You want to launch multiple identical VM copies based on this configured instance following Google's recommended best practices. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a snapshot of the VM boot disk and route external load balancer traffic directly to the snapshot."
+      },
+      {
+        "id": "B",
+        "text": "Create a snapshot of the VM boot disk and create every new VM directly from that snapshot."
+      },
+      {
+        "id": "C",
+        "text": "Create a snapshot of the boot disk, convert it to a custom image, and attach that image as a backend target."
+      },
+      {
+        "id": "D",
+        "text": "Create a snapshot of the boot disk, create a custom image from the snapshot, and use the custom image to launch new VM instances."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Google recommends creating a reusable custom image (for example from the boot disk or its snapshot) when spinning up multiple VM instances, because launching boot disks from custom images is faster and more efficient than restoring individual snapshots repeatedly.",
+    "optionExplanations": {
+      "A": "Incorrect. Snapshots are disk backups and cannot directly receive or process network traffic.",
+      "B": "Incorrect. While a single disk can be restored from a snapshot, Google best practice for launching multiple VM copies is to build a custom image first.",
+      "C": "Incorrect. Custom images serve as VM boot disk templates, not compute targets that serve traffic directly.",
+      "D": "Correct. Turning the boot disk snapshot into a custom image enables rapid provisioning of multiple identical VM instances (and works cleanly with instance templates)."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/images",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_140",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "You are onboarding four junior cloud engineers who need permissions to view and edit table data in a Cloud Spanner database inside a test project. You want to inspect the appropriate predefined IAM role and assign permissions following Google-recommended best practices. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Inspect roles/spanner.databaseUser using gcloud iam roles describe and grant it directly to each individual user account."
+      },
+      {
+        "id": "B",
+        "text": "Inspect roles/spanner.databaseUser using gcloud iam roles describe, add the four engineers to a Google group, and grant the role to the group."
+      },
+      {
+        "id": "C",
+        "text": "Inspect roles/spanner.viewer using gcloud iam roles describe, add the four engineers to a Google group, and grant the role to the group."
+      },
+      {
+        "id": "D",
+        "text": "Inspect roles/spanner.viewer using gcloud iam roles describe and grant it directly to each individual user account."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "The predefined role roles/spanner.databaseUser allows users to read, write, execute SQL/DML, and update schemas in a Cloud Spanner database. Following Google IAM best practices, users with the same role should be placed into a Google group and the role assigned to the group.",
+    "optionExplanations": {
+      "A": "Incorrect. Granting IAM roles directly to individual user accounts adds administrative overhead compared to group-based IAM.",
+      "B": "Correct. roles/spanner.databaseUser provides read/write table access, and assigning it to a Google group follows least-privilege and manageable IAM best practices.",
+      "C": "Incorrect. roles/spanner.viewer only allows read-only viewing and cannot edit table data in Cloud Spanner.",
+      "D": "Incorrect. roles/spanner.viewer lacks write/edit permissions, and assigning permissions to individuals violates group management best practices."
+    },
+    "sourceUrl": "https://cloud.google.com/spanner/docs/iam",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_141",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You have installed and authenticated the Google Cloud CLI (gcloud) on your Windows workstation. Most resources in your project reside in the asia-southeast1-a zone, and you want to avoid passing the --zone flag in every gcloud compute command. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run gcloud init and rely only on metadata server propagation without updating local configuration."
+      },
+      {
+        "id": "B",
+        "text": "Edit C:\\Windows\\System32\\drivers\\etc\\hosts and append asia-southeast1-a compute/zone."
+      },
+      {
+        "id": "C",
+        "text": "Set asia-southeast1-a as your default compute zone by running gcloud config set compute/zone asia-southeast1-a."
+      },
+      {
+        "id": "D",
+        "text": "Set the default zone by running gcloud config set zone asia-southeast1-a."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "To avoid specifying --zone repeatedly in local gcloud compute commands, configure the compute/zone property in your local gcloud configuration using gcloud config set compute/zone ZONE.",
+    "optionExplanations": {
+      "A": "Incorrect. Running gcloud init initializes or copies existing defaults interactively, rather than directly setting the local compute/zone property cleanly in one step.",
+      "B": "Incorrect. The Windows hosts file only maps hostnames to IP addresses and has no effect on gcloud CLI properties.",
+      "C": "Correct. gcloud config set compute/zone sets the active local default Compute Engine zone across gcloud commands.",
+      "D": "Incorrect. The property section prefix compute/ is required; zone alone is not a valid gcloud config property."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/gcloud-compute",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_142",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "multiple",
+    "prompt": "Your company runs an application inside a Compute Engine Managed Instance Group (MIG). You notice that the MIG fails to create new instances even after autoscaling triggers a scale-up. You need to ensure the MIG can create instances cleanly as defined. What should you do? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ensure that all network tags applied to the instances are identical."
+      },
+      {
+        "id": "B",
+        "text": "Ensure that snapshots of existing boot disks have been created recently."
+      },
+      {
+        "id": "C",
+        "text": "Ensure that the instance template referenced by the MIG is valid."
+      },
+      {
+        "id": "D",
+        "text": "Ensure that existing persistent disks do not share the exact names of instances being created."
+      },
+      {
+        "id": "E",
+        "text": "Ensure that disks.autoDelete is set to False in the instance template."
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "Common causes when a MIG fails to create or recreate VM instances are: (1) an invalid or broken instance template after a recent change, and (2) name conflicts where an un-deleted boot persistent disk already exists with the same name that Compute Engine tries to use for the new VM boot disk (for example because autoDelete was False).",
+    "optionExplanations": {
+      "A": "Incorrect. Network tags control firewall targeting and do not prevent a MIG from creating VM instances.",
+      "B": "Incorrect. Taking boot disk snapshots provides backup points but does not unblock MIG instance creation failures.",
+      "C": "Correct. If the instance template contains invalid properties or references missing images/resources, MIG VM creation fails.",
+      "D": "Correct. Each new MIG VM creates a boot disk with the same name as the instance; if an orphaned disk with that name still exists, creation fails.",
+      "E": "Incorrect. Setting disks.autoDelete to False leaves orphaned disks behind when VMs are deleted, which actually causes boot disk name collisions."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/troubleshooting/troubleshooting-migs",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_143",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "At the end of the quarter, you need to run a large analytical query on a BigQuery dataset using on-demand pricing. Because the query may scan a lot of data, you want to estimate its cost accurately before running it. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run SELECT COUNT(*) on the table and enter the row count into the Google Cloud Pricing Calculator."
+      },
+      {
+        "id": "B",
+        "text": "Execute a dry-run query in Cloud Shell to measure the bytes read, then enter that estimate into the Google Cloud Pricing Calculator."
+      },
+      {
+        "id": "C",
+        "text": "Switch temporarily to flat-rate capacity pricing, run the query, and switch back to on-demand."
+      },
+      {
+        "id": "D",
+        "text": "Execute a dry-run query in Cloud Shell to measure the bytes returned by the query and convert that into dollars."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "BigQuery on-demand queries are billed according to the volume of bytes read (scanned), not bytes returned or row count. Running a free dry-run query (bq query --dry_run) reports the exact estimated bytes processed, which you can enter into the Google Cloud Pricing Calculator.",
+    "optionExplanations": {
+      "A": "Incorrect. Row count does not determine BigQuery on-demand pricing; cost depends on column bytes read.",
+      "B": "Correct. Dry-run queries incur $0 cost and output the estimated bytes read so you can calculate cost accurately.",
+      "C": "Incorrect. Switching to reservations/editions does not estimate the cost of a single query beforehand and introduces commitment considerations.",
+      "D": "Incorrect. BigQuery on-demand pricing charges by bytes read from storage, not bytes returned in the result set."
+    },
+    "sourceUrl": "https://cloud.google.com/bigquery/docs/dry-run-queries",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_144",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "An application uses Cloud Spanner as its backend database and follows a predictable traffic pattern. You want to automatically scale Cloud Spanner compute capacity up and down based on incoming load without deploying an open-source third-party autoscaler framework. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure a Cloud Monitoring alert that emails Google Cloud Support to resize Spanner nodes manually."
+      },
+      {
+        "id": "B",
+        "text": "Configure a Cloud Monitoring alert that pages on-call SREs whenever CPU utilization exceeds the threshold."
+      },
+      {
+        "id": "C",
+        "text": "Create a Cloud Monitoring alerting policy that triggers a webhook when Spanner CPU crosses thresholds, connected to a Cloud Function that resizes Spanner capacity."
+      },
+      {
+        "id": "D",
+        "text": "Deploy the Cloud Spanner Autoscaler open-source tool from GitHub inside the project."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Cloud Spanner does not resize compute nodes automatically by itself. When avoiding open-source tools like the Cloud Spanner Autoscaler ecosystem project, you can combine Cloud Monitoring CPU alerts with an HTTP webhook notification channel that invokes a serverless Cloud Function to call the Spanner API and adjust nodes.",
+    "optionExplanations": {
+      "A": "Incorrect. Google Cloud Support does not manually scale customer database capacity from alert emails.",
+      "B": "Incorrect. Paging an on-call SRE requires manual action rather than automated scaling.",
+      "C": "Correct. Triggering an HTTP Cloud Function from a Cloud Monitoring webhook automates Spanner scaling natively using managed GCP services.",
+      "D": "Incorrect. While the Spanner Autoscaler tool works well, it is an open-source project and the scenario explicitly asks to avoid open-source tools."
+    },
+    "sourceUrl": "https://cloud.google.com/spanner/docs/monitoring-cloud",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_145",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "An existing standalone Compute Engine VM running with 2 vCPUs and 4 GB of memory is frequently running out of memory. You want to upgrade the VM memory to 8 GB without provisioning unnecessary extra CPU/RAM. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Stop the VM in the Console, change the machine type to n1-standard-8, and start the VM again."
+      },
+      {
+        "id": "B",
+        "text": "Run gcloud compute instances stop, change the machine type using gcloud compute instances set-machine-type, and start the VM again."
+      },
+      {
+        "id": "C",
+        "text": "Add instance metadata key upgrade-memory with value 8GB using gcloud."
+      },
+      {
+        "id": "D",
+        "text": "Wait for Compute Engine live migration to automatically assign more memory to the running VM."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "To change the machine type of a standalone Compute Engine VM, you must first stop the instance, update its machine type via the Console or gcloud compute instances set-machine-type, and then start it again.",
+    "optionExplanations": {
+      "A": "Incorrect. The 8 in n1-standard-8 refers to 8 vCPUs (with 30 GB of RAM), which is far larger than the 8 GB RAM needed (e.g., n1-standard-2 or e2-standard-2 has 8 GB RAM).",
+      "B": "Correct. Stopping the VM and running gcloud compute instances set-machine-type lets you select the exact 8 GB RAM machine type (or custom machine type) before restarting.",
+      "C": "Incorrect. Instance metadata cannot alter the allocated vCPU or memory of a Compute Engine VM.",
+      "D": "Incorrect. Live migration moves a VM across physical hosts during maintenance without changing its machine type or RAM capacity."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/instances/changing-machine-type-of-stopped-instance",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_146",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Your team built an App Engine application that is running in a development project and has passed regression testing. You now need to deploy this application into a separate new project for production. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use gcloud to create a new project named production and deploy the application there with gcloud app deploy."
+      },
+      {
+        "id": "B",
+        "text": "Create the production project in Console and write a Deployment Manager file to clone the App Engine service from dev."
+      },
+      {
+        "id": "C",
+        "text": "Run gcloud app deploy --project=production directly so the deploy command automatically creates the project."
+      },
+      {
+        "id": "D",
+        "text": "Create a new production project with gcloud and copy the running App Engine service directly between projects."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Each Google Cloud project can host only a single App Engine application. To isolate production from development, create a new Google Cloud project first (for example via gcloud projects create), initialize App Engine in that project, and deploy the code using gcloud app deploy.",
+    "optionExplanations": {
+      "A": "Correct. Creating a separate production project and deploying the codebase with gcloud app deploy cleanly separates environments.",
+      "B": "Incorrect. Deployment Manager does not automatically clone an existing App Engine runtime deployment from another project.",
+      "C": "Incorrect. Specifying --project on gcloud app deploy does not auto-create a non-existent GCP project.",
+      "D": "Incorrect. You cannot copy a deployed App Engine instance between projects without deploying its source and config via gcloud app deploy."
+    },
+    "sourceUrl": "https://cloud.google.com/sdk/gcloud/reference/app/deploy",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_147",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "You need to configure a lifecycle policy on a Regional Cloud Storage bucket storing CCTV videos. Files must transition to Coldline Storage after 90 days and be automatically deleted 1 year (365 days) after their creation date. How should you configure the rules?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set Object Lifecycle Management SetStorageClass to Coldline at Age 90 days and Delete at Age 275 days."
+      },
+      {
+        "id": "B",
+        "text": "Run gsutil rewrite via Cloud Shell and configure a Delete rule at Age 365 days."
+      },
+      {
+        "id": "C",
+        "text": "Configure Object Lifecycle Management conditions with SetStorageClass to Coldline at Age 90 days and Delete at Age 365 days."
+      },
+      {
+        "id": "D",
+        "text": "Run gsutil rewrite via Cloud Shell and configure a Delete rule at Age 275 days."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Cloud Storage Object Lifecycle Management evaluates the Age condition strictly from each object's original creation time and does not reset that clock when changing storage class. Therefore, set SetStorageClass (Coldline) to Age 90 days and Delete to Age 365 days.",
+    "optionExplanations": {
+      "A": "Incorrect. Setting Delete to 275 days deletes files 275 days after creation instead of a full year because storage class transitions do not reset object creation age.",
+      "B": "Incorrect. The gsutil rewrite command performs manual one-off object updates and cannot schedule automated age-based deletion policies.",
+      "C": "Correct. Age always counts from object creation time, so 90 days for Coldline transition and 365 days for deletion meets both requirements.",
+      "D": "Incorrect. Besides using the wrong 275-day count, gsutil rewrite cannot enforce ongoing automated deletion."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/lifecycle",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_148",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Your company plans to launch a web application on App Engine. The service must scale dynamically based on incoming request rate while keeping at least 3 unoccupied (idle) instances warm and ready at all times. How should you configure app.yaml?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure basic_scaling with max_instances set to 3."
+      },
+      {
+        "id": "B",
+        "text": "Configure basic_scaling with min_instances set to 3."
+      },
+      {
+        "id": "C",
+        "text": "Configure manual_scaling with instances set to 3."
+      },
+      {
+        "id": "D",
+        "text": "Configure automatic_scaling with min_idle_instances set to 3."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "App Engine Automatic Scaling dynamically adjusts instance count based on request rate and latency metrics. Setting min_idle_instances: 3 instructs App Engine to keep 3 additional idle instances ready beyond active demand to absorb traffic spikes cleanly.",
+    "optionExplanations": {
+      "A": "Incorrect. Basic scaling is intended for ad-hoc background work and shuts down instances when idle; max_instances caps total instances rather than reserving idle ones.",
+      "B": "Incorrect. Basic scaling does not scale dynamically by request rate and does not support min_idle_instances guarantees.",
+      "C": "Incorrect. Manual scaling locks the service to a fixed number of instances regardless of traffic rate.",
+      "D": "Correct. automatic_scaling dynamically responds to request rate while min_idle_instances keeps 3 unoccupied warm instances ready."
+    },
+    "sourceUrl": "https://cloud.google.com/appengine/docs/standard/python/config/appref",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
   }
 ]

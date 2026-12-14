@@ -5476,5 +5476,767 @@
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "gear-calibrated-practice"
+  },
+  {
+    "id": "gcp_ace_id_131",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Tim Anda sedang menguji aplikasi baru pada instance Compute Engine general-purpose yang memakai Zonal SSD Persistent Disk dan Cloud Storage untuk memproses serta menyimpan data. Saat pengujian, aplikasi mengalami throttling baca disk yang tinggi. Anda harus memberikan throughput disk maksimum secara hemat biaya. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Gunakan Local SSD sebagai pengganti Zonal SSD Persistent Disk."
+      },
+      {
+        "id": "B",
+        "text": "Gunakan Regional SSD Persistent Disk sebagai pengganti Zonal SSD Persistent Disk."
+      },
+      {
+        "id": "C",
+        "text": "Buat partisi disk pada Zonal SSD Persistent Disk."
+      },
+      {
+        "id": "D",
+        "text": "Tambahkan jumlah CPU core pada instance tersebut."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Local SSD terpasang secara fisik pada host server tempat instance Compute Engine berjalan dan dirancang untuk IOPS sangat tinggi, throughput maksimum, serta latensi sangat rendah dibandingkan Zonal SSD Persistent Disk, dengan sifat penyimpanan sementara (transient).",
+    "optionExplanations": {
+      "A": "Benar. Local SSD memberikan throughput dan IOPS tertinggi dengan latensi terendah secara hemat biaya untuk pemrosesan data sementara maupun cache baca tinggi.",
+      "B": "Salah. Regional SSD Persistent Disk mereplikasi data di dua zona untuk durabilitas tinggi, sehingga performa throughput-nya setara dengan Zonal SSD.",
+      "C": "Salah. Membuat partisi pada Zonal SSD Persistent Disk tidak menambah batas throughput atau IOPS disk tersebut.",
+      "D": "Salah. Menambah jumlah CPU core tidak mengatasi bottleneck throttling baca disk pada storage."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/disks/local-ssd",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_132",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Manajer tim meminta Anda mengonfigurasi sekelompok instance Compute Engine dengan kemampuan autohealing yang berjalan di beberapa zona secara sesederhana mungkin. Semua instance harus otomatis dibuat ulang jika aplikasi tidak merespons setelah tiga kali kegagalan pengecekan dengan interval 10 detik. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat HTTP load balancer yang mengarah ke unmanaged instance group dan atur maksimum RPS ke 10."
+      },
+      {
+        "id": "B",
+        "text": "Buat managed instance group lalu aktifkan fitur autoscaling."
+      },
+      {
+        "id": "C",
+        "text": "Buat managed instance group lalu konfigurasikan kebijakan autohealing dengan HTTP health check."
+      },
+      {
+        "id": "D",
+        "text": "Buat HTTP load balancer ke instance group yang ada dan pasang HTTP health check hanya di backend service."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Kebijakan autohealing dengan HTTP health check pada Managed Instance Group (MIG) mendeteksi aplikasi yang macet meskipun VM masih berstatus RUNNING, lalu otomatis membuat ulang instance setelah batas kegagalan tercapai.",
+    "optionExplanations": {
+      "A": "Salah. Mengatur batas RPS pada load balancer hanya mengatur distribusi beban, bukan membuat ulang VM yang macet.",
+      "B": "Salah. Autoscaling hanya menambah atau mengurangi jumlah VM berdasarkan beban trafik, bukan mengganti aplikasi yang tidak merespons.",
+      "C": "Benar. Autohealing pada MIG memeriksa kesehatan aplikasi via HTTP health check dan otomatis membuat ulang VM ketika pengecekan gagal beruntun.",
+      "D": "Salah. Health check pada backend load balancer hanya menghentikan pengiriman trafik ke instance tidak sehat tanpa membuat ulang VM-nya."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/instance-groups/autohealing-instances-in-migs",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_133",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda memiliki template Cloud Deployment Manager yang sudah berjalan di Google Cloud. Setelah melakukan perubahan besar, Anda ingin memastikan seluruh dependensi resource terpenuhi sebelum membuat infrastruktur nyata dengan umpan balik tercepat. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buka Logs Explorer di Cloud Logging dan filter log eksekusi Deployment Manager."
+      },
+      {
+        "id": "B",
+        "text": "Deploy template baru pada proyek terpisah lalu pantau kegagalan masing-masing resource."
+      },
+      {
+        "id": "C",
+        "text": "Jalankan deployment di proyek yang sama menggunakan flag --preview dan periksa status dependensi pada ringkasan."
+      },
+      {
+        "id": "D",
+        "text": "Tambahkan pernyataan logging Python terperinci di dalam template Deployment Manager."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Flag --preview pada Deployment Manager memperluas seluruh template dan membuat resource kerangka tanpa benar-benar men-deploy infrastruktur, sehingga validasi dependensi dan error langsung terlihat cepat.",
+    "optionExplanations": {
+      "A": "Salah. Logs Explorer hanya menampilkan log setelah eksekusi terjadi, bukan memvalidasi dependensi sebelum pembuatan resource.",
+      "B": "Salah. Men-deploy resource nyata ke proyek terpisah memakan waktu lama dan kurang praktis untuk umpan balik cepat.",
+      "C": "Benar. Flag --preview memvalidasi struktur konfigurasi dan dependensi antar-resource sebelum resource aktual dibuat.",
+      "D": "Salah. Menambahkan baris logging tidak menyelesaikan verifikasi dependensi pra-deployment."
+    },
+    "sourceUrl": "https://cloud.google.com/deployment-manager/docs/configuration/preview-configuration-file",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_134",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Tim Anda mengelola aplikasi yang menerima trafik TCP terenkripsi SSL/TLS non-HTTP pada port 443. Pelanggan dari berbagai belahan dunia melaporkan latensi tinggi saat mengakses aplikasi tersebut. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Gunakan SSL Proxy Load Balancer global di depan aplikasi Anda."
+      },
+      {
+        "id": "B",
+        "text": "Gunakan Internal HTTP(S) Load Balancer di depan aplikasi Anda."
+      },
+      {
+        "id": "C",
+        "text": "Gunakan External HTTP(S) Load Balancer di depan aplikasi Anda."
+      },
+      {
+        "id": "D",
+        "text": "Gunakan Passthrough Network Load Balancer regional pada satu zona saja."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "SSL Proxy Load Balancer (global external Proxy Network Load Balancer) melakukan terminasi TLS di edge global Google dekat lokasi pengguna sehingga mengurangi latensi koneksi terenkripsi TCP pada port seperti 443.",
+    "optionExplanations": {
+      "A": "Benar. SSL Proxy Load Balancer mendukung terminasi SSL/TLS di lokasi edge global agar pengguna dari berbagai negara mendapat latensi rendah.",
+      "B": "Salah. Internal HTTP(S) Load Balancer hanya untuk trafik internal VPC serta protokol HTTP/HTTPS, bukan pengguna internet global.",
+      "C": "Salah. External HTTP(S) Load Balancer ditujukan khusus untuk HTTP/HTTPS, bukan aliran TCP SSL/TLS umum.",
+      "D": "Salah. Load balancer regional tunggal memaksa pengguna global melakukan handshake TLS jauh ke region backend."
+    },
+    "sourceUrl": "https://cloud.google.com/load-balancing/docs/choosing-load-balancer",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_135",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda men-deploy aplikasi Compute Engine di dalam Managed Instance Group (MIG). Aplikasi harus selalu aktif setiap saat, namun jumlah VM yang berjalan harus tetap tepat satu instance untuk menghemat biaya. Bagaimana pengaturannya?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Aktifkan autoscaling (On) dengan minimum 1 instance dan maksimum 2 instance."
+      },
+      {
+        "id": "B",
+        "text": "Atur autoscaling ke Don't Autoscale dengan minimum 1 dan maksimum 2 instance."
+      },
+      {
+        "id": "C",
+        "text": "Atur autoscaling ke Don't Autoscale lalu tetapkan minimum 1 dan maksimum 1 instance."
+      },
+      {
+        "id": "D",
+        "text": "Aktifkan autoscaling (On) dengan minimum 1 instance dan maksimum 1 instance."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Mengaktifkan autoscaling dengan batas minimum 1 dan maksimum 1 pada MIG memastikan hanya satu VM berjalan setiap saat sekaligus tetap menjaga kemampuan pemulihan otomatis apabila VM berhenti mendadak.",
+    "optionExplanations": {
+      "A": "Salah. Batas maksimum 2 mengizinkan MIG menambah VM kedua saat beban naik sehingga melanggar syarat maksimal 1 VM.",
+      "B": "Salah. Opsi Don't Autoscale tidak menggunakan batas min/max autoscaler.",
+      "C": "Salah. Pengaturan min dan max autoscaling tidak tersedia ketika mode autoscaling dinonaktifkan (Don't Autoscale).",
+      "D": "Benar. Autoscaling On dengan min=1 dan max=1 menjaga tepat 1 VM aktif dan otomatis dibuat ulang oleh MIG bila terjadi gangguan."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/autoscaler",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_136",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Tim Anda sedang membangun aplikasi seluler dengan tenggat waktu ketat dan ingin segera menjalankan Jenkins sebagai alat CI/CD di Google Cloud secepat mungkin. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat VM Compute Engine baru, unduh installer Jenkins, lalu pasang secara manual."
+      },
+      {
+        "id": "B",
+        "text": "Buka Google Cloud Marketplace di GCP Console, cari Jenkins, lalu pilih dan deploy paket solusi yang tersedia."
+      },
+      {
+        "id": "C",
+        "text": "Buat cluster GKE baru dan gunakan kubectl untuk men-deploy container image Jenkins."
+      },
+      {
+        "id": "D",
+        "text": "Buat instance template berisi startup script instalasi Jenkins lalu jalankan di Managed Instance Group."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Google Cloud Marketplace menyediakan paket perangkat lunak siap pakai termasuk Jenkins yang mengotomatiskan konfigurasi VM, jaringan, dan aplikasi sehingga paling cepat diterapkan.",
+    "optionExplanations": {
+      "A": "Salah. Instalasi manual di VM Compute Engine memerlukan banyak langkah konfigurasi.",
+      "B": "Benar. Google Cloud Marketplace memungkinkan deployment Jenkins terkonfigurasi dalam hitungan menit tanpa penyiapan manual.",
+      "C": "Salah. Membangun cluster GKE dan manifes kubectl jauh lebih kompleks untuk kebutuhan cepat.",
+      "D": "Salah. Membuat startup script, template, dan MIG tetap memakan waktu lebih lama daripada Cloud Marketplace."
+    },
+    "sourceUrl": "https://cloud.google.com/marketplace/docs",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_137",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Organisasi Anda memiliki proyek Google Cloud untuk menyimpan file rahasia. Anda perlu mendelegasikan pengelolaan penuh terhadap bucket maupun objek Cloud Storage kepada rekan kerja sesuai praktik terbaik Google. IAM role apa yang harus diberikan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Project Editor"
+      },
+      {
+        "id": "B",
+        "text": "Storage Object Creator"
+      },
+      {
+        "id": "C",
+        "text": "Storage Object Admin"
+      },
+      {
+        "id": "D",
+        "text": "Storage Admin"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Predefined role roles/storage.admin (Storage Admin) memberikan kontrol penuh atas bucket dan objek Cloud Storage tanpa membuka akses luas ke layanan lain seperti peran primitif Project Editor.",
+    "optionExplanations": {
+      "A": "Salah. Project Editor adalah peran primitif dengan hak akses terlalu luas di seluruh proyek.",
+      "B": "Salah. Storage Object Creator hanya mengizinkan pembuatan/unggah objek, bukan melihat atau mengelola bucket.",
+      "C": "Salah. Storage Object Admin hanya mengatur objek, tidak memberi izin pengelolaan konfigurasi bucket.",
+      "D": "Benar. Storage Admin memberikan kendali penuh atas pengelolaan bucket sekaligus objek Cloud Storage sesuai prinsip least privilege."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/access-control/iam-roles",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_138",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda telah membuat sebuah Dockerfile dan berencana men-deploy aplikasi tersebut ke cluster Google Kubernetes Engine (GKE) yang sudah ada. Langkah apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Bangun Docker image dari Dockerfile, unggah ke Google Artifact Registry, buat file Deployment YAML yang merujuk ke image tersebut, lalu jalankan kubectl."
+      },
+      {
+        "id": "B",
+        "text": "Bangun Docker image, unggah ke bucket Cloud Storage, lalu rujuk URL bucket tersebut pada Deployment YAML menggunakan kubectl."
+      },
+      {
+        "id": "C",
+        "text": "Jalankan perintah gcloud app deploy Dockerfile di Cloud Console."
+      },
+      {
+        "id": "D",
+        "text": "Jalankan perintah kubectl app deploy Dockerfile di Cloud Console."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "GKE mengambil container image dari container registry seperti Google Artifact Registry. Alurnya: build image dari Dockerfile, push ke Artifact Registry, definisikan image pada Deployment YAML, lalu apply melalui kubectl.",
+    "optionExplanations": {
+      "A": "Benar. Build container image, push ke Artifact Registry, dan men-deploy manifes Deployment YAML via kubectl adalah alur resmi di GKE.",
+      "B": "Salah. GKE membutuhkan container registry (Artifact Registry), bukan bucket Cloud Storage biasa.",
+      "C": "Salah. Perintah gcloud app deploy digunakan untuk App Engine, bukan GKE.",
+      "D": "Salah. Kubernetes tidak bisa langsung men-deploy file Dockerfile mentah dan subperintah kubectl app deploy tidak valid."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/quickstarts/deploy-app-container-image",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_139",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Tim Anda men-deploy aplikasi baru pada sebuah VM Compute Engine dan memperkirakan lonjakan trafik dalam beberapa minggu ke depan. Anda ingin meluncurkan banyak salinan VM identik sesuai praktik terbaik yang direkomendasikan Google. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Buat snapshot dari VM dasar tersebut, lalu arahkan trafik pengguna langsung ke snapshot."
+      },
+      {
+        "id": "B",
+        "text": "Buat snapshot dari VM dasar tersebut, lalu gunakan snapshot langsung untuk membuat banyak instance baru."
+      },
+      {
+        "id": "C",
+        "text": "Buat snapshot boot disk, buat custom image dari snapshot, lalu arahkan trafik besar ke custom image."
+      },
+      {
+        "id": "D",
+        "text": "Buat snapshot boot disk instance, buat custom image dari snapshot tersebut, lalu gunakan custom image untuk meluncurkan instance baru."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Untuk membuat banyak salinan instance yang identik, Google merekomendasikan pembuatan custom image dari boot disk atau snapshot-nya karena jauh lebih cepat dan efisien dibandingkan membuat ulang VM satu per satu dari snapshot.",
+    "optionExplanations": {
+      "A": "Salah. Snapshot hanyalah cadangan disk dan tidak bisa memproses trafik aplikasi.",
+      "B": "Salah. Membuat banyak VM dari snapshot kurang efisien dibandingkan menggunakan custom image sesuai rekomendasi Google.",
+      "C": "Salah. Custom image hanya digunakan sebagai sumber cetak biru VM baru, bukan untuk menangani trafik langsung.",
+      "D": "Benar. Membuat custom image dari snapshot boot disk lalu memakainya untuk membuat VM baru adalah praktik terbaik Google."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/images",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_140",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "Anda melatih empat junior cloud engineer yang perlu mengakses dan mengedit data tabel pada database Cloud Spanner di proyek pengujian. Anda ingin memeriksa predefined IAM role yang tepat serta menerapkannya sesuai praktik terbaik Google. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Jalankan gcloud iam roles describe roles/spanner.databaseUser di Cloud Shell, lalu berikan peran tersebut langsung ke masing-masing akun pengguna."
+      },
+      {
+        "id": "B",
+        "text": "Jalankan gcloud iam roles describe roles/spanner.databaseUser di Cloud Shell, masukkan keempat pengguna ke Google group baru, lalu berikan peran ke grup tersebut."
+      },
+      {
+        "id": "C",
+        "text": "Jalankan gcloud iam roles describe roles/spanner.viewer di Cloud Shell, masukkan pengguna ke Google group baru, lalu berikan peran ke grup tersebut."
+      },
+      {
+        "id": "D",
+        "text": "Jalankan gcloud iam roles describe roles/spanner.viewer di Cloud Shell, lalu berikan peran tersebut langsung ke masing-masing pengguna."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Predefined role roles/spanner.databaseUser memberi izin membaca, menulis, dan menjalankan kueri SQL/DML pada database Cloud Spanner. Sesuai praktik terbaik IAM Google, pengguna dengan fungsi serupa dikelompokkan dalam Google group sebelum diberi peran.",
+    "optionExplanations": {
+      "A": "Salah. Menempelkan peran ke akun perorangan menyulitkan pengelolaan akses jangka panjang dibandingkan menggunakan Google group.",
+      "B": "Benar. roles/spanner.databaseUser memberi hak baca-tulis tabel Cloud Spanner, dan pemberian ke Google group memudahkan audit serta pengelolaan.",
+      "C": "Salah. roles/spanner.viewer hanya memberi akses lihat (read-only) tanpa izin mengedit tabel.",
+      "D": "Salah. Selain roles/spanner.viewer tidak bisa mengedit data, pemberian izin ke perorangan tidak sesuai praktik terbaik IAM Google."
+    },
+    "sourceUrl": "https://cloud.google.com/spanner/docs/iam",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_141",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda sudah menginstal dan mengautentikasi Google Cloud CLI (gcloud) di komputer Windows Anda. Sebagian besar resource proyek berada di zona asia-southeast1-a, dan Anda tidak ingin mengetikkan flag zona setiap kali menjalankan perintah gcloud. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Jalankan perintah gcloud init saja agar nilai zona dibaca dari metadata server."
+      },
+      {
+        "id": "B",
+        "text": "Buka file hosts di C:\\Windows\\System32\\drivers\\etc lalu tambahkan baris asia-southeast1-a compute/zone."
+      },
+      {
+        "id": "C",
+        "text": "Atur zona default lokal dengan perintah gcloud config set compute/zone asia-southeast1-a."
+      },
+      {
+        "id": "D",
+        "text": "Atur zona default dengan perintah gcloud config set zone asia-southeast1-a."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Agar tidak selalu menuliskan flag --zone saat menjalankan perintah gcloud compute di CLI lokal, atur properti konfigurasi lokal compute/zone dengan perintah gcloud config set compute/zone NAMA_ZONA.",
+    "optionExplanations": {
+      "A": "Salah. Perintah gcloud init hanya melakukan inisialisasi konfigurasi interaktif atau mengambil default metadata, bukan cara langsung menyetel properti compute/zone.",
+      "B": "Salah. File hosts Windows hanya memetakan nama host ke IP dan tidak memengaruhi konfigurasi gcloud.",
+      "C": "Benar. gcloud config set compute/zone menyimpan zona default Compute Engine di konfigurasi gcloud CLI lokal.",
+      "D": "Salah. Properti wajib diawali bagian compute/, sehingga gcloud config set zone akan menghasilkan error."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/gcloud-compute",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_142",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "multiple",
+    "prompt": "Perusahaan Anda menjalankan aplikasi di dalam Managed Instance Group (MIG) Compute Engine. Anda menyadari MIG gagal membuat instance baru meskipun autoscaling sudah memicu scale-up. Langkah apa yang harus dilakukan agar MIG kembali berhasil membuat instance? (Pilih dua.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pastikan network tag yang diterapkan pada seluruh instance sama."
+      },
+      {
+        "id": "B",
+        "text": "Pastikan snapshot dari boot disk berhasil dibuat secara berkala."
+      },
+      {
+        "id": "C",
+        "text": "Pastikan instance template yang digunakan oleh MIG berstatus valid."
+      },
+      {
+        "id": "D",
+        "text": "Pastikan persistent disk yang sudah ada dan nama instance baru tidak menggunakan nama yang sama."
+      },
+      {
+        "id": "E",
+        "text": "Pastikan properti disks.autoDelete diatur ke False pada instance template."
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "Dua penyebab utama kegagalan MIG membuat atau membuat ulang VM adalah: (1) instance template tidak valid setelah perubahan terbaru, dan (2) bentrok nama boot disk karena persistent disk lama dengan nama yang sama belum terhapus (umumnya akibat disks.autoDelete bernilai False).",
+    "optionExplanations": {
+      "A": "Salah. Network tag hanya mengatur aturan firewall dan tidak menghalangi pembuatan VM di MIG.",
+      "B": "Salah. Pembuatan snapshot berfungsi untuk pencadangan dan tidak memperbaiki kegagalan provisi instance di MIG.",
+      "C": "Benar. Properti yang tidak valid pada instance template akan langsung menggagalkan pembuatan VM baru oleh MIG.",
+      "D": "Benar. Secara default nama boot disk sama dengan nama VM baru, sehingga jika masih ada persistent disk bernama sama maka pembuatan instance gagal.",
+      "E": "Salah. Pengaturan disks.autoDelete=False justru menyisakan disk lama saat VM dihapus dan memicu bentrok nama disk; seharusnya bernilai True."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/troubleshooting/troubleshooting-migs",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_143",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Pada akhir kuartal, Anda perlu menjalankan kueri analitik pada dataset BigQuery dengan skema harga on-demand. Anda ingin mengetahui estimasi biaya kueri tersebut terlebih dahulu sebelum benar-benar mengeksekusinya. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Jalankan kueri SELECT COUNT(*) untuk mengetahui jumlah baris lalu konversikan dengan Pricing Calculator."
+      },
+      {
+        "id": "B",
+        "text": "Jalankan dry run query di Cloud Shell untuk mengetahui jumlah byte yang dibaca (bytes read), lalu hitung estimasinya di Pricing Calculator."
+      },
+      {
+        "id": "C",
+        "text": "Ubah sementara ke skema kapasitas tetap, jalankan kueri, lalu kembalikan ke on-demand."
+      },
+      {
+        "id": "D",
+        "text": "Jalankan dry run query di Cloud Shell untuk mengetahui jumlah byte yang dikembalikan (bytes returned) lalu hitung biayanya."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Biaya kueri on-demand BigQuery dihitung berdasarkan jumlah byte yang dibaca (bytes scanned/read), bukan jumlah baris ataupun byte hasil yang dikembalikan. Dry run gratis (bq query --dry_run) menampilkan estimasi byte tersebut untuk dihitung di Pricing Calculator.",
+    "optionExplanations": {
+      "A": "Salah. SELECT COUNT(*) hanya menghitung jumlah baris dan tidak mencerminkan volume byte kolom yang dipindai.",
+      "B": "Benar. Dry run tidak dikenai biaya dan melaporkan perkiraan bytes read yang dapat dikonversi ke dolar di Google Cloud Pricing Calculator.",
+      "C": "Salah. Mengubah mode penagihan bukanlah cara mengestimasi biaya kueri sebelum dijalankan.",
+      "D": "Salah. Penagihan on-demand BigQuery mengacu pada volume data yang dibaca, bukan ukuran output yang dikembalikan."
+    },
+    "sourceUrl": "https://cloud.google.com/bigquery/docs/dry-run-queries",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_144",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Sebuah aplikasi memakai Cloud Spanner sebagai database backend dengan pola trafik yang dapat diprediksi. Anda perlu mengotomatiskan penskalaan naik dan turun node Cloud Spanner berdasarkan beban trafik tanpa menggunakan alat open-source. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Atur alert Cloud Monitoring agar mengirim email ke Google Cloud Support untuk mengubah jumlah node."
+      },
+      {
+        "id": "B",
+        "text": "Atur alert Cloud Monitoring untuk mengirim email ke tim SRE on-call agar melakukan scaling secara manual."
+      },
+      {
+        "id": "C",
+        "text": "Buat alerting policy di Cloud Monitoring yang mengirim notifikasi ke webhook saat CPU Spanner melewati ambang batas, lalu jalankan Cloud Function untuk mengubah ukuran Spanner secara otomatis."
+      },
+      {
+        "id": "D",
+        "text": "Deploy proyek open-source Cloud Spanner Autoscaler di proyek yang sama."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Cloud Spanner tidak melakukan autoscaling node secara bawaan. Jika menghindari proyek open-source, solusi native yang otomatis adalah mengaitkan alerting policy CPU di Cloud Monitoring ke notification channel webhook yang memicu HTTP Cloud Function untuk menyesuaikan jumlah node atau processing unit.",
+    "optionExplanations": {
+      "A": "Salah. Tim dukungan Google Cloud tidak melakukan scaling kapasitas database pelanggan berdasarkan email alert.",
+      "B": "Salah. Mengandalkan tim SRE on-call berarti penskalaan dilakukan secara manual, bukan otomatis.",
+      "C": "Benar. Webhook dari Cloud Monitoring ke Cloud Function memungkinkan penskalaan otomatis menggunakan layanan terkelola native GCP.",
+      "D": "Salah. Cloud Spanner Autoscaler merupakan perangkat open-source yang diminta untuk dihindari pada skenario ini."
+    },
+    "sourceUrl": "https://cloud.google.com/spanner/docs/monitoring-cloud",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_145",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Sebuah instance Compute Engine mandiri dengan tipe 2 vCPU dan memori 4 GB sering kehabisan memori. Anda berencana menaikkan memori instance menjadi 8 GB secara tepat tanpa berlebihan. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hentikan VM di Cloud Console, ubah tipe mesin ke n1-standard-8, lalu jalankan kembali VM."
+      },
+      {
+        "id": "B",
+        "text": "Hentikan instance dengan gcloud compute instances stop, ubah tipe mesin memakai gcloud compute instances set-machine-type, lalu jalankan kembali VM."
+      },
+      {
+        "id": "C",
+        "text": "Tambahkan kunci metadata upgrade-memory dengan nilai 8GB menggunakan perintah gcloud."
+      },
+      {
+        "id": "D",
+        "text": "Tunggu Compute Engine melakukan live migration agar VM mendapat tambahan RAM otomatis."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Untuk mengubah tipe mesin instance Compute Engine mandiri, hentikan VM terlebih dahulu, jalankan gcloud compute instances set-machine-type ke tipe mesin dengan RAM 8 GB (seperti e2-standard-2 / n1-standard-2), lalu nyalakan kembali VM tersebut.",
+    "optionExplanations": {
+      "A": "Salah. Angka 8 pada n1-standard-8 merujuk pada 8 vCPU dengan memori 30 GB, jauh melebihi kebutuhan 8 GB.",
+      "B": "Benar. Menghentikan VM lalu menjalankan gcloud compute instances set-machine-type memungkinkan penyesuaian tepat ke kapasitas 8 GB.",
+      "C": "Salah. Metadata instance tidak mengatur alokasi spesifikasi CPU atau memori VM.",
+      "D": "Salah. Live migration hanya memindahkan VM antar-host fisik saat pemeliharaan tanpa mengubah ukuran vCPU atau RAM."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/instances/changing-machine-type-of-stopped-instance",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_146",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Tim Anda membangun aplikasi App Engine di lingkungan development dan sudah lulus pengujian regresi. Sekarang Anda perlu menyediakan proyek baru yang terpisah untuk lingkungan produksi. Apa yang harus Anda lakukan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Gunakan perintah gcloud untuk membuat proyek baru bernama production lalu deploy aplikasi tim Anda ke proyek baru tersebut."
+      },
+      {
+        "id": "B",
+        "text": "Buat proyek production di Console lalu buat file Deployment Manager untuk mereplikasi deployment App Engine dari proyek dev."
+      },
+      {
+        "id": "C",
+        "text": "Jalankan gcloud app deploy dengan flag --project=production agar proyek baru otomatis terbuat sekaligus ter-deploy."
+      },
+      {
+        "id": "D",
+        "text": "Buat proyek baru dengan gcloud lalu salin langsung aplikasi yang sudah berjalan ke proyek baru tersebut."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Setiap proyek GCP hanya dapat menampung satu aplikasi App Engine. Untuk lingkungan produksi terpisah, buat proyek GCP baru terlebih dahulu lalu lakukan deployment aplikasi ke proyek baru tersebut melalui perintah gcloud app deploy.",
+    "optionExplanations": {
+      "A": "Benar. Membuat proyek baru dengan gcloud lalu men-deploy aplikasi memakai gcloud app deploy adalah cara resmi memisahkan env development dan production.",
+      "B": "Salah. Deployment Manager tidak digunakan untuk mengkloning deployment App Engine antar-proyek.",
+      "C": "Salah. Flag --project pada gcloud app deploy tidak otomatis membuat proyek GCP jika proyeknya belum ada.",
+      "D": "Salah. Aplikasi App Engine yang ter-deploy tidak bisa disalin langsung begitu saja antar-proyek tanpa melalui proses deployment."
+    },
+    "sourceUrl": "https://cloud.google.com/sdk/gcloud/reference/app/deploy",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_147",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Anda diminta mengatur kebijakan penyimpanan pada bucket Regional Cloud Storage untuk video CCTV. File harus dipindahkan ke kelas Coldline setelah 90 hari dan otomatis dihapus 1 tahun (365 hari) sejak tanggal pembuatan objek. Konfigurasi mana yang tepat?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Atur Object Lifecycle Management dengan aksi SetStorageClass ke Coldline pada umur 90 hari dan aksi Delete pada 275 hari."
+      },
+      {
+        "id": "B",
+        "text": "Jalankan perintah gsutil rewrite di Cloud Shell lalu atur aksi Delete ke 365 hari."
+      },
+      {
+        "id": "C",
+        "text": "Atur Object Lifecycle Management dengan aksi SetStorageClass ke Coldline pada umur 90 hari dan aksi Delete pada 365 hari."
+      },
+      {
+        "id": "D",
+        "text": "Jalankan perintah gsutil rewrite di Cloud Shell lalu atur aksi Delete ke 275 hari."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Kondisi Age pada Object Lifecycle Management selalu dihitung dari waktu pembuatan asli objek dan tidak di-reset saat kelas penyimpanan berpindah. Karena itu, atur SetStorageClass ke Coldline pada 90 hari dan Delete pada 365 hari.",
+    "optionExplanations": {
+      "A": "Salah. Mengatur Delete ke 275 hari akan menghapus video lebih awal karena umur objek tidak dihitung ulang setelah berpindah ke Coldline.",
+      "B": "Salah. Perintah gsutil rewrite hanya menulis ulang kelas objek secara manual dan tidak mengotomatiskan penghapusan terjadwal.",
+      "C": "Benar. Umur objek selalu mengacu pada tanggal pembuatan awal sehingga SetStorageClass=90 dan Delete=365 memenuhi aturan secara akurat.",
+      "D": "Salah. Selain nilai 275 hari keliru, gsutil rewrite tidak mengelola siklus hidup penghapusan otomatis."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/lifecycle",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_148",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Perusahaan Anda akan meluncurkan aplikasi web di App Engine. Aplikasi harus melakukan penskalaan dinamis berdasarkan laju permintaan (request rate) sekaligus selalu menyiagakan minimal 3 VM idle setiap saat. Bagaimana konfigurasi yang tepat?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Gunakan Basic Scaling dengan max_instances diatur ke 3."
+      },
+      {
+        "id": "B",
+        "text": "Gunakan Basic Scaling dengan min_instances diatur ke 3."
+      },
+      {
+        "id": "C",
+        "text": "Gunakan Manual Scaling dengan jumlah instance diatur ke 3."
+      },
+      {
+        "id": "D",
+        "text": "Gunakan Automatic Scaling dengan min_idle_instances diatur ke 3."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Automatic Scaling di App Engine menyesuaikan jumlah instance secara dinamis mengikuti laju request, dan parameter min_idle_instances: 3 menjaga minimal 3 instance tambahan tetap siaga agar lonjakan trafik tertangani tanpa latensi cold start.",
+    "optionExplanations": {
+      "A": "Salah. Basic Scaling tidak menskalakan berdasar request rate tinggi dan max_instances membatasi batas atas instance.",
+      "B": "Salah. Basic Scaling hanya mematikan instance saat tidak aktif dan tidak menyediakan penskalaan dinamis berbasis metrik trafik.",
+      "C": "Salah. Manual Scaling menjalankan jumlah instance statis tanpa menyesuaikan perubahan laju request.",
+      "D": "Benar. Automatic Scaling dengan min_idle_instances: 3 mendukung penskalaan dinamis sekaligus memastikan 3 instance idle selalu siaga."
+    },
+    "sourceUrl": "https://cloud.google.com/appengine/docs/standard/python/config/appref",
+    "verifiedAt": "2026-12-14",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "user-provided-practice-bank"
   }
 ]
