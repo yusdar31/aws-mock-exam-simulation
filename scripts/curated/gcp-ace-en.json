@@ -6238,5 +6238,1025 @@
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_en_149",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Your organization has hundreds of projects and needs to identify all Compute Engine instances that use an outdated machine image across folders and projects. You want to query resource metadata centrally without manually connecting to each project. What should you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Asset Inventory to search and export resource metadata across the organization."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Monitoring uptime checks to enumerate all VM images."
+      },
+      {
+        "id": "C",
+        "text": "Cloud Billing export to BigQuery because it contains complete VM configuration metadata."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Logging log-based metrics to discover every VM image currently deployed."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Cloud Asset Inventory provides inventory, search, export, and analysis of Google Cloud resource metadata at supported scopes such as projects, folders, and organizations. It is designed for centralized asset discovery and governance. Monitoring, billing exports, and logs serve different purposes and do not provide a complete resource inventory.",
+    "optionExplanations": {
+      "A": "Correct. Cloud Asset Inventory can search asset types and resource properties across a selected scope, subject to the caller's permissions.",
+      "B": "Incorrect. Uptime checks test reachability and availability; they are not a resource inventory system.",
+      "C": "Incorrect. Billing export contains billing and usage records, not a complete configuration inventory of VM images.",
+      "D": "Incorrect. Logs may contain events about resources but are not a reliable current-state inventory."
+    },
+    "sourceUrl": "https://cloud.google.com/asset-inventory/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_150",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "A company wants employees to access Google Cloud using identities from its external corporate identity provider. The company does not want to create or synchronize individual Google user accounts for every employee. Which solution should you configure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Workload Identity Federation for every employee's browser session."
+      },
+      {
+        "id": "B",
+        "text": "Workforce Identity Federation with the external identity provider."
+      },
+      {
+        "id": "C",
+        "text": "OS Login with a shared Linux account."
+      },
+      {
+        "id": "D",
+        "text": "Create a service account key for each employee and distribute the JSON key."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Workforce Identity Federation lets users authenticate to Google Cloud using identities from an external identity provider, without requiring each person to have a Google identity. IAM permissions can then be granted to federated principals or groups. Workload Identity Federation is intended for workloads such as applications and CI/CD systems, not human workforce access.",
+    "optionExplanations": {
+      "A": "Incorrect. Workload Identity Federation is for workloads, not workforce users.",
+      "B": "Correct. Workforce Identity Federation is designed for human users from an external identity provider.",
+      "C": "Incorrect. OS Login manages SSH access to Linux VMs and does not federate workforce identities for general Google Cloud access.",
+      "D": "Incorrect. Long-lived service account keys are not an appropriate human identity solution and create credential-management risk."
+    },
+    "sourceUrl": "https://cloud.google.com/iam/docs/workforce-identity-federation",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_151",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "An administrator needs to review resource configurations and receive AI-assisted recommendations about resources across a Google Cloud environment. The administrator wants to use the Google Cloud console's native asset-analysis capabilities. Which combination best fits this requirement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Trace and Cloud Profiler."
+      },
+      {
+        "id": "B",
+        "text": "Cloud NAT and Cloud DNS."
+      },
+      {
+        "id": "C",
+        "text": "Cloud Asset Inventory and Gemini Cloud Assist."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Scheduler and Pub/Sub."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "The current ACE exam guide includes configuring Cloud Asset Inventory and using Gemini Cloud Assist to analyze resources. Cloud Asset Inventory provides resource metadata and discovery; Gemini Cloud Assist can help analyze and reason about the environment. The other options solve networking, application diagnostics, or scheduling problems.",
+    "optionExplanations": {
+      "A": "Incorrect. These tools help diagnose application performance, not inventory cloud resources.",
+      "B": "Incorrect. These are networking services and do not provide organization-wide asset analysis.",
+      "C": "Correct. This combination aligns with centralized asset discovery and AI-assisted resource analysis.",
+      "D": "Incorrect. These services coordinate scheduled and event-driven tasks."
+    },
+    "sourceUrl": "https://cloud.google.com/asset-inventory/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_152",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "A project team must deploy a new Google Cloud product in a specific region. Before designing the deployment, you need to confirm whether the product is available in that region and whether the required quota is sufficient. What should you do first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the project to another folder because quotas are inherited from folders."
+      },
+      {
+        "id": "B",
+        "text": "Deploy the product in the region and rely on automatic quota expansion."
+      },
+      {
+        "id": "C",
+        "text": "Create a Cloud NAT gateway because regional products require NAT."
+      },
+      {
+        "id": "D",
+        "text": "Check the product's locations documentation and the project's quotas, then request a quota increase if needed."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Product availability differs by service and location, and quotas can constrain deployment even when a product is available. Verify supported locations and inspect project quotas before implementation. If the required quota is insufficient, request an increase through the applicable quota process.",
+    "optionExplanations": {
+      "A": "Incorrect. Moving a project between folders does not automatically increase its service quota.",
+      "B": "Incorrect. Quotas are not generally increased automatically, and the service may not be available in the selected region.",
+      "C": "Incorrect. Cloud NAT provides outbound connectivity for private resources; it does not enable regional product availability or increase quota.",
+      "D": "Correct. Confirm both regional availability and quota before committing to the design."
+    },
+    "sourceUrl": "https://cloud.google.com/docs/quotas/view-manage",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_153",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A latency-sensitive database workload requires block storage with very high IOPS and throughput, and the workload may need storage performance to be provisioned independently from VM size. Which Compute Engine storage option should you evaluate?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Google Cloud Hyperdisk."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Storage Archive."
+      },
+      {
+        "id": "C",
+        "text": "Filestore Basic HDD."
+      },
+      {
+        "id": "D",
+        "text": "A local SSD that is automatically replicated across regions."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Hyperdisk is a high-performance block-storage family for Compute Engine that supports configurable performance characteristics for supported Hyperdisk types. Cloud Storage is object storage, Filestore is managed file storage, and local SSD is physically attached ephemeral storage rather than a replicated regional persistent disk.",
+    "optionExplanations": {
+      "A": "Correct. Hyperdisk is designed for high-performance block storage and supports performance configuration for applicable types.",
+      "B": "Incorrect. Archive is an object-storage class for infrequently accessed data, not VM block storage.",
+      "C": "Incorrect. Filestore provides managed NFS file storage, not high-performance block volumes attached as VM disks.",
+      "D": "Incorrect. Local SSD is ephemeral and is not automatically replicated across regions."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/disks/hyperdisks",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_154",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A business-critical Compute Engine VM must keep its data disk available after a zonal failure. The application can be restarted on another VM in the same region, and the team wants a persistent block disk with regional replication. Which disk type should you choose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Local SSD."
+      },
+      {
+        "id": "B",
+        "text": "Regional Persistent Disk."
+      },
+      {
+        "id": "C",
+        "text": "A zonal Persistent Disk in the same zone as the VM."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Storage Standard bucket mounted as a raw block device."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Regional Persistent Disk synchronously replicates data between two zones in the same region and can be attached to a VM in either replica zone, subject to the supported attachment configuration. A zonal disk is tied to one zone, local SSD is ephemeral, and Cloud Storage is object storage rather than a native block disk.",
+    "optionExplanations": {
+      "A": "Incorrect. Local SSD is ephemeral and does not provide the required persistent regional replication.",
+      "B": "Correct. Regional Persistent Disk provides block-storage replication across zones within a region.",
+      "C": "Incorrect. A zonal disk does not provide the specified cross-zone disk replication.",
+      "D": "Incorrect. Cloud Storage is object storage and is not a raw Compute Engine block disk."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/disks/regional-persistent-disk",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_155",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A research team trains a deep learning model using large tensor operations and needs hardware optimized for matrix computations. The team wants to choose between GPUs and TPUs. Which statement is most accurate?",
+    "options": [
+      {
+        "id": "A",
+        "text": "GPUs can only accelerate graphics rendering and cannot be used for machine learning."
+      },
+      {
+        "id": "B",
+        "text": "TPUs are general-purpose replacements for all Compute Engine CPU workloads."
+      },
+      {
+        "id": "C",
+        "text": "TPUs are specialized accelerators for machine learning tensor workloads, while GPUs provide broader parallel-computing capabilities and are also widely used for ML."
+      },
+      {
+        "id": "D",
+        "text": "A TPU is required for every GKE cluster that runs a containerized application."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "TPUs are Google's application-specific accelerators designed for machine learning workloads, especially tensor operations. GPUs are general-purpose parallel accelerators used for graphics, scientific computing, and many ML workloads. The correct accelerator depends on framework support, workload characteristics, availability, and cost.",
+    "optionExplanations": {
+      "A": "Incorrect. GPUs are widely used to accelerate machine learning and scientific workloads.",
+      "B": "Incorrect. TPUs do not replace general-purpose CPUs for arbitrary workloads.",
+      "C": "Correct. This accurately distinguishes the specialized ML focus of TPUs from the broader parallel-computing use of GPUs.",
+      "D": "Incorrect. Most GKE workloads do not require TPUs; accelerator selection depends on the workload."
+    },
+    "sourceUrl": "https://cloud.google.com/tpu/docs/intro-to-tpu",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_156",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A company is migrating a large collection of files from an on-premises NFS server to Google Cloud. Applications running on Compute Engine must continue to access the data through a managed NFS file system. Which service should you select?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pub/Sub."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Storage Archive."
+      },
+      {
+        "id": "C",
+        "text": "BigQuery."
+      },
+      {
+        "id": "D",
+        "text": "Filestore."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Filestore provides managed file storage with NFS access for applications that require a shared file system. Cloud Storage is object storage, BigQuery is an analytics data warehouse, and Pub/Sub is a messaging service.",
+    "optionExplanations": {
+      "A": "Incorrect. Pub/Sub is for asynchronous messaging and event delivery.",
+      "B": "Incorrect. Cloud Storage Archive stores objects and does not provide a native NFS file system.",
+      "C": "Incorrect. BigQuery is for analytical queries, not shared application file storage.",
+      "D": "Correct. Filestore is managed NFS file storage and is suitable for shared file-system workloads."
+    },
+    "sourceUrl": "https://cloud.google.com/filestore/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_157",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "An application needs a low-latency in-memory key-value store for caching frequently accessed session data. The data can be reconstructed if the cache is lost. Which Google Cloud service is the best fit?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Memorystore."
+      },
+      {
+        "id": "B",
+        "text": "Cloud SQL."
+      },
+      {
+        "id": "C",
+        "text": "Cloud Storage."
+      },
+      {
+        "id": "D",
+        "text": "BigQuery."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Memorystore provides managed in-memory data stores, including Redis and Memcached offerings, for low-latency caching and session use cases. Cloud SQL is a relational database, Cloud Storage is object storage, and BigQuery is an analytical data warehouse.",
+    "optionExplanations": {
+      "A": "Correct. Memorystore is designed for managed in-memory caching and low-latency key-value access.",
+      "B": "Incorrect. Cloud SQL is a relational database and is not the intended in-memory cache service.",
+      "C": "Incorrect. Cloud Storage is object storage and has a different access model and latency profile.",
+      "D": "Incorrect. BigQuery is designed for analytics, not application session caching."
+    },
+    "sourceUrl": "https://cloud.google.com/memorystore/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_158",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A company receives several terabytes of data from an on-premises data center and wants to move it to Cloud Storage over the network. The migration must be scheduled and managed as a recurring transfer job rather than implemented with custom scripts. Which service should you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud CDN."
+      },
+      {
+        "id": "B",
+        "text": "Storage Transfer Service."
+      },
+      {
+        "id": "C",
+        "text": "Cloud DNS."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Scheduler alone."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Storage Transfer Service manages transfers to Cloud Storage from on-premises file systems, other cloud providers, and other supported sources. It supports managed transfer jobs and scheduling. Cloud Scheduler can trigger jobs but does not itself transfer data.",
+    "optionExplanations": {
+      "A": "Incorrect. Cloud CDN caches content for delivery; it is not a data migration service.",
+      "B": "Correct. Storage Transfer Service is designed for managed large-scale data movement into Cloud Storage.",
+      "C": "Incorrect. Cloud DNS provides DNS resolution and does not transfer object data.",
+      "D": "Incorrect. Cloud Scheduler schedules actions but does not perform the transfer by itself."
+    },
+    "sourceUrl": "https://cloud.google.com/storage-transfer/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_159",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A company must connect its on-premises data center to Google Cloud with predictable high bandwidth and low latency. The connection should not traverse the public internet. Which solution should you evaluate?",
+    "options": [
+      {
+        "id": "A",
+        "text": "VPC Network Peering between two Google Cloud VPC networks."
+      },
+      {
+        "id": "B",
+        "text": "Cloud NAT."
+      },
+      {
+        "id": "C",
+        "text": "Cloud Interconnect."
+      },
+      {
+        "id": "D",
+        "text": "Cloud CDN."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Cloud Interconnect provides dedicated or partner-provided connectivity between an on-premises network and Google's network, avoiding the public internet path. Cloud VPN uses encrypted tunnels over the internet, Cloud NAT provides outbound internet translation, and VPC Network Peering connects VPC networks rather than an on-premises data center directly.",
+    "optionExplanations": {
+      "A": "Incorrect. VPC Network Peering connects VPC networks and does not itself provide on-premises connectivity.",
+      "B": "Incorrect. Cloud NAT provides outbound internet access for resources without external IP addresses.",
+      "C": "Correct. Cloud Interconnect is the appropriate family of services for private, high-capacity connectivity to Google Cloud.",
+      "D": "Incorrect. Cloud CDN accelerates content delivery and is unrelated to private hybrid connectivity."
+    },
+    "sourceUrl": "https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_160",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "multiple",
+    "prompt": "A security team is implementing centralized network policy for workloads across multiple VPCs. They need policy rules that can target resources using secure Tags and service accounts, and they need both ingress and egress controls. Which two capabilities should they evaluate? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Storage Object Lifecycle Management."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Next Generation Firewall policies."
+      },
+      {
+        "id": "C",
+        "text": "Cloud CDN signed URLs."
+      },
+      {
+        "id": "D",
+        "text": "Secure Tags for policy targeting."
+      },
+      {
+        "id": "E",
+        "text": "BigQuery row-level security."
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "Cloud NGFW policies provide centralized firewall policy capabilities, and secure Tags can be used to target resources in supported policy rules. Service accounts can also be used as targets in applicable firewall rules. The other options govern object retention, content delivery, or data access in BigQuery.",
+    "optionExplanations": {
+      "A": "Incorrect. Lifecycle Management controls object transitions and deletion in Cloud Storage.",
+      "B": "Correct. Cloud NGFW provides advanced firewall policy capabilities, including ingress and egress policy controls.",
+      "C": "Incorrect. Signed URLs control access to content delivery or storage objects, not VPC firewall policy.",
+      "D": "Correct. Secure Tags provide a centrally managed way to identify resources for policy targeting where supported.",
+      "E": "Incorrect. BigQuery row-level security controls access to table rows, not network traffic."
+    },
+    "sourceUrl": "https://cloud.google.com/firewall/docs/firewall-policies-overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_161",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A company operates latency-sensitive applications and wants to understand the difference between Premium and Standard Network Service Tiers. Which statement is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Network Service Tiers determine the IAM permissions granted to a VM."
+      },
+      {
+        "id": "B",
+        "text": "Standard Tier guarantees lower latency because it always uses Google's private backbone end to end."
+      },
+      {
+        "id": "C",
+        "text": "Premium Tier is only available for internal IP addresses."
+      },
+      {
+        "id": "D",
+        "text": "Premium Tier uses Google's global network for traffic, while Standard Tier generally uses the public internet for egress from Google's network."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Premium Tier routes traffic over Google's global network and is designed for performance and global reach. Standard Tier uses the public internet for egress from Google's network and can offer lower cost, with performance characteristics that depend more on internet routing. Network Service Tiers are networking and pricing choices, not IAM controls.",
+    "optionExplanations": {
+      "A": "Incorrect. IAM permissions are managed separately from Network Service Tiers.",
+      "B": "Incorrect. Standard Tier does not guarantee lower latency or end-to-end routing over Google's backbone.",
+      "C": "Incorrect. Network Service Tiers apply to supported external connectivity and are not limited to internal IP addresses.",
+      "D": "Correct. This is the key architectural distinction between Premium and Standard tiers."
+    },
+    "sourceUrl": "https://cloud.google.com/network-tiers/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_162",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A team manages Google Cloud infrastructure with Terraform. A VM was created manually outside Terraform and must now be brought under Terraform management without recreating it. What should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Import the existing VM into Terraform state and then align the configuration with the real resource."
+      },
+      {
+        "id": "B",
+        "text": "Run terraform destroy so Terraform can discover the VM."
+      },
+      {
+        "id": "C",
+        "text": "Delete the VM and rely on terraform plan to recreate the original configuration automatically."
+      },
+      {
+        "id": "D",
+        "text": "Store the VM's IP address in a Terraform variable; this automatically imports the VM."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Terraform import associates an existing remote resource with a Terraform resource address in state. The team must also write matching configuration and review the resulting plan so Terraform does not unintentionally replace or modify the resource. Importing alone does not generate a complete desired configuration in every workflow.",
+    "optionExplanations": {
+      "A": "Correct. Import is the standard approach for bringing an existing supported resource under Terraform state management.",
+      "B": "Incorrect. Destroy removes managed resources; it does not discover and import unmanaged infrastructure.",
+      "C": "Incorrect. Deleting the VM creates unnecessary downtime and Terraform cannot infer every original setting from an IP address.",
+      "D": "Incorrect. A variable stores input data and does not associate a remote resource with Terraform state."
+    },
+    "sourceUrl": "https://cloud.google.com/docs/terraform/resource-management/import",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_163",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "A platform team wants Kubernetes-style declarative configuration to manage Google Cloud resources such as Cloud SQL instances from Kubernetes manifests. Which tool is designed for this approach?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud NAT."
+      },
+      {
+        "id": "B",
+        "text": "Config Connector."
+      },
+      {
+        "id": "C",
+        "text": "Cloud Profiler."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Storage Transfer Service."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Config Connector lets teams manage Google Cloud resources through Kubernetes resource configurations and controllers. It brings Google Cloud resource management into a Kubernetes declarative workflow. The other services solve networking, profiling, or data transfer problems.",
+    "optionExplanations": {
+      "A": "Incorrect. Cloud NAT provides outbound network address translation.",
+      "B": "Correct. Config Connector exposes Google Cloud resources as Kubernetes custom resources managed declaratively.",
+      "C": "Incorrect. Cloud Profiler analyzes application CPU and heap usage.",
+      "D": "Incorrect. Storage Transfer Service moves data into Cloud Storage."
+    },
+    "sourceUrl": "https://cloud.google.com/config-connector/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_164",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "A GKE Autopilot workload is repeatedly denied scheduling because its Pod resource requests are too high for the intended workload. You want to inspect and adjust the resource requests so Autopilot can provision appropriate resources. Which Kubernetes configuration should you review?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The ConfigMap name only."
+      },
+      {
+        "id": "B",
+        "text": "The Service type LoadBalancer field only."
+      },
+      {
+        "id": "C",
+        "text": "The Pod container resources.requests and resources.limits fields."
+      },
+      {
+        "id": "D",
+        "text": "The Ingress TLS certificate only."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "GKE Autopilot uses Pod resource requests to determine the resources to provision and schedule. Review CPU and memory requests and limits in the Pod specification, then adjust them to the application's actual requirements and Autopilot constraints. Service, ConfigMap, and Ingress settings do not define Pod compute requests.",
+    "optionExplanations": {
+      "A": "Incorrect. ConfigMaps provide configuration data and do not set container resource requests.",
+      "B": "Incorrect. Service type controls service exposure and load balancing, not Pod CPU or memory requests.",
+      "C": "Correct. Pod container resource requests and limits determine scheduling and resource allocation behavior.",
+      "D": "Incorrect. Ingress TLS configuration secures HTTP traffic and does not affect Pod scheduling resources."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-resource-requests",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_165",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "A GKE application must automatically increase the number of Pod replicas when average CPU utilization rises, while the cluster has enough node capacity to schedule them. Which Kubernetes autoscaling component should you configure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A DaemonSet."
+      },
+      {
+        "id": "B",
+        "text": "Vertical Pod Autoscaler (VPA) only."
+      },
+      {
+        "id": "C",
+        "text": "Cluster DNS."
+      },
+      {
+        "id": "D",
+        "text": "Horizontal Pod Autoscaler (HPA)."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Horizontal Pod Autoscaler adjusts the number of Pod replicas based on observed metrics such as CPU utilization. Vertical Pod Autoscaler recommends or adjusts resource requests and limits rather than scaling replica count. Node autoscaling is a separate mechanism that changes the number of cluster nodes when capacity is insufficient.",
+    "optionExplanations": {
+      "A": "Incorrect. A DaemonSet schedules a Pod on eligible nodes and is not a general replica autoscaler.",
+      "B": "Incorrect. VPA focuses on per-Pod resource sizing, not replica count.",
+      "C": "Incorrect. Cluster DNS provides name resolution for workloads.",
+      "D": "Correct. HPA changes the replica count based on metrics."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_166",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "A new Cloud Run revision has passed testing. You want to send 10% of production traffic to the new revision and keep 90% on the previous revision while monitoring the rollout. What should you configure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Traffic splitting between the Cloud Run revisions."
+      },
+      {
+        "id": "B",
+        "text": "A Cloud Storage lifecycle rule."
+      },
+      {
+        "id": "C",
+        "text": "A new VPC subnet with a larger IP range."
+      },
+      {
+        "id": "D",
+        "text": "A service account key rotation schedule."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Cloud Run supports traffic allocation across revisions. Assigning 10% of traffic to the new revision and 90% to the previous revision enables a gradual rollout. This is a deployment and release-management capability, not a storage, subnet, or credential-management feature.",
+    "optionExplanations": {
+      "A": "Correct. Traffic splitting lets you gradually shift a percentage of requests between revisions.",
+      "B": "Incorrect. Lifecycle rules manage object transitions and deletion in Cloud Storage.",
+      "C": "Incorrect. Subnet sizing does not control Cloud Run revision traffic allocation.",
+      "D": "Incorrect. Key rotation does not route application requests between revisions."
+    },
+    "sourceUrl": "https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_167",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "A company must encrypt data stored in a supported Google Cloud database using keys that it controls and manages in Cloud Key Management Service. Which encryption approach should you configure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Customer-supplied encryption keys (CSEK) for every database query."
+      },
+      {
+        "id": "B",
+        "text": "Customer-managed encryption keys (CMEK)."
+      },
+      {
+        "id": "C",
+        "text": "TLS certificates only."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Armor security policies."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "CMEK allows a supported Google Cloud service to use encryption keys that the customer manages in Cloud KMS. The service still performs encryption and decryption operations, while the customer controls key lifecycle and access. TLS protects data in transit, while Cloud Armor protects applications from network-based threats.",
+    "optionExplanations": {
+      "A": "Incorrect. CSEK is not the standard approach for database CMEK integration and is not supplied for every query.",
+      "B": "Correct. CMEK integrates supported services with customer-controlled Cloud KMS keys for data-at-rest encryption.",
+      "C": "Incorrect. TLS protects data in transit and does not replace encryption-at-rest key management.",
+      "D": "Incorrect. Cloud Armor is an application security service, not an encryption key management solution."
+    },
+    "sourceUrl": "https://cloud.google.com/kms/docs/cmek",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_168",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "A database operations team manages Cloud SQL, Spanner, AlloyDB, and other database services across several projects. They need a centralized view of database inventory, health, and fleet-level recommendations. Which Google Cloud capability should they use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Build."
+      },
+      {
+        "id": "B",
+        "text": "Cloud CDN."
+      },
+      {
+        "id": "C",
+        "text": "Database Center."
+      },
+      {
+        "id": "D",
+        "text": "Cloud DNS."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Database Center provides a centralized view for managing and monitoring the Google Cloud database fleet, including inventory and database health insights for supported services. The other options provide content delivery, CI/CD builds, and DNS services.",
+    "optionExplanations": {
+      "A": "Incorrect. Cloud Build runs build and deployment workflows.",
+      "B": "Incorrect. Cloud CDN caches and delivers content closer to users.",
+      "C": "Correct. Database Center is designed to provide a fleet-level view of Google Cloud databases.",
+      "D": "Incorrect. Cloud DNS provides managed DNS resolution."
+    },
+    "sourceUrl": "https://cloud.google.com/database-center/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_169",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Users report that a web application has become slow. CPU utilization on the VM is low, but you suspect long request latency caused by database queries. You need distributed request traces to identify where time is spent across application components. Which tool should you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Asset Inventory."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Profiler."
+      },
+      {
+        "id": "C",
+        "text": "Cloud DNS."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Trace."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Cloud Trace collects and analyzes distributed traces to show request latency and time spent across services. Cloud Profiler focuses on CPU and heap profiling, Cloud DNS resolves names, and Cloud Asset Inventory searches resource metadata.",
+    "optionExplanations": {
+      "A": "Incorrect. Cloud Asset Inventory is for resource inventory and metadata analysis.",
+      "B": "Incorrect. Cloud Profiler identifies code-level CPU and memory consumption, not end-to-end distributed request timing.",
+      "C": "Incorrect. Cloud DNS handles DNS resolution and is not an application tracing tool.",
+      "D": "Correct. Cloud Trace helps identify latency across distributed application requests and services."
+    },
+    "sourceUrl": "https://cloud.google.com/trace/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_170",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "A team wants to collect Prometheus-format metrics from applications running in GKE and query those metrics using Google Cloud's managed monitoring backend. Which service should they deploy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Google Cloud Managed Service for Prometheus."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Storage Transfer Service."
+      },
+      {
+        "id": "C",
+        "text": "Cloud NAT."
+      },
+      {
+        "id": "D",
+        "text": "Cloud SQL."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Google Cloud Managed Service for Prometheus provides a managed, Prometheus-compatible monitoring solution for collecting and querying metrics from workloads, including GKE. It reduces the need to operate the Prometheus backend yourself.",
+    "optionExplanations": {
+      "A": "Correct. Managed Service for Prometheus supports Prometheus metrics collection and managed storage/query capabilities.",
+      "B": "Incorrect. Storage Transfer Service moves data into Cloud Storage.",
+      "C": "Incorrect. Cloud NAT provides outbound network translation.",
+      "D": "Incorrect. Cloud SQL is a managed relational database service."
+    },
+    "sourceUrl": "https://cloud.google.com/stackdriver/docs/managed-prometheus",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_171",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "multiple",
+    "prompt": "A security analyst needs to investigate which VM communicated with an external IP address and determine whether a firewall rule allowed or denied the traffic. Which two logging capabilities are most relevant? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Storage Object Versioning."
+      },
+      {
+        "id": "B",
+        "text": "BigQuery BI Engine."
+      },
+      {
+        "id": "C",
+        "text": "VPC Flow Logs."
+      },
+      {
+        "id": "D",
+        "text": "Cloud CDN cache invalidation."
+      },
+      {
+        "id": "E",
+        "text": "Firewall Rules Logging."
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "VPC Flow Logs provide network flow telemetry for VM instances and interfaces, while Firewall Rules Logging records traffic that matches configured firewall rules when logging is enabled. Together they help investigate network communication and firewall decisions. The other options do not provide VPC traffic or firewall decision logs.",
+    "optionExplanations": {
+      "A": "Incorrect. Object Versioning preserves prior object generations in Cloud Storage.",
+      "B": "Incorrect. BI Engine accelerates BigQuery analytics queries.",
+      "C": "Correct. VPC Flow Logs provide visibility into network flows associated with VM instances.",
+      "D": "Incorrect. Cache invalidation affects CDN content and does not provide network flow evidence.",
+      "E": "Correct. Firewall Rules Logging records traffic matching firewall rules and can help determine whether rules allowed or denied traffic."
+    },
+    "sourceUrl": "https://cloud.google.com/vpc/docs/flow-logs",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_172",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "A CI/CD pipeline running outside Google Cloud must deploy resources to a Google Cloud project. The security team does not want to create or store a long-lived service account key. The pipeline should obtain short-lived credentials by exchanging its identity from an external identity provider. What should you configure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a service account key and store it permanently in the pipeline repository."
+      },
+      {
+        "id": "B",
+        "text": "Workload Identity Federation and grant the federated principal the required IAM permissions."
+      },
+      {
+        "id": "C",
+        "text": "Enable OS Login on all Compute Engine instances."
+      },
+      {
+        "id": "D",
+        "text": "Create a Cloud NAT gateway and assign it to the pipeline."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Workload Identity Federation lets external workloads exchange credentials from a supported identity provider for short-lived Google Cloud credentials. The federated principal can be granted the minimum required IAM permissions, avoiding long-lived service account keys. This is a recommended pattern for external CI/CD systems.",
+    "optionExplanations": {
+      "A": "Incorrect. Long-lived service account keys increase credential exposure and rotation risks.",
+      "B": "Correct. Workload Identity Federation provides keyless authentication for workloads outside Google Cloud using short-lived credentials.",
+      "C": "Incorrect. OS Login controls SSH access to Linux VMs and does not authenticate an external CI/CD workload.",
+      "D": "Incorrect. Cloud NAT provides network address translation and does not establish workload identity."
+    },
+    "sourceUrl": "https://cloud.google.com/iam/docs/workload-identity-federation",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
   }
 ]

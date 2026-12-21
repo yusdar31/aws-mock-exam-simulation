@@ -6238,5 +6238,1025 @@
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
+  },
+  {
+    "id": "gcp_ace_id_149",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Organisasi Anda memiliki ratusan project dan perlu mengidentifikasi seluruh instance Compute Engine yang memakai machine image lawas lintas folder dan project. Anda ingin menjalankan query metadata resource secara terpusat tanpa perlu masuk ke tiap project satu per satu. Layanan apa yang sebaiknya Anda gunakan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Asset Inventory untuk mencari dan mengekspor metadata resource di seluruh organization."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Monitoring uptime checks untuk mendaftarkan seluruh VM image."
+      },
+      {
+        "id": "C",
+        "text": "Ekspor Cloud Billing ke BigQuery karena menyimpan metadata konfigurasi VM secara lengkap."
+      },
+      {
+        "id": "D",
+        "text": "Log-based metrics di Cloud Logging untuk melacak setiap VM image yang sedang berjalan."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Cloud Asset Inventory menyediakan inventaris, pencarian, ekspor, dan analisis metadata resource Google Cloud pada scope yang didukung seperti project, folder, dan organization. Layanan ini memang dirancang untuk asset discovery dan governance terpusat. Monitoring, ekspor billing, dan log memiliki fungsi berbeda sehingga tidak menyediakan inventaris konfigurasi resource yang lengkap.",
+    "optionExplanations": {
+      "A": "Benar. Cloud Asset Inventory dapat mencari asset type dan properti resource di seluruh scope yang dipilih sesuai permission pemanggil.",
+      "B": "Salah. Uptime checks hanya menguji keterjangkauan dan ketersediaan layanan, bukan sistem inventaris resource.",
+      "C": "Salah. Ekspor billing hanya berisi catatan biaya dan penggunaan, bukan inventaris konfigurasi VM image yang lengkap.",
+      "D": "Salah. Log hanya merekam event terkait resource dan bukan sumber inventaris kondisi terkini yang akurat."
+    },
+    "sourceUrl": "https://cloud.google.com/asset-inventory/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_150",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Sebuah perusahaan ingin karyawannya mengakses Google Cloud menggunakan identity dari identity provider korporat eksternal. Perusahaan tidak ingin membuat atau menyinkronkan akun Google individu untuk setiap karyawan. Solusi apa yang harus Anda konfigurasikan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Workload Identity Federation untuk sesi browser setiap karyawan."
+      },
+      {
+        "id": "B",
+        "text": "Workforce Identity Federation dengan identity provider eksternal."
+      },
+      {
+        "id": "C",
+        "text": "OS Login dengan satu akun Linux bersama."
+      },
+      {
+        "id": "D",
+        "text": "Membuat service account key untuk tiap karyawan lalu membagikan file JSON key tersebut."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Workforce Identity Federation memungkinkan pengguna login ke Google Cloud memakai identity dari identity provider eksternal tanpa perlu memiliki akun Google masing-masing. Permission IAM kemudian dapat diberikan ke federated principal atau group. Sebaliknya, Workload Identity Federation ditujukan untuk workload seperti aplikasi dan pipeline CI/CD, bukan akses manusia.",
+    "optionExplanations": {
+      "A": "Salah. Workload Identity Federation ditujukan untuk workload non-manusia, bukan pengguna karyawan.",
+      "B": "Benar. Workforce Identity Federation memang dirancang untuk akses pengguna manusia dari identity provider eksternal.",
+      "C": "Salah. OS Login mengatur akses SSH ke VM Linux dan tidak memfederasi identity karyawan untuk akses umum Google Cloud.",
+      "D": "Salah. Service account key jangka panjang tidak tepat untuk autentikasi manusia dan menimbulkan risiko pengelolaan credential."
+    },
+    "sourceUrl": "https://cloud.google.com/iam/docs/workforce-identity-federation",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_151",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Seorang administrator perlu meninjau konfigurasi resource sekaligus mendapatkan rekomendasi berbantuan AI di lingkungan Google Cloud. Administrator ingin memanfaatkan fitur analisis aset bawaan di Google Cloud console. Kombinasi layanan mana yang paling sesuai?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Trace dan Cloud Profiler."
+      },
+      {
+        "id": "B",
+        "text": "Cloud NAT dan Cloud DNS."
+      },
+      {
+        "id": "C",
+        "text": "Cloud Asset Inventory dan Gemini Cloud Assist."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Scheduler dan Pub/Sub."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Exam guide ACE terbaru mencakup konfigurasi Cloud Asset Inventory dan penggunaan Gemini Cloud Assist untuk menganalisis resource. Cloud Asset Inventory menyediakan metadata dan penemuan resource, sedangkan Gemini Cloud Assist membantu menganalisis kondisi environment tersebut. Pilihan lain ditujukan untuk networking, diagnostik performa aplikasi, atau penjadwalan.",
+    "optionExplanations": {
+      "A": "Salah. Keduanya dipakai untuk mendiagnosis performa aplikasi, bukan inventarisasi resource cloud.",
+      "B": "Salah. Keduanya layanan networking dan tidak menyediakan analisis aset di tingkat organization.",
+      "C": "Benar. Kombinasi ini sesuai untuk inventaris aset terpusat dan analisis resource berbantuan AI.",
+      "D": "Salah. Keduanya dipakai untuk mengatur tugas terjadwal dan event-driven messaging."
+    },
+    "sourceUrl": "https://cloud.google.com/asset-inventory/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_152",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "type": "single",
+    "prompt": "Tim project harus men-deploy produk Google Cloud baru di region tertentu. Sebelum merancang arsitektur deployment, Anda perlu memastikan apakah produk tersebut tersedia di region itu dan apakah quota yang tersedia mencukupi. Langkah apa yang harus Anda lakukan pertama kali?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pindahkan project ke folder lain karena quota diwariskan dari folder."
+      },
+      {
+        "id": "B",
+        "text": "Langsung deploy produk di region tersebut dan mengandalkan kenaikan quota otomatis."
+      },
+      {
+        "id": "C",
+        "text": "Buat Cloud NAT gateway karena produk regional membutuhkan NAT."
+      },
+      {
+        "id": "D",
+        "text": "Cek dokumentasi lokasi produk dan quota project, lalu ajukan kenaikan quota jika diperlukan."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Ketersediaan produk berbeda antar layanan dan lokasi, dan quota dapat menghambat deployment meskipun produknya tersedia. Verifikasi lokasi yang didukung dan periksa quota project sebelum mulai implementasi. Jika quota belum mencukupi, ajukan permohonan kenaikan melalui prosedur quota yang berlaku.",
+    "optionExplanations": {
+      "A": "Salah. Memindahkan project antar folder tidak otomatis menaikkan service quota.",
+      "B": "Salah. Quota pada umumnya tidak naik secara otomatis, dan layanan belum tentu tersedia di region pilihan.",
+      "C": "Salah. Cloud NAT menyediakan koneksi keluar untuk resource privat; layanan ini tidak mengatur ketersediaan produk maupun menambah quota.",
+      "D": "Benar. Pastikan ketersediaan regional dan kecukupan quota terlebih dahulu sebelum menetapkan desain."
+    },
+    "sourceUrl": "https://cloud.google.com/docs/quotas/view-manage",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_153",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Workload database yang sensitif terhadap latency membutuhkan block storage dengan IOPS dan throughput sangat tinggi, serta performa storage yang mungkin perlu diatur terpisah dari ukuran VM. Opsi storage Compute Engine mana yang sebaiknya Anda evaluasi?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Google Cloud Hyperdisk."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Storage Archive."
+      },
+      {
+        "id": "C",
+        "text": "Filestore Basic HDD."
+      },
+      {
+        "id": "D",
+        "text": "Local SSD yang direplikasi otomatis lintas region."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Hyperdisk adalah keluarga block storage berperforma tinggi untuk Compute Engine yang mendukung pengaturan karakteristik performa sesuai tipe Hyperdisk yang dipakai. Cloud Storage adalah object storage, Filestore adalah managed file storage, dan local SSD bersifat ephemeral yang terpasang langsung di host sehingga bukan disk regional yang direplikasi.",
+    "optionExplanations": {
+      "A": "Benar. Hyperdisk dirancang untuk block storage berperforma tinggi dengan opsi konfigurasi performa pada tipe yang mendukung.",
+      "B": "Salah. Archive adalah storage class untuk object storage jarang diakses, bukan block storage VM.",
+      "C": "Salah. Filestore menyediakan file storage NFS terkelola, bukan block volume berperforma tinggi untuk disk VM.",
+      "D": "Salah. Local SSD bersifat sementara (ephemeral) dan tidak direplikasi otomatis lintas region."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/disks/hyperdisks",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_154",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Sebuah VM Compute Engine yang kritikal harus menjaga data disk tetap tersedia saat terjadi kegagalan pada satu zone. Aplikasi dapat dijalankan ulang di VM lain pada region yang sama, dan tim membutuhkan persistent block disk dengan replikasi regional. Tipe disk apa yang harus Anda pilih?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Local SSD."
+      },
+      {
+        "id": "B",
+        "text": "Regional Persistent Disk."
+      },
+      {
+        "id": "C",
+        "text": "Zonal Persistent Disk di zone yang sama dengan VM."
+      },
+      {
+        "id": "D",
+        "text": "Bucket Cloud Storage Standard yang di-mount sebagai raw block device."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Regional Persistent Disk mereplikasi data secara sinkron di antara dua zone dalam region yang sama dan dapat dipasang ke VM di salah satu zone replika sesuai konfigurasi attachment yang didukung. Zonal disk hanya berada di satu zone, local SSD bersifat ephemeral, dan Cloud Storage adalah object storage bukan native block disk.",
+    "optionExplanations": {
+      "A": "Salah. Local SSD bersifat sementara dan tidak memberikan replikasi regional yang persisten.",
+      "B": "Benar. Regional Persistent Disk menyediakan replikasi block storage lintas zone dalam satu region.",
+      "C": "Salah. Zonal disk tidak memiliki replikasi lintas zone yang diminta.",
+      "D": "Salah. Cloud Storage adalah object storage, bukan raw block disk Compute Engine."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/disks/regional-persistent-disk",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_155",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Tim riset sedang melatih model deep learning dengan operasi tensor berskala besar dan membutuhkan hardware yang dioptimalkan untuk komputasi matriks. Mereka ingin membandingkan GPU dan TPU. Pernyataan mana yang paling tepat?",
+    "options": [
+      {
+        "id": "A",
+        "text": "GPU hanya dapat mempercepat rendering grafis dan tidak bisa dipakai untuk machine learning."
+      },
+      {
+        "id": "B",
+        "text": "TPU adalah pengganti serba guna untuk seluruh workload CPU di Compute Engine."
+      },
+      {
+        "id": "C",
+        "text": "TPU adalah akselerator khusus untuk workload tensor machine learning, sedangkan GPU menyediakan komputasi paralel yang lebih luas dan juga banyak digunakan untuk ML."
+      },
+      {
+        "id": "D",
+        "text": "Setiap cluster GKE yang menjalankan aplikasi container wajib menggunakan TPU."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "TPU adalah akselerator khusus buatan Google yang dirancang untuk workload machine learning, terutama operasi tensor. GPU adalah akselerator paralel serba guna untuk grafis, komputasi ilmiah, dan berbagai workload ML. Pemilihan akselerator bergantung pada dukungan framework, karakter workload, ketersediaan, dan biaya.",
+    "optionExplanations": {
+      "A": "Salah. GPU digunakan secara luas untuk mempercepat pelatihan ML dan komputasi ilmiah.",
+      "B": "Salah. TPU tidak menggantikan CPU serba guna untuk sembarang workload.",
+      "C": "Benar. Pernyataan ini membedakan fokus khusus TPU pada ML tensor dengan cakupan komputasi paralel GPU yang lebih luas.",
+      "D": "Salah. Sebagian besar workload GKE tidak membutuhkan TPU; pilihan akselerator bergantung kebutuhan aplikasi."
+    },
+    "sourceUrl": "https://cloud.google.com/tpu/docs/intro-to-tpu",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_156",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Sebuah perusahaan memigrasikan banyak file dari server NFS on-premises ke Google Cloud. Aplikasi yang berjalan di Compute Engine harus tetap mengakses data tersebut melalui managed NFS file system. Layanan mana yang sebaiknya Anda pilih?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pub/Sub."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Storage Archive."
+      },
+      {
+        "id": "C",
+        "text": "BigQuery."
+      },
+      {
+        "id": "D",
+        "text": "Filestore."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Filestore menyediakan file storage terkelola dengan akses NFS untuk aplikasi yang membutuhkan shared file system. Cloud Storage adalah object storage, BigQuery adalah analytics data warehouse, dan Pub/Sub adalah layanan messaging.",
+    "optionExplanations": {
+      "A": "Salah. Pub/Sub digunakan untuk messaging asinkron dan pengiriman event.",
+      "B": "Salah. Cloud Storage Archive menyimpan object dan tidak menyediakan native NFS file system.",
+      "C": "Salah. BigQuery ditujukan untuk query analitik, bukan shared file storage aplikasi.",
+      "D": "Benar. Filestore adalah managed NFS file storage yang cocok untuk workload shared file system."
+    },
+    "sourceUrl": "https://cloud.google.com/filestore/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_157",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Sebuah aplikasi membutuhkan in-memory key-value store ber-latency rendah untuk caching data session yang sering diakses. Data tersebut dapat dibuat ulang jika cache hilang. Layanan Google Cloud mana yang paling cocok?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Memorystore."
+      },
+      {
+        "id": "B",
+        "text": "Cloud SQL."
+      },
+      {
+        "id": "C",
+        "text": "Cloud Storage."
+      },
+      {
+        "id": "D",
+        "text": "BigQuery."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Memorystore menyediakan managed in-memory data store, termasuk opsi Redis dan Memcached, untuk kebutuhan caching dan session ber-latency rendah. Cloud SQL adalah relational database, Cloud Storage adalah object storage, dan BigQuery adalah data warehouse analitik.",
+    "optionExplanations": {
+      "A": "Benar. Memorystore dirancang untuk managed in-memory caching dan akses key-value ber-latency rendah.",
+      "B": "Salah. Cloud SQL adalah relational database sehingga bukan layanan khusus untuk in-memory cache.",
+      "C": "Salah. Cloud Storage adalah object storage dengan model akses dan profil latency yang berbeda.",
+      "D": "Salah. BigQuery ditujukan untuk analitik, bukan caching session aplikasi."
+    },
+    "sourceUrl": "https://cloud.google.com/memorystore/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_158",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Sebuah perusahaan menerima beberapa terabyte data dari data center on-premises dan ingin memindahkannya ke Cloud Storage melalui jaringan. Migrasi harus dijadwalkan dan dikelola sebagai transfer job berulang, tanpa membuat script kustom. Layanan apa yang harus Anda gunakan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud CDN."
+      },
+      {
+        "id": "B",
+        "text": "Storage Transfer Service."
+      },
+      {
+        "id": "C",
+        "text": "Cloud DNS."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Scheduler saja."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Storage Transfer Service mengelola transfer data ke Cloud Storage dari file system on-premises, penyedia cloud lain, maupun sumber yang didukung lainnya, lengkap dengan fitur penjadwalan job. Cloud Scheduler dapat memicu eksekusi job, tetapi tidak memindahkan data itu sendiri.",
+    "optionExplanations": {
+      "A": "Salah. Cloud CDN berfungsi meng-cache konten untuk distribusi ke pengguna, bukan layanan migrasi data.",
+      "B": "Benar. Storage Transfer Service memang dibuat untuk pemindahan data skala besar terkelola ke Cloud Storage.",
+      "C": "Salah. Cloud DNS menangani resolusi DNS dan tidak mentransfer data object.",
+      "D": "Salah. Cloud Scheduler hanya menjadwalkan aksi dan tidak melakukan transfer data secara langsung."
+    },
+    "sourceUrl": "https://cloud.google.com/storage-transfer/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_159",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Sebuah perusahaan harus menghubungkan data center on-premises ke Google Cloud dengan bandwidth tinggi yang stabil dan latency rendah. Koneksi tersebut tidak boleh melewati internet publik. Solusi mana yang sebaiknya Anda evaluasi?",
+    "options": [
+      {
+        "id": "A",
+        "text": "VPC Network Peering di antara dua jaringan VPC Google Cloud."
+      },
+      {
+        "id": "B",
+        "text": "Cloud NAT."
+      },
+      {
+        "id": "C",
+        "text": "Cloud Interconnect."
+      },
+      {
+        "id": "D",
+        "text": "Cloud CDN."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Cloud Interconnect menyediakan konektivitas dedicated atau melalui partner antara jaringan on-premises dan jaringan Google tanpa melewati jalur internet publik. Cloud VPN menggunakan tunnel terenkripsi melalui internet, Cloud NAT menangani translasi koneksi keluar ke internet, dan VPC Network Peering menghubungkan antar VPC.",
+    "optionExplanations": {
+      "A": "Salah. VPC Network Peering menghubungkan antar VPC Google Cloud, bukan koneksi langsung dari on-premises.",
+      "B": "Salah. Cloud NAT menyediakan akses keluar ke internet bagi resource tanpa external IP.",
+      "C": "Benar. Cloud Interconnect adalah layanan yang tepat untuk konektivitas privat berkapasitas tinggi ke Google Cloud.",
+      "D": "Salah. Cloud CDN mempercepat pengiriman konten dan tidak terkait dengan konektivitas hybrid privat."
+    },
+    "sourceUrl": "https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_160",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "multiple",
+    "prompt": "Tim security sedang menerapkan network policy terpusat untuk workload lintas beberapa VPC. Mereka memerlukan aturan policy yang dapat menargetkan resource memakai secure Tags dan service accounts, sekaligus mendukung kontrol ingress maupun egress. Dua kemampuan mana yang sebaiknya dievaluasi? (Pilih dua.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Storage Object Lifecycle Management."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Next Generation Firewall policies."
+      },
+      {
+        "id": "C",
+        "text": "Cloud CDN signed URLs."
+      },
+      {
+        "id": "D",
+        "text": "Secure Tags untuk penargetan policy."
+      },
+      {
+        "id": "E",
+        "text": "BigQuery row-level security."
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "Cloud NGFW policies menyediakan kemampuan firewall policy terpusat, dan secure Tags dapat dipakai untuk menargetkan resource pada aturan policy yang didukung. Service accounts juga dapat dijadikan target pada aturan firewall yang relevan. Opsi lain mengatur retensi objek, distribusi konten, atau akses data di BigQuery.",
+    "optionExplanations": {
+      "A": "Salah. Lifecycle Management mengatur transisi dan penghapusan object di Cloud Storage.",
+      "B": "Benar. Cloud NGFW menyediakan kemampuan firewall policy lanjutan termasuk kontrol ingress dan egress.",
+      "C": "Salah. Signed URLs mengontrol akses ke konten CDN atau storage object, bukan firewall policy VPC.",
+      "D": "Benar. Secure Tags memberi mekanisme terkelola secara terpusat untuk mengidentifikasi resource target policy.",
+      "E": "Salah. BigQuery row-level security membatasi akses baris tabel, bukan traffic jaringan."
+    },
+    "sourceUrl": "https://cloud.google.com/firewall/docs/firewall-policies-overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_161",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Sebuah perusahaan menjalankan aplikasi sensitif latency dan ingin memahami perbedaan antara Premium dan Standard Network Service Tiers. Pernyataan mana yang benar?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Network Service Tiers menentukan IAM permission yang diberikan ke sebuah VM."
+      },
+      {
+        "id": "B",
+        "text": "Standard Tier menjamin latency lebih rendah karena selalu melewati private backbone Google dari ujung ke ujung."
+      },
+      {
+        "id": "C",
+        "text": "Premium Tier hanya tersedia untuk internal IP address."
+      },
+      {
+        "id": "D",
+        "text": "Premium Tier menggunakan jaringan global Google untuk mengalirkan traffic, sedangkan Standard Tier umumnya memakai internet publik untuk egress dari jaringan Google."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Premium Tier merutekan traffic melalui jaringan global Google dan dirancang untuk performa serta jangkauan global. Standard Tier menggunakan internet publik saat traffic keluar dari jaringan Google sehingga biayanya bisa lebih rendah, tetapi performanya lebih bergantung pada routing internet. Network Service Tiers mengatur jalur jaringan dan biaya, bukan kontrol IAM.",
+    "optionExplanations": {
+      "A": "Salah. Permission IAM dikelola terpisah dari Network Service Tiers.",
+      "B": "Salah. Standard Tier tidak menjamin latency lebih rendah maupun routing end-to-end di backbone Google.",
+      "C": "Salah. Network Service Tiers berlaku untuk konektivitas eksternal yang didukung, tidak terbatas pada IP internal.",
+      "D": "Benar. Inilah perbedaan arsitektur utama antara Premium Tier dan Standard Tier."
+    },
+    "sourceUrl": "https://cloud.google.com/network-tiers/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_162",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Sebuah tim mengelola infrastruktur Google Cloud dengan Terraform. Ada satu VM yang dibuat manual di luar Terraform dan kini harus dikelola oleh Terraform tanpa dibuat ulang. Apa yang harus dilakukan tim tersebut?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Import VM yang ada ke dalam Terraform state lalu sesuaikan konfigurasi Terraform agar cocok dengan resource sebenarnya."
+      },
+      {
+        "id": "B",
+        "text": "Jalankan terraform destroy agar Terraform dapat mendeteksi VM tersebut."
+      },
+      {
+        "id": "C",
+        "text": "Hapus VM lalu andalkan terraform plan untuk membuat ulang konfigurasi asli secara otomatis."
+      },
+      {
+        "id": "D",
+        "text": "Simpan IP address VM di dalam variabel Terraform sehingga VM otomatis ter-import."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Terraform import mengaitkan resource remote yang sudah ada dengan alamat resource di dalam Terraform state. Tim tetap harus menulis konfigurasi yang sesuai dan meninjau hasil plan agar Terraform tidak sengaja mengganti atau mengubah resource tersebut. Import tidak selalu otomatis menghasilkan seluruh konfigurasi yang diinginkan pada setiap alur kerja.",
+    "optionExplanations": {
+      "A": "Benar. Import adalah langkah standar untuk memasukkan resource yang sudah ada ke manajemen state Terraform.",
+      "B": "Salah. Perintah destroy menghapus resource yang dikelola, bukan mendeteksi atau meng-import resource lama.",
+      "C": "Salah. Menghapus VM memicu downtime yang tidak perlu dan Terraform tidak bisa menebak seluruh pengaturan asli dari IP address.",
+      "D": "Salah. Variabel hanya menyimpan nilai input dan tidak mendaftarkan resource remote ke Terraform state."
+    },
+    "sourceUrl": "https://cloud.google.com/docs/terraform/resource-management/import",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_163",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "type": "single",
+    "prompt": "Tim platform menginginkan konfigurasi deklaratif bergaya Kubernetes untuk mengelola resource Google Cloud seperti instance Cloud SQL langsung dari manifest Kubernetes. Tool mana yang dirancang untuk pendekatan ini?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud NAT."
+      },
+      {
+        "id": "B",
+        "text": "Config Connector."
+      },
+      {
+        "id": "C",
+        "text": "Cloud Profiler."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Storage Transfer Service."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Config Connector memungkinkan tim mengelola resource Google Cloud melalui konfigurasi resource dan controller Kubernetes sehingga pengelolaan infrastruktur menyatu ke workflow deklaratif Kubernetes. Pilihan lain menangani networking, profiling aplikasi, atau transfer data.",
+    "optionExplanations": {
+      "A": "Salah. Cloud NAT menyediakan network address translation untuk traffic keluar.",
+      "B": "Benar. Config Connector mengekspos resource Google Cloud sebagai custom resource Kubernetes yang dikelola secara deklaratif.",
+      "C": "Salah. Cloud Profiler menganalisis penggunaan CPU dan heap memory aplikasi.",
+      "D": "Salah. Storage Transfer Service dipakai untuk memindahkan data ke Cloud Storage."
+    },
+    "sourceUrl": "https://cloud.google.com/config-connector/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_164",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Workload GKE Autopilot berulang kali gagal dijadwalkan karena nilai Pod resource request terlalu tinggi dibanding kebutuhan aktualnya. Anda ingin memeriksa dan menyesuaikan nilai tersebut agar Autopilot dapat menyiapkan kapasitas yang sesuai. Konfigurasi Kubernetes mana yang harus ditinjau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nama ConfigMap saja."
+      },
+      {
+        "id": "B",
+        "text": "Field Service type LoadBalancer saja."
+      },
+      {
+        "id": "C",
+        "text": "Field resources.requests dan resources.limits pada container Pod."
+      },
+      {
+        "id": "D",
+        "text": "Sertifikat TLS Ingress saja."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "GKE Autopilot menggunakan Pod resource requests untuk menentukan resource yang akan disiapkan dan dijadwalkan. Periksa CPU serta memory requests dan limits pada spesifikasi Pod, lalu sesuaikan dengan kebutuhan aktual aplikasi dan batasan Autopilot. Pengaturan Service, ConfigMap, dan Ingress tidak menentukan permintaan compute Pod.",
+    "optionExplanations": {
+      "A": "Salah. ConfigMap menyimpan data konfigurasi dan tidak menetapkan permintaan resource container.",
+      "B": "Salah. Tipe Service hanya mengatur eksposur layanan dan load balancing, bukan CPU atau memory Pod.",
+      "C": "Benar. Nilai resource requests dan limits pada container Pod menentukan penjadwalan dan alokasi kapasitas.",
+      "D": "Salah. Konfigurasi TLS Ingress mengamankan traffic HTTP dan tidak memengaruhi kapasitas penjadwalan Pod."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-resource-requests",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_165",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Sebuah aplikasi di GKE harus menambah jumlah replika Pod secara otomatis saat rata-rata penggunaan CPU meningkat, selama kapasitas node pada cluster masih mencukupi. Komponen autoscaling Kubernetes mana yang harus Anda konfigurasikan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "DaemonSet."
+      },
+      {
+        "id": "B",
+        "text": "Vertical Pod Autoscaler (VPA) saja."
+      },
+      {
+        "id": "C",
+        "text": "Cluster DNS."
+      },
+      {
+        "id": "D",
+        "text": "Horizontal Pod Autoscaler (HPA)."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Horizontal Pod Autoscaler menyesuaikan jumlah replika Pod berdasarkan metrik terukur seperti penggunaan CPU. Vertical Pod Autoscaler merekomendasikan atau mengubah ukuran resource requests/limits tiap Pod, bukan jumlah replika. Penambahan node saat kapasitas habis ditangani oleh mekanisme node autoscaling yang terpisah.",
+    "optionExplanations": {
+      "A": "Salah. DaemonSet menjalankan satu Pod pada node yang memenuhi syarat, bukan autoscaler replika umum.",
+      "B": "Salah. VPA berfokus pada ukuran resource per Pod, bukan jumlah replika.",
+      "C": "Salah. Cluster DNS menangani resolusi nama untuk workload di dalam cluster.",
+      "D": "Benar. HPA menambah atau mengurangi jumlah replika Pod berdasarkan metrik."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_166",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Revision baru di Cloud Run sudah lulus pengujian. Anda ingin mengarahkan 10% traffic produksi ke revision baru tersebut dan menahan 90% di revision sebelumnya sambil memantau proses rollout. Apa yang sebaiknya Anda konfigurasikan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Traffic splitting di antara revision Cloud Run."
+      },
+      {
+        "id": "B",
+        "text": "Aturan lifecycle pada Cloud Storage."
+      },
+      {
+        "id": "C",
+        "text": "Subnet VPC baru dengan rentang IP lebih besar."
+      },
+      {
+        "id": "D",
+        "text": "Jadwal rotasi service account key."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Cloud Run mendukung pembagian alokasi traffic lintas revision. Menetapkan 10% ke revision baru dan 90% ke revision lama memungkinkan rollout bertahap yang aman dipantau. Fitur ini merupakan bagian dari manajemen rilis aplikasi, bukan fitur storage, subnet, atau rotasi credential.",
+    "optionExplanations": {
+      "A": "Benar. Traffic splitting memungkinkan perpindahan persentase request secara bertahap antar revision.",
+      "B": "Salah. Aturan lifecycle hanya mengelola transisi dan penghapusan object di Cloud Storage.",
+      "C": "Salah. Ukuran subnet tidak mengatur distribusi traffic antar revision Cloud Run.",
+      "D": "Salah. Rotasi key tidak mengarahkan request aplikasi antar revision."
+    },
+    "sourceUrl": "https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_167",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Sebuah perusahaan wajib mengenkripsi data yang tersimpan di database Google Cloud yang didukung menggunakan key yang dikontrol dan dikelola sendiri di Cloud Key Management Service. Pendekatan encryption mana yang harus dikonfigurasikan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Customer-supplied encryption keys (CSEK) pada setiap query database."
+      },
+      {
+        "id": "B",
+        "text": "Customer-managed encryption keys (CMEK)."
+      },
+      {
+        "id": "C",
+        "text": "Sertifikat TLS saja."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Armor security policies."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "CMEK memungkinkan layanan Google Cloud yang didukung memakai encryption key yang dikelola pelanggan di Cloud KMS. Layanan tetap menjalankan proses enkripsi dan dekripsi, sementara pelanggan mengontrol lifecycle dan akses key. TLS hanya melindungi data saat transit, dan Cloud Armor melindungi aplikasi dari ancaman berbasis jaringan.",
+    "optionExplanations": {
+      "A": "Salah. CSEK bukan pendekatan standar untuk integrasi CMEK database dan tidak dikirim pada setiap query.",
+      "B": "Benar. CMEK mengintegrasikan layanan yang didukung dengan Cloud KMS key milik pelanggan untuk enkripsi data-at-rest.",
+      "C": "Salah. TLS melindungi data in-transit dan tidak menggantikan manajemen key untuk enkripsi data-at-rest.",
+      "D": "Salah. Cloud Armor adalah layanan keamanan aplikasi, bukan solusi manajemen encryption key."
+    },
+    "sourceUrl": "https://cloud.google.com/kms/docs/cmek",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_168",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Tim operasi database mengelola Cloud SQL, Spanner, AlloyDB, dan beberapa layanan database lain di sejumlah project. Mereka membutuhkan tampilan terpusat untuk inventaris database, status kesehatan, dan rekomendasi tingkat fleet. Fitur Google Cloud mana yang sebaiknya mereka gunakan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Build."
+      },
+      {
+        "id": "B",
+        "text": "Cloud CDN."
+      },
+      {
+        "id": "C",
+        "text": "Database Center."
+      },
+      {
+        "id": "D",
+        "text": "Cloud DNS."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Database Center menyediakan tampilan terpusat untuk mengelola dan memantau fleet database di Google Cloud, termasuk inventaris dan insight kesehatan database untuk layanan yang didukung. Pilihan lain melayani distribusi konten, build CI/CD, dan DNS.",
+    "optionExplanations": {
+      "A": "Salah. Cloud Build menjalankan pipeline build dan deployment.",
+      "B": "Salah. Cloud CDN meng-cache dan mengirimkan konten lebih dekat ke pengguna.",
+      "C": "Benar. Database Center memang dirancang sebagai pusat pantau tingkat fleet untuk database Google Cloud.",
+      "D": "Salah. Cloud DNS menyediakan resolusi DNS terkelola."
+    },
+    "sourceUrl": "https://cloud.google.com/database-center/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_169",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Pengguna melaporkan bahwa sebuah aplikasi web melambat. Penggunaan CPU di VM rendah, tetapi Anda menduga latency request tinggi akibat query database. Anda membutuhkan distributed request traces untuk melihat di komponen mana waktu habis terpakai. Tool mana yang harus Anda gunakan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Asset Inventory."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Profiler."
+      },
+      {
+        "id": "C",
+        "text": "Cloud DNS."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Trace."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Cloud Trace mengumpulkan dan menganalisis distributed trace untuk menampilkan latency request serta waktu yang dihabiskan di tiap layanan. Cloud Profiler berfokus pada profiling CPU dan heap memory, Cloud DNS menangani resolusi nama, dan Cloud Asset Inventory mencari metadata resource.",
+    "optionExplanations": {
+      "A": "Salah. Cloud Asset Inventory digunakan untuk inventarisasi dan analisis metadata resource.",
+      "B": "Salah. Cloud Profiler memantau konsumsi CPU dan memory di level kode, bukan waktu request end-to-end antar layanan.",
+      "C": "Salah. Cloud DNS menangani resolusi DNS dan bukan tool application tracing.",
+      "D": "Benar. Cloud Trace membantu melacak sumber latency pada alur request aplikasi terdistribusi."
+    },
+    "sourceUrl": "https://cloud.google.com/trace/docs/overview",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_170",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "single",
+    "prompt": "Sebuah tim ingin mengumpulkan metrik berformat Prometheus dari aplikasi yang berjalan di GKE lalu menjalankan query menggunakan backend monitoring terkelola di Google Cloud. Layanan mana yang harus mereka deploy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Google Cloud Managed Service for Prometheus."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Storage Transfer Service."
+      },
+      {
+        "id": "C",
+        "text": "Cloud NAT."
+      },
+      {
+        "id": "D",
+        "text": "Cloud SQL."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Google Cloud Managed Service for Prometheus menyediakan solusi monitoring terkelola yang kompatibel dengan Prometheus untuk mengumpulkan dan melakukan query metrik dari workload termasuk GKE. Layanan ini mengurangi beban operasional pengelolaan backend Prometheus sendiri.",
+    "optionExplanations": {
+      "A": "Benar. Managed Service for Prometheus mendukung pengumpulan metrik Prometheus serta penyimpanan dan query terkelola.",
+      "B": "Salah. Storage Transfer Service dipakai untuk memindahkan data ke Cloud Storage.",
+      "C": "Salah. Cloud NAT menyediakan translasi alamat jaringan keluar.",
+      "D": "Salah. Cloud SQL adalah layanan relational database terkelola."
+    },
+    "sourceUrl": "https://cloud.google.com/stackdriver/docs/managed-prometheus",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_171",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "type": "multiple",
+    "prompt": "Seorang security analyst perlu menyelidiki VM mana yang berkomunikasi dengan sebuah external IP address serta memastikan apakah firewall rule mengizinkan atau memblokir traffic tersebut. Dua fitur logging mana yang paling relevan? (Pilih dua.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Storage Object Versioning."
+      },
+      {
+        "id": "B",
+        "text": "BigQuery BI Engine."
+      },
+      {
+        "id": "C",
+        "text": "VPC Flow Logs."
+      },
+      {
+        "id": "D",
+        "text": "Cloud CDN cache invalidation."
+      },
+      {
+        "id": "E",
+        "text": "Firewall Rules Logging."
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "VPC Flow Logs menyediakan telemetri aliran jaringan pada instance dan interface VM, sedangkan Firewall Rules Logging mencatat traffic yang cocok dengan firewall rule ketika fitur logging diaktifkan. Keduanya saling melengkapi untuk menyelidiki komunikasi jaringan dan keputusan firewall. Pilihan lain tidak mencatat traffic VPC maupun keputusan firewall.",
+    "optionExplanations": {
+      "A": "Salah. Object Versioning menyimpan versi generasi object sebelumnya di Cloud Storage.",
+      "B": "Salah. BI Engine mempercepat query analitik di BigQuery.",
+      "C": "Benar. VPC Flow Logs memberikan visibilitas terhadap aliran jaringan yang terkait dengan VM.",
+      "D": "Salah. Cache invalidation memengaruhi konten CDN dan tidak memberikan bukti aliran jaringan.",
+      "E": "Benar. Firewall Rules Logging mencatat traffic yang cocok dengan firewall rule untuk mengetahui apakah diizinkan atau ditolak."
+    },
+    "sourceUrl": "https://cloud.google.com/vpc/docs/flow-logs",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_id_172",
+    "examType": "gcp-ace",
+    "lang": "id",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "type": "single",
+    "prompt": "Sebuah pipeline CI/CD yang berjalan di luar Google Cloud harus men-deploy resource ke project Google Cloud. Tim security melarang pembuatan atau penyimpanan service account key jangka panjang. Pipeline tersebut harus memperoleh credential jangka pendek dengan menukarkan identity dari identity provider eksternal. Apa yang harus Anda konfigurasikan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Membuat service account key lalu menyimpannya permanen di repository pipeline."
+      },
+      {
+        "id": "B",
+        "text": "Workload Identity Federation dan memberikan IAM permission yang diperlukan kepada federated principal."
+      },
+      {
+        "id": "C",
+        "text": "Mengaktifkan OS Login di seluruh instance Compute Engine."
+      },
+      {
+        "id": "D",
+        "text": "Membuat Cloud NAT gateway lalu menautkannya ke pipeline."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Workload Identity Federation memungkinkan workload eksternal menukarkan credential dari identity provider yang didukung menjadi credential Google Cloud berumur pendek. Federated principal dapat diberi IAM permission seminimal mungkin sehingga tidak perlu menyimpan service account key jangka panjang. Ini merupakan pola yang direkomendasikan untuk sistem CI/CD eksternal.",
+    "optionExplanations": {
+      "A": "Salah. Service account key jangka panjang meningkatkan risiko kebocoran credential dan beban rotasi.",
+      "B": "Benar. Workload Identity Federation menyediakan autentikasi tanpa key bagi workload di luar Google Cloud memakai credential jangka pendek.",
+      "C": "Salah. OS Login mengatur akses SSH ke VM Linux dan tidak mengautentikasi workload CI/CD eksternal.",
+      "D": "Salah. Cloud NAT menangani translasi alamat jaringan dan tidak membangun workload identity."
+    },
+    "sourceUrl": "https://cloud.google.com/iam/docs/workload-identity-federation",
+    "verifiedAt": "2026-12-21",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "supplemental-gap-analysis"
   }
 ]
