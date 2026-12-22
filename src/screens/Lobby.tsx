@@ -1,5 +1,5 @@
 import { useLanguage } from "../i18n/context";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { Attempt, Config, Question, Session } from "../types";
 import {
   BLUEPRINT,
@@ -14,6 +14,7 @@ import { CERTIFICATIONS, EXAM_TYPES, availableLanguage } from "../lib/catalog";
 import StudioIcon from "../components/StudioIcon";
 import { focusedPractice } from "../lib/focusedPractice";
 export default function Lobby({
+  userId,
   config,
   onConfig,
   pool,
@@ -28,6 +29,7 @@ export default function Lobby({
   onStart,
   onPractice,
 }: {
+  userId: string;
   config: Config;
   onConfig: (value: Config) => void;
   pool: Question[];
@@ -42,7 +44,40 @@ export default function Lobby({
   onStart: () => void;
   onPractice: (questions: Question[]) => void;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const choiceKey = userId && `studio.certification:${userId}`;
+  const [choice, setChoice] = useState(() => {
+    try {
+      return choiceKey ? localStorage.getItem(choiceKey) : null;
+    } catch {
+      return null;
+    }
+  });
+  const selected =
+    choice === config.examType && EXAM_TYPES.includes(config.examType);
+  function choose(type: Config["examType"]) {
+    heading.current?.focus();
+    setChoice(type);
+    setNotice("");
+    try {
+      if (choiceKey) localStorage.setItem(choiceKey, type);
+    } catch {
+      // The current setup still works if browser storage is disabled.
+    }
+    onConfig({
+      ...config,
+      examType: type,
+      lang: availableLanguage(type, config.lang),
+      content:
+        type === "gcp-ace"
+          ? "all"
+          : config.content === "all" && config.examType === "gcp-ace"
+            ? "reviewed"
+            : config.content,
+      domains: Object.keys(BLUEPRINT[type]),
+    });
+  }
   const [notice, setNotice] = useState("");
   const certification = CERTIFICATIONS[config.examType];
   const seen = new Set(
@@ -100,8 +135,14 @@ export default function Lobby({
             : "";
   const count =
     config.mode === "simulation" ? EXAM_COUNTS[config.examType] : config.limit;
-  const startLabel =
-    config.mode === "simulation" ? t("Mulai simulasi") : t("Mulai latihan");
+  const confirmation = useRef<HTMLDialogElement>(null);
+  const startLabel = config.mode === "simulation"
+    ? language === "en" ? "Review simulation" : "Tinjau simulasi"
+    : t("Mulai latihan");
+  function requestStart() {
+    if (config.mode === "simulation") confirmation.current?.showModal();
+    else onStart();
+  }
   function weakest() {
     const scores = new Map<string, { correct: number; total: number }>();
     for (const attempt of currentAttempts)
@@ -122,39 +163,32 @@ export default function Lobby({
     if (questions.length) onPractice(questions);
     else setNotice("Domain ini belum tersedia dalam bahasa yang dipilih.");
   }
+  const overview = (
+    <dl className="learning-overview" aria-label={t("Ringkasan belajar")}>
+      <div>
+        <dt>{t("Sesi selesai")}</dt>
+        <dd>{currentAttempts.length}</dd>
+      </div>
+      <div>
+        <dt>{t("Soal unik dipelajari")}</dt>
+        <dd>
+          {
+            new Set(
+              currentAttempts.flatMap(
+                (a) => a.session?.questions.map((q) => q.id) || [],
+              ),
+            ).size
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>{t("Perlu diulang")}</dt>
+        <dd>{due.length}</dd>
+      </div>
+    </dl>
+  );
   return (
     <main className="page lobby-page">
-      <div className="page-heading">
-        <div>
-          <h1>{t("Persiapkan percobaan Anda")}</h1>
-          <p>{t("Pilih jalur, tentukan fokus, dan mulai saat Anda siap.")}</p>
-        </div>
-        <span className="context-chip">
-          {certification.code} · {config.lang.toUpperCase()}
-        </span>
-      </div>
-      <dl className="learning-overview" aria-label={t("Ringkasan belajar")}>
-        <div>
-          <dt>{t("Sesi selesai")}</dt>
-          <dd>{currentAttempts.length}</dd>
-        </div>
-        <div>
-          <dt>{t("Soal unik dipelajari")}</dt>
-          <dd>
-            {
-              new Set(
-                currentAttempts.flatMap(
-                  (a) => a.session?.questions.map((q) => q.id) || [],
-                ),
-              ).size
-            }
-          </dd>
-        </div>
-        <div>
-          <dt>{t("Perlu diulang")}</dt>
-          <dd>{due.length}</dd>
-        </div>
-      </dl>
       {saved && (
         <section className="resume-banner" role="status">
           <div>
@@ -176,16 +210,44 @@ export default function Lobby({
           </div>
         </section>
       )}
-      {!currentAttempts.length && (
-        <section className="panel onboarding">
-          <h2>{t("Mulai dari tujuan Anda")}</h2>
-          <p>
-            {t(
-              "CCP untuk dasar cloud, SAA untuk desain arsitektur, dan ACE untuk operasi Google Cloud.",
-            )}
-          </p>
-          <div className="actions">
+      <div className="page-heading">
+        <h1 ref={heading} tabIndex={-1}>
+          {selected
+            ? `${certification.code} · ${certification.name}`
+            : t("Jalur sertifikasi")}
+        </h1>
+        {selected && (
+          <button
+            onClick={() => {
+              setChoice(null);
+              heading.current?.focus();
+            }}
+          >
+            {language === "id" ? "Ganti" : "Change"}
+          </button>
+        )}
+      </div>
+      {!selected ? (
+        <section className="panel setup-section">
+          <div className="track-grid">
+            {EXAM_TYPES.map((type) => (
+              <button key={type} className="track" onClick={() => choose(type)}>
+                <span className="eyebrow">
+                  {CERTIFICATIONS[type].code} · {CERTIFICATIONS[type].level}
+                </span>
+                <strong>{CERTIFICATIONS[type].name}</strong>
+                <span>{t(CERTIFICATIONS[type].description)}</span>
+                {type === "gcp-ace" && (
+                  <small>
+                    {t("Latihan tersedia \u00b7 Simulasi menunggu review")}
+                  </small>
+                )}
+              </button>
+            ))}
+          </div>
+          <div className="actions question-presets">
             <button
+              aria-pressed={config.mode === "practice" && config.limit === 10}
               onClick={() =>
                 onConfig({
                   ...config,
@@ -197,9 +259,10 @@ export default function Lobby({
                 })
               }
             >
-              {t("Saya baru mulai \u00b7 10 soal")}
+              {t("Saya baru mulai · 10 soal")}
             </button>
             <button
+              aria-pressed={config.mode === "simulation"}
               onClick={() =>
                 onConfig({ ...config, mode: "simulation", domains })
               }
@@ -208,383 +271,387 @@ export default function Lobby({
             </button>
           </div>
         </section>
-      )}
-      <div className="lobby-grid">
-        <div className="stack">
-          <section className="panel setup-section">
-            <div className="setup-heading">
-              <h2>{t("Jalur sertifikasi")}</h2>
-            </div>
-            <div className="track-grid">
-              {EXAM_TYPES.map((type) => (
-                <button
-                  key={type}
-                  className={`track ${type === config.examType ? "selected" : ""}`}
-                  aria-pressed={type === config.examType}
-                  onClick={() =>
-                    onConfig({
-                      ...config,
-                      examType: type,
-                      lang: availableLanguage(type, config.lang),
-                      content: type==='gcp-ace'?'all':config.content==='all'&&config.examType==='gcp-ace'?'reviewed':config.content,
-                      domains: Object.keys(BLUEPRINT[type]),
-                    })
-                  }
-                >
-                  <span className="eyebrow">
-                    {CERTIFICATIONS[type].code} · {CERTIFICATIONS[type].level}
-                  </span>
-                  <span className="track-indicator" aria-hidden="true">
-                    {type === config.examType && <StudioIcon name="check" />}
-                  </span>
-                  <strong>{CERTIFICATIONS[type].name}</strong>
-                  <span>{t(CERTIFICATIONS[type].description)}</span>
-                  {type === "gcp-ace" && (
-                    <small>
-                      {t("Latihan tersedia \u00b7 Simulasi menunggu review")}
-                    </small>
-                  )}
-                </button>
-              ))}
-            </div>
-          </section>
-          <section className="panel setup-section">
-            <div className="setup-heading">
-              <h2>{t("Mode belajar")}</h2>
-            </div>
-            <div className="segmented">
-              {(["practice", "simulation"] as const).map((mode) => (
-                <button
-                  aria-pressed={config.mode === mode}
-                  className={config.mode === mode ? "selected" : ""}
-                  key={mode}
-                  onClick={() => onConfig({ ...config, mode })}
-                >
-                  {mode === "practice" ? t("Latihan") : t("Simulasi penuh")}
-                </button>
-              ))}
-            </div>
-            <p>
-              {config.mode === "practice"
-                ? t(
-                    "Pembahasan dapat dibuka setelah menjawab. Anda dapat menjeda sesi.",
-                  )
-                : t(
-                    "{count} soal · {minutes} menit · waktu terus berjalan setelah keluar. Tanpa petunjuk jawaban.",
-                    {
-                      count: EXAM_COUNTS[config.examType],
-                      minutes: EXAM_MINUTES[config.examType],
-                    },
-                  )}
-            </p>
-            <label>
-              {" "}
-              {t("Bahasa soal")}{" "}
-              <select
-                aria-label={t("Bahasa soal")}
-                value={config.lang}
-                onChange={(event) =>
-                  onConfig({
-                    ...config,
-                    lang: event.target.value as Config["lang"],
-                  })
-                }
-              >
-                <option value="id">{t("Bahasa Indonesia")}</option>
-                <option
-                  value="en"
-                  disabled={!certification.languages.includes("en")}
-                >
-                  {t(
-                    certification.languages.includes("en")
-                      ? "English"
-                      : "English belum tersedia",
-                  )}
-                </option>
-              </select>
-            </label>
-            {config.mode === "practice" && (
-              <div className="two-columns">
-                <label>
-                  {" "}
-                  {t("Jumlah soal")}{" "}
-                  <input
-                    type="number"
-                    aria-describedby="capacity start-reason"
-                    aria-invalid={
-                      !Number.isInteger(config.limit) ||
-                      config.limit < 1 ||
-                      config.limit > Math.min(200, capacity)
-                    }
-                    step={1}
-                    min={1}
-                    max={Math.min(200, capacity)}
-                    value={config.limit}
-                    onChange={(e) =>
-                      onConfig({ ...config, limit: Number(e.target.value) })
-                    }
-                  />
-                </label>
-                <label>
-                  {" "}
-                  {t("Durasi")}{" "}
-                  <select
-                    aria-label={t("Durasi")}
-                    value={config.duration}
-                    onChange={(e) =>
-                      onConfig({ ...config, duration: Number(e.target.value) })
-                    }
-                  >
-                    <option value={0}>{t("Tanpa batas waktu")}</option>
-                    {[15, 30, 45, 60].map((value) => (
-                      <option key={value} value={value}>
-                        {value} {t("menit")}{" "}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-            )}
-            {config.mode === "practice" && (
-              <>
-                <div className="actions question-presets">
-                  {[10, 20].map((n) => (
+      ) : (
+        <>
+          <div className="lobby-grid">
+            <div className="stack">
+              <section className="panel setup-section">
+                <div className="setup-heading">
+                  <h2>{t("Mode belajar")}</h2>
+                </div>
+                <div className="segmented">
+                  {(["practice", "simulation"] as const).map((mode) => (
                     <button
-                      key={n}
-                      disabled={capacity < n}
-                      onClick={() => onConfig({ ...config, limit: n })}
+                      aria-pressed={config.mode === mode}
+                      className={config.mode === mode ? "selected" : ""}
+                      key={mode}
+                      onClick={() => onConfig({ ...config, mode })}
                     >
-                      {n} {t("soal")}
+                      {mode === "practice" ? t("Latihan") : t("Simulasi penuh")}
                     </button>
                   ))}
-                  <button
-                    disabled={!capacity}
-                    onClick={() =>
-                      onConfig({ ...config, limit: Math.min(200, capacity) })
-                    }
-                  >
-                    {t("Semua tersedia")}
-                  </button>
                 </div>
+                <p>
+                  {config.mode === "practice"
+                    ? t(
+                        "Pembahasan dapat dibuka setelah menjawab. Anda dapat menjeda sesi.",
+                      )
+                    : t(
+                        "{count} soal · {minutes} menit · waktu terus berjalan setelah keluar. Tanpa petunjuk jawaban.",
+                        {
+                          count: EXAM_COUNTS[config.examType],
+                          minutes: EXAM_MINUTES[config.examType],
+                        },
+                      )}
+                </p>
                 <label>
-                  {t("Jenis materi")}
+                  {" "}
+                  {t("Bahasa soal")}{" "}
                   <select
-                    value={config.content || "all"}
-                    onChange={(e) =>
+                    aria-label={t("Bahasa soal")}
+                    value={config.lang}
+                    onChange={(event) =>
                       onConfig({
                         ...config,
-                        content: e.target.value as Config["content"],
+                        lang: event.target.value as Config["lang"],
                       })
                     }
                   >
-                    <option value="all">{t("Semua materi")}</option>
-                    <option value="new">{t("Belum pernah dicoba")}</option>
-                    <option value="reviewed">
-                      {t("Materi dengan referensi")}
+                    <option value="id">{t("Bahasa Indonesia")}</option>
+                    <option
+                      value="en"
+                      disabled={!certification.languages.includes("en")}
+                    >
+                      {t(
+                        certification.languages.includes("en")
+                          ? "English"
+                          : "English belum tersedia",
+                      )}
                     </option>
-                    <option value="archive">{t("Arsip latihan")}</option>
                   </select>
                 </label>
-              </>
-            )}
-            <small id="capacity">
-              {loading
-                ? t("Memuat bank soal…")
-                : t(
-                    "{count} soal sesuai cakupan · {total} soal dalam bahasa ini",
-                    { count: capacity, total: pool.length },
-                  )}
-            </small>
-          </section>
-          <details className="panel domain-settings">
-            <summary>{t("Cakupan domain")}</summary>
-            <div className="domain-list">
-              {domains.map((domain) => (
-                <label key={domain}>
-                  <input
-                    type="checkbox"
-                    disabled={config.mode === "simulation"}
-                    checked={
-                      config.mode === "simulation" ||
-                      config.domains.includes(domain)
-                    }
-                    onChange={() =>
-                      onConfig({
-                        ...config,
-                        domains: config.domains.includes(domain)
-                          ? config.domains.filter((d) => d !== domain)
-                          : [...config.domains, domain],
-                      })
-                    }
-                  />
-                  <span>
-                    {t(domain)}
-                    <small>
-                      {counts[domain] || 0} {t("soal tersedia")}
+                {config.mode === "practice" && (
+                  <div className="two-columns">
+                    <label>
+                      {" "}
+                      {t("Jumlah soal")}{" "}
+                      <input
+                        type="number"
+                        aria-describedby="capacity limit-error"
+                        aria-invalid={
+                          !Number.isInteger(config.limit) ||
+                          config.limit < 1 ||
+                          config.limit > Math.min(200, capacity)
+                        }
+                        step={1}
+                        min={1}
+                        max={Math.min(200, capacity)}
+                        value={config.limit}
+                        onChange={(e) =>
+                          onConfig({ ...config, limit: Number(e.target.value) })
+                        }
+                      />
+                    </label>
+                    <label>
+                      {" "}
+                      {t("Durasi")}{" "}
+                      <select
+                        aria-label={t("Durasi")}
+                        value={config.duration}
+                        onChange={(e) =>
+                          onConfig({
+                            ...config,
+                            duration: Number(e.target.value),
+                          })
+                        }
+                      >
+                        <option value={0}>{t("Tanpa batas waktu")}</option>
+                        {[15, 30, 45, 60].map((value) => (
+                          <option key={value} value={value}>
+                            {value} {t("menit")}{" "}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+                )}
+                {config.mode === "practice" && (
+                  <>
+                    <small id="limit-error" role="status">
+                      {!loading && !busy && startReason}
                     </small>
-                  </span>
-                  <span className="domain-weight">
-                    {BLUEPRINT[config.examType][domain]}%
-                  </span>
-                </label>
-              ))}
+                    <div className="actions question-presets">
+                      {[10, 20].map((n) => (
+                        <button
+                          key={n}
+                          disabled={capacity < n}
+                          onClick={() => onConfig({ ...config, limit: n })}
+                        >
+                          {n} {t("soal")}
+                        </button>
+                      ))}
+                      <button
+                        disabled={!capacity}
+                        onClick={() =>
+                          onConfig({
+                            ...config,
+                            limit: Math.min(200, capacity),
+                          })
+                        }
+                      >
+                        {t("Semua tersedia")}
+                      </button>
+                    </div>
+                    <label>
+                      {t("Jenis materi")}
+                      <select
+                        value={config.content || "all"}
+                        onChange={(e) =>
+                          onConfig({
+                            ...config,
+                            content: e.target.value as Config["content"],
+                          })
+                        }
+                      >
+                        <option value="all">{t("Semua materi")}</option>
+                        <option value="new">{t("Belum pernah dicoba")}</option>
+                        <option value="reviewed">
+                          {t("Materi dengan referensi")}
+                        </option>
+                        <option value="archive">{t("Arsip latihan")}</option>
+                      </select>
+                    </label>
+                  </>
+                )}
+                <small id="capacity">
+                  {loading
+                    ? t("Memuat bank soal…")
+                    : t(
+                        "{count} soal sesuai cakupan · {total} soal dalam bahasa ini",
+                        {
+                          count:
+                            config.mode === "simulation"
+                              ? pool.filter(simulationReady).length
+                              : capacity,
+                          total: pool.length,
+                        },
+                      )}
+                </small>
+              </section>
+              <details className="panel domain-settings">
+                <summary>{t("Cakupan domain")}</summary>
+                <div className="domain-list">
+                  {domains.map((domain) => (
+                    <label key={domain}>
+                      <input
+                        type="checkbox"
+                        disabled={config.mode === "simulation"}
+                        checked={
+                          config.mode === "simulation" ||
+                          config.domains.includes(domain)
+                        }
+                        onChange={() =>
+                          onConfig({
+                            ...config,
+                            domains: config.domains.includes(domain)
+                              ? config.domains.filter((d) => d !== domain)
+                              : [...config.domains, domain],
+                          })
+                        }
+                      />
+                      <span>
+                        {t(domain)}
+                        <small>
+                          {config.mode === "simulation"
+                            ? simulationCounts[domain]
+                            : counts[domain] || 0}{" "}
+                          {t("soal tersedia")}
+                        </small>
+                      </span>
+                      <span className="domain-weight">
+                        {BLUEPRINT[config.examType][domain]}%
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                <small>
+                  {" "}
+                  {t(
+                    "Persentase mengikuti bobot blueprint untuk pemilihan soal simulasi.",
+                  )}{" "}
+                </small>
+              </details>
             </div>
-            <small>
-              {" "}
-              {t(
-                "Persentase mengikuti bobot blueprint untuk pemilihan soal simulasi.",
-              )}{" "}
-            </small>
-          </details>
-        </div>
-        <aside className="stack launch-column">
-          <section className="panel launch-panel">
-            <span className="eyebrow">
-              {config.mode === "simulation"
-                ? t("SIMULASI PENUH")
-                : t("LATIHAN PERSONAL")}
-            </span>
-            <h2>{certification.name}</h2>
-            <dl>
-              <div>
-                <dt>{t("Soal")}</dt>
-                <dd>{count}</dd>
-              </div>
-              <div>
-                <dt>{t("Waktu")}</dt>
-                <dd>
+            <aside className="stack launch-column">
+              <section className="panel launch-panel">
+                <span className="eyebrow">
                   {config.mode === "simulation"
-                    ? t("{minutes} menit", {
-                        minutes: EXAM_MINUTES[config.examType],
-                      })
-                    : config.duration
-                      ? t("{minutes} menit", { minutes: config.duration })
-                      : t("Tanpa batas")}
-                </dd>
-              </div>
-              <div>
-                <dt>{t("Target latihan")}</dt>
-                <dd>
-                  {PRACTICE_TARGET}
-                  {t("% akurasi")}
-                </dd>
-              </div>
-            </dl>
-            <small>
-              {config.examType === "gcp-ace"
-                ? t(
-                    "Bank latihan GCP ACE, bukan soal resmi atau representasi ujian Google Cloud.",
-                  )
-                : config.examType === "ccna"
-                  ? t(
-                      "Bank latihan CCNA 200-301, bukan soal resmi atau representasi ujian Cisco.",
-                    )
-                  : t("Target ini bukan skor kelulusan resmi AWS.")}
-            </small>
-            {bankNotice && (
-              <div className="bank-status">
-                <p>{t(bankNotice)}</p>
-                <button className="text-button" onClick={onRetryBank}>
-                  {t("Coba perbarui bank")}
+                    ? t("SIMULASI PENUH")
+                    : t("LATIHAN PERSONAL")}
+                </span>
+                <h2>{certification.name}</h2>
+                <dl>
+                  <div>
+                    <dt>{t("Soal")}</dt>
+                    <dd>{count}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("Waktu")}</dt>
+                    <dd>
+                      {config.mode === "simulation"
+                        ? t("{minutes} menit", {
+                            minutes: EXAM_MINUTES[config.examType],
+                          })
+                        : config.duration
+                          ? t("{minutes} menit", { minutes: config.duration })
+                          : t("Tanpa batas")}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>
+                      {language === "id"
+                        ? "Target latihan internal"
+                        : "Internal practice target"}
+                    </dt>
+                    <dd>
+                      {PRACTICE_TARGET}
+                      {t("% akurasi")}
+                    </dd>
+                  </div>
+                </dl>
+                <small>
+                  {config.examType === "gcp-ace"
+                    ? t(
+                        "Bank latihan GCP ACE, bukan soal resmi atau representasi ujian Google Cloud.",
+                      )
+                    : config.examType === "ccna"
+                      ? t(
+                          "Bank latihan CCNA 200-301, bukan soal resmi atau representasi ujian Cisco.",
+                        )
+                      : t("Target ini bukan skor kelulusan resmi AWS.")}
+                </small>
+                {bankNotice && (
+                  <div className="bank-status">
+                    <p>
+                      {bankNotice} {pool.length} {t("soal tersedia")}.
+                    </p>
+                    <button className="text-button" onClick={onRetryBank}>
+                      {t("Coba perbarui bank")}
+                    </button>
+                  </div>
+                )}
+                <p id="start-reason" role="status">
+                  {startReason}
+                </p>
+                {!loading &&
+                  config.mode === "simulation" &&
+                  missing.length > 0 && (
+                    <p className="notice">
+                      {" "}
+                      {t("Bank belum cukup:")}{" "}
+                      {missing
+                        .map(
+                          ([domain, count]) =>
+                            `${t(domain)} (${simulationCounts[domain]}/${count})`,
+                        )
+                        .join(", ")}
+                      .
+                    </p>
+                  )}
+                <button
+                  className="primary full-width start-button"
+                  aria-describedby="start-reason"
+                  disabled={!!startReason}
+                  onClick={requestStart}
+                >
+                  {startLabel}
+                  <StudioIcon name="arrow" />
                 </button>
-              </div>
-            )}
-            <p id="start-reason" role="status">
-              {startReason}
-            </p>
-            {config.mode === "simulation" && missing.length > 0 && (
-              <p className="notice">
-                {" "}
-                {t("Bank belum cukup:")}{" "}
-                {missing
-                  .map(
-                    ([domain, count]) =>
-                      `${t(domain)} (${simulationCounts[domain]}/${count})`,
-                  )
-                  .join(", ")}
-                .
-              </p>
-            )}
+                <a href={certification.guide} target="_blank" rel="noreferrer">
+                  {" "}
+                  {t("Lihat panduan ujian {provider} ↗", {
+                    provider: certification.provider,
+                  })}{" "}
+                </a>
+              </section>
+              <details className="panel">
+                <summary>{t("Belajar dari hasil")}</summary>
+                {overview}
+                <p>
+                  {t("{count} soal unik sudah dipelajari.", {
+                    count: new Set(
+                      currentAttempts.flatMap(
+                        (a) => a.session?.questions.map((q) => q.id) || [],
+                      ),
+                    ).size,
+                  })}
+                </p>
+                <small>
+                  {t(
+                    "{count} soal memenuhi syarat simulasi. Pengulangan dapat memengaruhi skor.",
+                    { count: pool.filter(simulationReady).length },
+                  )}
+                </small>
+                <p>
+                  {t(
+                    "{count} soal perlu diulang. Rekomendasi berdasarkan riwayat {exam} dalam bahasa ini.",
+                    { count: due.length, exam: config.examType.toUpperCase() },
+                  )}
+                </p>
+                <button
+                  className="secondary full-width"
+                  disabled={!due.length}
+                  onClick={() => onPractice(due.slice(0, 20))}
+                >
+                  {" "}
+                  {t("Ulangi materi terjadwal")}{" "}
+                </button>
+                <button className="text-button" onClick={weakest}>
+                  {" "}
+                  {t("Latihan domain terlemah")}{" "}
+                </button>
+                {notice && <p role="status">{t(notice)}</p>}
+                {currentAttempts[0] && (
+                  <small>
+                    {t("Akurasi terakhir:")} {currentAttempts[0].scoreRate}%
+                  </small>
+                )}
+              </details>
+            </aside>
+          </div>
+          <div className="mobile-launch">
+            <span>
+              {count} {t("soal")} ·{" "}
+              {config.mode === "simulation"
+                ? `${certification.minutes} ${t("menit")}`
+                : config.duration
+                  ? `${config.duration} ${t("menit")}`
+                  : t("Tanpa batas")}
+            </span>
             <button
-              className="primary full-width start-button"
+              className="primary"
               aria-describedby="start-reason"
               disabled={!!startReason}
-              onClick={onStart}
+              onClick={requestStart}
             >
               {startLabel}
               <StudioIcon name="arrow" />
             </button>
-            <a href={certification.guide} target="_blank" rel="noreferrer">
-              {" "}
-              {t("Lihat panduan ujian {provider} ↗", {
-                provider: certification.provider,
-              })}{" "}
-            </a>
-          </section>
-          <section className="panel">
-            <h2>{t("Belajar dari hasil")}</h2>
-            <p>
-              {t("{count} soal unik sudah dipelajari.", {
-                count: new Set(
-                  currentAttempts.flatMap(
-                    (a) => a.session?.questions.map((q) => q.id) || [],
-                  ),
-                ).size,
-              })}
-            </p>
-            <small>
-              {t(
-                "{count} soal memenuhi syarat simulasi. Pengulangan dapat memengaruhi skor.",
-                { count: pool.filter(simulationReady).length },
-              )}
-            </small>
-            <p>
-              {t(
-                "{count} soal perlu diulang. Rekomendasi berdasarkan riwayat {exam} dalam bahasa ini.",
-                { count: due.length, exam: config.examType.toUpperCase() },
-              )}
-            </p>
-            <button
-              className="secondary full-width"
-              disabled={!due.length}
-              onClick={() => onPractice(due.slice(0, 20))}
-            >
-              {" "}
-              {t("Ulangi materi terjadwal")}{" "}
-            </button>
-            <button className="text-button" onClick={weakest}>
-              {" "}
-              {t("Latihan domain terlemah")}{" "}
-            </button>
-            {notice && <p role="status">{t(notice)}</p>}
-            {currentAttempts[0] && (
-              <small>
-                {t("Akurasi terakhir:")} {currentAttempts[0].scoreRate}%
-              </small>
-            )}
-          </section>
-        </aside>
-      </div>
-      <div className="mobile-launch">
-        <span>
-          {count} {t("soal")} ·{" "}
-          {config.mode === "simulation"
-            ? `${certification.minutes} ${t("menit")}`
-            : config.duration
-              ? `${config.duration} ${t("menit")}`
-              : t("Tanpa batas")}
-        </span>
-        <button
-          className="primary"
-          aria-describedby="start-reason"
-          disabled={!!startReason}
-          onClick={onStart}
-        >
-          {startLabel}
-          <StudioIcon name="arrow" />
-        </button>
-        {startReason && <small>{startReason}</small>}
-      </div>
+            {startReason && <small>{startReason}</small>}
+          </div>
+          <dialog ref={confirmation} className="session-menu" aria-labelledby="simulation-title" aria-describedby="simulation-rules">
+            <h2 id="simulation-title">{certification.code} · {certification.name}</h2>
+            <p>{t("Bahasa soal")}: {config.lang === "id" ? "Bahasa Indonesia" : "English"}</p>
+            <p id="simulation-rules">{t("{count} soal · {minutes} menit · waktu terus berjalan setelah keluar. Tanpa petunjuk jawaban.", { count, minutes: certification.minutes })}</p>
+            {startReason && <p role="status">{startReason}</p>}
+            <button onClick={() => confirmation.current?.close()}>{t("Batal")}</button>
+            <button className="primary" disabled={!!startReason} onClick={() => {
+              confirmation.current?.close();
+              onStart();
+            }}>{t("Mulai simulasi")}</button>
+          </dialog>
+        </>
+      )}
     </main>
   );
 }

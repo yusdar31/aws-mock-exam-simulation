@@ -434,15 +434,15 @@ export default function Exam({
                   onClick={() => navigate(index)}
                 >
                   {index + 1}
+                  {done && <span className="completion" aria-hidden="true">{isWrong ? "×" : "✓"}</span>}
                   {flag && <span aria-hidden="true">•</span>}
                 </button>
               );
             })}
           </div>
           <small>
-            {session.config.mode === "practice"
-              ? t("● Ditandai · Hijau: benar / lengkap · Merah: jawaban salah")
-              : t("● Ditandai · Hijau: jawaban lengkap")}
+            {en ? "✓ Complete · ● Flagged" : "✓ Lengkap · ● Ditandai"}
+            {session.config.mode === "practice" && (en ? " · × Incorrect" : " · × Salah")}
           </small>
           <button
             className="secondary full-width"
@@ -462,12 +462,18 @@ export default function Exam({
                 {" "}
                 {t("Periksa jawaban Anda")}{" "}
               </h1>
-              <p>
-                {t(
-                  "{count} soal belum dijawab lengkap. Anda dapat kembali ke soal sebelum submit.",
-                  { count: session.questions.length - count },
-                )}
+              <p className="review-counts">
+                {count} {en ? "answered" : "terjawab"} · {session.questions.length - count}{" "}
+                {en ? "blank or incomplete" : "kosong atau belum lengkap"} ·{" "}
+                {session.flags.length} {en ? "flagged" : "ditandai"}
               </p>
+              {count < session.questions.length && (
+                <p id="submit-warning">
+                  {en
+                    ? "Blank or incomplete answers count as incorrect. You can return to any question before submitting."
+                    : "Jawaban kosong atau belum lengkap dihitung salah. Anda bisa kembali ke soal sebelum mengirim jawaban."}
+                </p>
+              )}
               <div className="review-list">
                 {session.questions.map((question, index) => {
                   const { done, isWrong, isRight } = questionStatus(question);
@@ -641,7 +647,8 @@ export default function Exam({
               <button onClick={() => onReview(false)}>
                 {t("Kembali ke soal")}
               </button>
-              <button className="primary" disabled={busy} onClick={onFinish}>
+              <button className="primary" disabled={busy} onClick={onFinish}
+                aria-describedby={count < session.questions.length ? "submit-warning" : undefined}>
                 {busy ? t("Menyimpan…") : t("Submit ujian")}
               </button>
             </>

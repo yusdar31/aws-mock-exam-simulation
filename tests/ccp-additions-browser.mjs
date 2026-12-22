@@ -71,8 +71,9 @@ try {
   page.on("dialog", (dialog) => dialog.accept());
   await page.goto(base);
   await page
-    .getByRole("button", { name: "Coba latihan sebagai tamu", exact: true })
+    .getByRole("button", { name: "Coba 10 soal tanpa akun", exact: true })
     .click();
+  await page.getByRole("button", { name: /Cloud Practitioner/ }).click();
   await page.locator('.app-header a[href="#banks"]').click();
   for (const lang of ["en", "id"]) {
     const bank = JSON.parse(
@@ -112,6 +113,10 @@ try {
       lang,
     );
     await page
+      .getByRole("button", { name: "Tinjau simulasi", exact: true })
+      .click();
+    await page
+      .getByRole("dialog")
       .getByRole("button", { name: "Mulai simulasi", exact: true })
       .click();
     await expect(page.locator(".question-panel")).toBeVisible();

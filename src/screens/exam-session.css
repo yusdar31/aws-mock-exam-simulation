@@ -113,6 +113,19 @@
   height: auto;
   min-height: 44px;
 }
+.session-view .navigator-grid button.current {
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+.session-view .navigator-grid button span {
+  color: currentColor;
+}
+.session-view .navigator-grid button .completion {
+  left: 2px;
+  right: auto;
+  font-size: 12px;
+  line-height: 1;
+}
 .session-view .navigator-grid button:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: -5px;

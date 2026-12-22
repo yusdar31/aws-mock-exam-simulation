@@ -151,8 +151,9 @@ try {
   await scan(p, "auth-mobile");
   await p.screenshot({ path: `${out}/auth-mobile.png`, fullPage: true });
   await p
-    .getByRole("button", { name: "Coba latihan sebagai tamu", exact: true })
+    .getByRole("button", { name: "Coba 10 soal tanpa akun", exact: true })
     .click();
+  await p.getByRole("button", { name: /Cloud Practitioner/ }).click();
   await expect(
     p.getByRole("button", { name: "Mulai latihan", exact: true }),
   ).toBeEnabled();

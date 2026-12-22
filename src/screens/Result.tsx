@@ -131,10 +131,12 @@ export default function Result({
                 : t("Masih ada ruang untuk berlatih")}
             </h2>
             <p>
-              {t(
-                "Target internal {target}%. Persentase ini bukan scaled score atau prediksi kelulusan resmi.",
-                { target: PRACTICE_TARGET },
-              )}
+              {language === "id"
+                ? `Target latihan internal: ${PRACTICE_TARGET}%. Akurasi ini bukan scaled score atau prediksi kelulusan resmi.`
+                : `Internal practice target: ${PRACTICE_TARGET}%. This accuracy is not a scaled score or a prediction of passing.`}
+              {attempt.examType === "saa" || attempt.examType === "ccp"
+                ? language === "id" ? " Ini bukan skor resmi AWS." : " This is not an official AWS score."
+                : null}
             </p>
             <small>
               {" "}

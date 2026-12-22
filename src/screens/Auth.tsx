@@ -12,6 +12,7 @@ export default function Auth({
   onBanks: () => void;
 }) {
   const { t } = useLanguage();
+  const guestLink = /^#(history|study|result|banks)(\/|$)/.test(location.hash);
   const [mode, setMode] = useState<"login" | "register" | "reset">("login");
   const [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
@@ -100,8 +101,13 @@ export default function Auth({
             {t("Progres tersimpan otomatis")}
           </span>
         </div>
-        <button className="primary quick-start" onClick={onQuick}>
-          {t("Coba 10 soal tanpa akun")}
+        <button
+          className="primary quick-start"
+          onClick={guestLink ? onGuest : onQuick}
+        >
+          {guestLink
+            ? t("Coba latihan sebagai tamu")
+            : t("Coba 10 soal tanpa akun")}
           <StudioIcon name="arrow" />
         </button>
         <a className="button auth-class-entry" href="#live">
@@ -205,10 +211,6 @@ export default function Auth({
           )}
         </div>
         <hr />
-        <button onClick={onGuest} className="secondary full-width">
-          {" "}
-          {t("Coba latihan sebagai tamu")}{" "}
-        </button>
         <small>{t("Progres tamu tersimpan di browser ini.")}</small>
       </section>
       <p className="independent-note">

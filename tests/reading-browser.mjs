@@ -17,11 +17,12 @@ try {
     json: { items: [], excludedIds: [], total: 0, source: "release" },
   }));
   await page.goto(server.resolvedUrls.local[0]);
-  await page.getByText("Coba latihan sebagai tamu", { exact: true }).click();
+  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
+  await page.getByRole("button", { name: /Cloud Practitioner/ }).click();
   await expect(page.locator(".mobile-launch")).toBeVisible();
   const open = async () => {
     if (!(await page.locator(".mobile-launch").isVisible())) {
-      await page.getByText("Coba latihan sebagai tamu", { exact: true }).click();
+      await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
       await expect(page.locator(".mobile-launch")).toBeVisible();
     }
     await page.locator(".reading-settings summary").click();

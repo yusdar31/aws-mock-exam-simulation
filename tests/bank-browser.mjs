@@ -63,7 +63,8 @@ try {
   const page = await context.newPage();
   page.on("dialog", (d) => d.accept());
   await page.goto(base);
-  await page.getByRole("button", { name: "Coba latihan sebagai tamu" }).click();
+  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
+  await page.getByRole("button", { name: /Cloud Practitioner/ }).click();
   await expect(
     page.getByText(/1 soal sesuai cakupan · 1 soal dalam bahasa ini/),
   ).toBeVisible();
@@ -78,7 +79,7 @@ try {
   await page.getByRole("button", { name: "Simpan & jeda" }).click();
   offline = true;
   await page.reload();
-  await page.getByRole("button", { name: "Coba latihan sebagai tamu" }).click();
+  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
   await expect(
     page.getByText(
       "Bank pusat belum tersedia. Menggunakan bank terakhir yang tersimpan di perangkat.",

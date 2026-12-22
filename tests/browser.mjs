@@ -54,7 +54,8 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("dialog", (d) => d.accept());
   await page.goto(base);
-  await page.getByRole("button", { name: "Coba latihan sebagai tamu" }).click();
+  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
+  await page.getByRole("button", { name: /Cloud Practitioner/ }).click();
   await expect(
     page.getByRole("button", { name: "Mulai latihan", exact: true }),
   ).toBeEnabled();
@@ -78,7 +79,7 @@ try {
     page.getByRole("button", { name: "Lanjutkan sesi" }),
   ).toBeVisible();
   await page.reload();
-  await page.getByRole("button", { name: "Coba latihan sebagai tamu" }).click();
+  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
   await page.getByRole("button", { name: "Lanjutkan sesi" }).click();
   await expect(page.locator(".choice input").first()).toBeChecked();
   results.push("Reload/resume preserves answers and flags");
@@ -137,6 +138,7 @@ try {
   await page
     .getByRole("button", { name: "Ruang belajar", exact: true })
     .click();
+  await page.getByRole("button", { name: "Ganti", exact: true }).click();
   await page.getByRole("button", { name: /Solutions Architect/ }).click();
   await expect(
     page.getByRole("button", { name: "Mulai latihan", exact: true }),
@@ -145,9 +147,13 @@ try {
     .getByRole("button", { name: "Simulasi penuh", exact: true })
     .click();
   await expect(
-    page.getByRole("button", { name: "Mulai simulasi", exact: true }),
+    page.getByRole("button", { name: "Tinjau simulasi", exact: true }),
   ).toBeEnabled();
   await page
+    .getByRole("button", { name: "Tinjau simulasi", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
     .getByRole("button", { name: "Mulai simulasi", exact: true })
     .click();
   await expect(page.locator(".choice-list")).toBeVisible();
@@ -175,7 +181,7 @@ try {
       }),
   );
   await page.reload();
-  await page.getByRole("button", { name: "Coba latihan sebagai tamu" }).click();
+  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
   await page.getByRole("button", { name: "Lanjutkan sesi" }).click();
   await expect(
     page.getByRole("heading", { name: "Evaluasi percobaan Anda" }),
@@ -231,15 +237,20 @@ try {
   );
   await page.getByRole("button", { name: "Menu sesi" }).click();
   await page.getByRole("button", { name: "Simpan & jeda" }).click();
+  await page.getByRole("button", { name: "Ganti", exact: true }).click();
   await page.getByRole("button", { name: /Solutions Architect/ }).click();
   await page.getByLabel("Bahasa soal", { exact: true }).selectOption("en");
   await page
     .getByRole("button", { name: "Simulasi penuh", exact: true })
     .click();
   await expect(
-    page.getByRole("button", { name: "Mulai simulasi", exact: true }),
+    page.getByRole("button", { name: "Tinjau simulasi", exact: true }),
   ).toBeEnabled();
   await page
+    .getByRole("button", { name: "Tinjau simulasi", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
     .getByRole("button", { name: "Mulai simulasi", exact: true })
     .click();
   await page.getByRole("button", { name: /Navigator/ }).click();

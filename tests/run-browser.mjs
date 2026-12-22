@@ -14,6 +14,9 @@ for (const file of [
   "guided-quiz-browser.mjs",
   "classroom-learners-browser.mjs",
   "review-quality-browser.mjs",
+  "reading-browser.mjs",
+  "saa-flow-browser.mjs",
+  "saa-layout-browser.mjs",
 ]) {
   const result = spawnSync(process.execPath, [`tests/${file}`], {
     stdio: "inherit",

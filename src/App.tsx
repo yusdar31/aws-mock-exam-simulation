@@ -1047,6 +1047,8 @@ export default function App() {
               <Coach user={user} onAssignment={(a) => void assignment(a)} />
             ) : (
               <Lobby
+                key={user.id}
+                userId={user.id}
                 onRetryBank={() => setBankRevision((n) => n + 1)}
                 config={config}
                 onConfig={(value) => {

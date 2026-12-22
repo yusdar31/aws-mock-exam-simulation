@@ -110,7 +110,8 @@ try {
     page.getByRole("button", { name: "Coba 10 soal tanpa akun" }),
   ).toBeVisible();
   await scan("auth-light");
-  await page.getByRole("button", { name: "Coba latihan sebagai tamu" }).click();
+  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
+  await page.getByRole("button", { name: /Cloud Practitioner/ }).click();
   const start = () =>
     page.getByRole("button", { name: "Mulai latihan", exact: true });
   await expect(start()).toBeEnabled();
@@ -129,6 +130,7 @@ try {
   results.push("Invalid fractional counts are explained before starting");
   await page.getByLabel("Jumlah soal", { exact: true }).fill("3");
   await scan("lobby-light");
+  await page.getByRole("button", { name: "Ganti", exact: true }).click();
   await page.getByRole("button", { name: /Associate Cloud Engineer/ }).click();
   await expect(page.locator(".launch-panel h2")).toHaveText(
     "Associate Cloud Engineer (ACE)",
@@ -142,18 +144,19 @@ try {
     .getByRole("button", { name: "Simulasi penuh", exact: true })
     .click();
   await expect(
-    page.getByRole("button", { name: "Mulai simulasi", exact: true }),
+    page.getByRole("button", { name: "Tinjau simulasi", exact: true }),
   ).toBeEnabled();
   await expect(page.locator(".launch-panel dl")).toContainText("50");
   await page.getByRole("button", { name: "Latihan", exact: true }).click();
   await page.reload();
-  await page.getByRole("button", { name: "Coba latihan sebagai tamu" }).click();
-  await expect(page.locator(".track.selected strong")).toHaveText(
+  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Associate Cloud Engineer (ACE)",
   );
   results.push(
     "GCP metadata, English availability, simulation capacity and preferences are consistent",
   );
+  await page.getByRole("button", { name: "Ganti", exact: true }).click();
   await page.getByRole("button", { name: /Cloud Practitioner/ }).click();
   await expect(start()).toBeEnabled();
   await start().click();
@@ -201,7 +204,7 @@ try {
   const other = await context.newPage();
   await other.goto(base);
   await other
-    .getByRole("button", { name: "Coba latihan sebagai tamu" })
+    .getByRole("button", { name: "Coba 10 soal tanpa akun" })
     .click();
   await other.getByRole("button", { name: "Lanjutkan sesi" }).click();
   await expect(other.getByRole("alert")).toContainText("tab lain");
@@ -321,7 +324,7 @@ try {
   ).toHaveLength(1);
   results.push("An invalid backup is rejected before any result is written");
   await page.reload();
-  await page.getByRole("button", { name: "Coba latihan sebagai tamu" }).click();
+  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("link", { name: "Ruang belajar", exact: true }).click();
   for (const width of [320, 360, 390, 768, 1366]) {

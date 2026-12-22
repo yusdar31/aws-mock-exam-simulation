@@ -113,9 +113,11 @@ try {
   );
   await page.setViewportSize({ width: 375, height: 812 });
   await page.screenshot({ path: `${out}/auth-mobile.png`, fullPage: true });
-  await page.getByRole("button", { name: "Coba latihan sebagai tamu" }).click();
+  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
+  await page.getByRole("button", { name: /Cloud Practitioner/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("CLF-C02");
+  await page.getByText("Belajar dari hasil", { exact: true }).click();
   await expect(page.locator(".learning-overview")).toBeVisible();
-  await expect(page.locator(".track.selected .track-indicator")).toBeVisible();
   await scan("lobby-mobile-light");
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -147,7 +149,7 @@ try {
   ).toBeInViewport();
   results.push("Text spacing overrides preserve page width and launch access");
   await page.reload();
-  await page.getByRole("button", { name: "Coba latihan sebagai tamu" }).click();
+  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
   await page.getByLabel("Jumlah soal", { exact: true }).fill("3");
   await page
     .getByRole("button", { name: "Mulai latihan", exact: true })
@@ -203,6 +205,10 @@ try {
     .getByRole("button", { name: "Simulasi penuh", exact: true })
     .click();
   await page
+    .getByRole("button", { name: "Tinjau simulasi", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
     .getByRole("button", { name: "Mulai simulasi", exact: true })
     .click();
   await expect(page.locator(".navigator")).toBeHidden();
@@ -274,6 +280,7 @@ try {
     .getByRole("button", { name: "Simpan & keluar", exact: true })
     .click();
   await page.setViewportSize({ width: 1890, height: 774 });
+  await page.getByRole("button", { name: "Ganti", exact: true }).click();
   await page.getByRole("button", { name: /Associate Cloud Engineer/ }).click();
   await page.getByRole("button", { name: "Latihan", exact: true }).click();
   await page.getByLabel("Jumlah soal", { exact: true }).fill("20");

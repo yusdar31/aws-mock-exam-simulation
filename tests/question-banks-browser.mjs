@@ -271,7 +271,7 @@ try {
     "en",
   );
   await expect(
-    page.getByRole("button", { name: "Mulai simulasi", exact: true }),
+    page.getByRole("button", { name: "Tinjau simulasi", exact: true }),
   ).toBeEnabled();
   await page.locator('.app-header a[href="#banks"]').click();
   await page.evaluate(() => {

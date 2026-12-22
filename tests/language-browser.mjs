@@ -103,7 +103,10 @@ try {
   ).toHaveValue("en");
   await second.close();
   results.push("Language preference stays consistent across tabs");
-  await page.getByRole("button", { name: "Try practice as a guest" }).click();
+  await page
+    .getByRole("button", { name: "Try 10 questions without an account" })
+    .click();
+  await page.getByRole("button", { name: /Cloud Practitioner/ }).click();
   await expect(
     page.getByRole("button", { name: "Start practice", exact: true }),
   ).toBeEnabled();

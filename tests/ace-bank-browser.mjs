@@ -14,7 +14,7 @@ const server = remote
       process.execPath,
       [
         "node_modules/vite/bin/vite.js",
-        "preview",
+        ...(process.env.EXAM_TEST_DEV ? [] : ["preview"]),
         "--host",
         "127.0.0.1",
         "--port",
@@ -110,7 +110,7 @@ try {
     );
   await page.goto(base);
   await page
-    .getByRole("button", { name: "Coba latihan sebagai tamu", exact: true })
+    .getByRole("button", { name: "Coba 10 soal tanpa akun", exact: true })
     .click();
   await expect(
     page.getByRole("button", { name: "Mulai latihan", exact: true }),
@@ -209,9 +209,13 @@ try {
     .getByRole("button", { name: "Siapkan simulasi", exact: true })
     .click();
   await expect(
-    page.getByRole("button", { name: "Mulai simulasi", exact: true }),
+    page.getByRole("button", { name: "Tinjau simulasi", exact: true }),
   ).toBeEnabled();
   await page
+    .getByRole("button", { name: "Tinjau simulasi", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
     .getByRole("button", { name: "Mulai simulasi", exact: true })
     .click();
   await expect(page.locator(".choice-list")).toBeVisible();
@@ -262,6 +266,10 @@ try {
     .getByRole("button", { name: "Ulangi konfigurasi ini", exact: true })
     .click();
   await page
+    .getByRole("button", { name: "Tinjau simulasi", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
     .getByRole("button", { name: "Mulai simulasi", exact: true })
     .click();
   await expect(page.locator(".choice-list")).toBeVisible();
