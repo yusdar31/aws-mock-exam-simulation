@@ -188,7 +188,10 @@ export default function Lobby({
     </dl>
   );
   return (
-    <main className="page lobby-page">
+    <main
+      className="page lobby-page"
+      data-provider={selected ? certification.provider : undefined}
+    >
       {saved && (
         <section className="resume-banner" role="status">
           <div>
@@ -211,11 +214,21 @@ export default function Lobby({
         </section>
       )}
       <div className="page-heading">
-        <h1 ref={heading} tabIndex={-1}>
-          {selected
-            ? `${certification.code} · ${certification.name}`
-            : t("Jalur sertifikasi")}
-        </h1>
+        <div className="page-heading-title">
+          {selected && (
+            <span
+              className="provider-pill"
+              data-provider={certification.provider}
+            >
+              {certification.provider} · {certification.level}
+            </span>
+          )}
+          <h1 ref={heading} tabIndex={-1}>
+            {selected
+              ? `${certification.code} · ${certification.name}`
+              : t("Jalur sertifikasi")}
+          </h1>
+        </div>
         {selected && (
           <button
             onClick={() => {
@@ -228,15 +241,28 @@ export default function Lobby({
         )}
       </div>
       {!selected ? (
-        <section className="panel setup-section">
+        <section className="panel setup-section entry-section">
           <div className="track-grid">
             {EXAM_TYPES.map((type) => (
-              <button key={type} className="track" onClick={() => choose(type)}>
+              <button
+                key={type}
+                className="track"
+                data-provider={CERTIFICATIONS[type].provider}
+                data-exam={type}
+                onClick={() => choose(type)}
+              >
                 <span className="eyebrow">
                   {CERTIFICATIONS[type].code} · {CERTIFICATIONS[type].level}
                 </span>
                 <strong>{CERTIFICATIONS[type].name}</strong>
                 <span>{t(CERTIFICATIONS[type].description)}</span>
+                <span className="track-meta" aria-hidden="true">
+                  <span>
+                    {CERTIFICATIONS[type].questions} ·{" "}
+                    {CERTIFICATIONS[type].minutes} min
+                  </span>
+                  <StudioIcon name="arrow" />
+                </span>
                 {type === "gcp-ace" && (
                   <small>
                     {t("Latihan tersedia \u00b7 Simulasi menunggu review")}
@@ -245,7 +271,8 @@ export default function Lobby({
               </button>
             ))}
           </div>
-          <div className="actions question-presets">
+          <div className="entry-presets">
+            <div className="actions question-presets">
             <button
               aria-pressed={config.mode === "practice" && config.limit === 10}
               onClick={() =>
@@ -269,6 +296,7 @@ export default function Lobby({
             >
               {t("Saya ingin simulasi")}
             </button>
+          </div>
           </div>
         </section>
       ) : (

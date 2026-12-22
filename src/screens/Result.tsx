@@ -111,13 +111,23 @@ export default function Result({
         </div>
       </section>
       <div id="result-report">
-        <section className="panel result-summary">
-          <div>
+        <section
+          className="panel result-summary"
+          data-pass={attempt.scoreRate >= PRACTICE_TARGET}
+          style={
+            {
+              "--score-pct": `${Math.max(0, Math.min(100, attempt.scoreRate))}%`,
+            } as React.CSSProperties
+          }
+        >
+          <div className="result-score-box">
             <span className="eyebrow">{t("AKURASI JAWABAN")}</span>
-            <strong className="score">
-              {attempt.scoreRate}
-              <small>%</small>
-            </strong>
+            <div className="score-ring">
+              <strong className="score">
+                {attempt.scoreRate}
+                <small>%</small>
+              </strong>
+            </div>
             <p>
               {t("{score} dari {total} benar", {
                 score: attempt.score,
@@ -125,12 +135,24 @@ export default function Result({
               })}
             </p>
           </div>
-          <div>
+          <div className="result-verdict">
             <h2>
               {attempt.scoreRate >= PRACTICE_TARGET
                 ? t("Target latihan tercapai")
                 : t("Masih ada ruang untuk berlatih")}
             </h2>
+            <div className="target-bar" aria-hidden="true">
+              <div
+                className="target-bar-fill"
+                style={{
+                  width: `${Math.max(0, Math.min(100, attempt.scoreRate))}%`,
+                }}
+              />
+              <span
+                className="target-bar-mark"
+                style={{ left: `${PRACTICE_TARGET}%` }}
+              />
+            </div>
             <p>
               {language === "id"
                 ? `Target latihan internal: ${PRACTICE_TARGET}%. Akurasi ini bukan scaled score atau prediksi kelulusan resmi.`

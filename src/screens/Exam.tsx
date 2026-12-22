@@ -278,6 +278,13 @@ export default function Exam({
         >
           Menu
         </button>
+        <div className="exam-progress-track" aria-hidden="true">
+          <div
+            style={{
+              width: `${Math.round((count / Math.max(1, session.questions.length)) * 100)}%`,
+            }}
+          />
+        </div>
       </header>
       <dialog ref={menu} className="session-menu" aria-label={menuTitle}>
         <div className="session-row">
@@ -555,7 +562,7 @@ export default function Exam({
                             selected.length >= q.correctAnswers.length
                           }
                         />
-                        <strong>{option.id}.</strong>
+                        <strong className="choice-letter">{option.id}.</strong>
                         <span lang={q.lang}>{option.text}</span>
                       </label>
                     ))}

@@ -76,7 +76,7 @@ export default function Auth({
           </span>
           <strong>Exam Studio</strong>
         </div>
-        <span className="eyebrow">AWS · GOOGLE CLOUD</span>
+        <span className="eyebrow">AWS · GOOGLE CLOUD · CISCO</span>
         <h1>
           {" "}
           {t("Latihan terarah.")} <br /> {t("Ujian lebih siap.")}{" "}
@@ -90,7 +90,7 @@ export default function Auth({
         <div className="auth-facts">
           <span>
             <StudioIcon name="study" />
-            CLF-C02 · SAA-C03 · Google Cloud ACE
+            CLF-C02 · SAA-C03 · Google Cloud ACE · CCNA 200-301
           </span>
           <span>
             <StudioIcon name="layers" />
@@ -101,28 +101,32 @@ export default function Auth({
             {t("Progres tersimpan otomatis")}
           </span>
         </div>
-        <button
-          className="primary quick-start"
-          onClick={guestLink ? onGuest : onQuick}
-        >
-          {guestLink
-            ? t("Coba latihan sebagai tamu")
-            : t("Coba 10 soal tanpa akun")}
-          <StudioIcon name="arrow" />
-        </button>
-        <a className="button auth-class-entry" href="#live">
-          {t("Gabung ujian kelas")}
-        </a>
-        <button onClick={onBanks}>{t("Jelajahi bank soal")}</button>
-        <button
-          className="text-button"
-          onClick={() => {
-            setMode("login");
-            document.getElementById("account-login")?.focus();
-          }}
-        >
-          {t("Masuk akun")}
-        </button>
+        <div className="auth-cta-stack">
+          <button
+            className="primary quick-start"
+            onClick={guestLink ? onGuest : onQuick}
+          >
+            {guestLink
+              ? t("Coba latihan sebagai tamu")
+              : t("Coba 10 soal tanpa akun")}
+            <StudioIcon name="arrow" />
+          </button>
+          <div className="auth-secondary-actions">
+            <a className="button auth-class-entry" href="#live">
+              {t("Gabung ujian kelas")}
+            </a>
+            <button onClick={onBanks}>{t("Jelajahi bank soal")}</button>
+            <button
+              className="text-button"
+              onClick={() => {
+                setMode("login");
+                document.getElementById("account-login")?.focus();
+              }}
+            >
+              {t("Masuk akun")}
+            </button>
+          </div>
+        </div>
         <small>
           {t(
             "Pilih jalur Anda, lalu mulai diagnostik singkat. Progres tersimpan di browser ini.",
