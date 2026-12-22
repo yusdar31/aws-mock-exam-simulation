@@ -9,6 +9,15 @@ import { CERTIFICATIONS } from "../lib/catalog";
 import ReadingSettings from "../components/ReadingSettings";
 import { useLearning } from "../learning/context";
 import "./exam-session.css";
+
+function splitPrompt(text: string): [string, string | null] {
+  const trimmed = text.trim();
+  if (trimmed.length < 130) return [trimmed, null];
+  const match = trimmed.match(/^(.*?[.!])\s+([^.!?]{8,140}\?)$/);
+  if (!match) return [trimmed, null];
+  return [match[1], match[2]];
+}
+
 export default function Exam({
   session,
   reviewing,
@@ -257,6 +266,19 @@ export default function Exam({
             onExpire={onFinish}
           />
         </div>
+        <button
+          className="navigator-toggle session-extra"
+          disabled={busy}
+          onClick={onPause}
+        >
+          {en ? "Pause" : "Jeda"}
+        </button>
+        <button
+          className="navigator-toggle session-extra"
+          onClick={() => onReview(!reviewing)}
+        >
+          {reviewing ? t("Kembali ke soal") : en ? "Summary" : "Ringkasan"}
+        </button>
         <button
           className="navigator-toggle"
           aria-haspopup={pinned ? undefined : "dialog"}
@@ -509,104 +531,110 @@ export default function Exam({
               </div>
             </>
           ) : (
-            <>
-              <div className="question-meta">
-                <span>{t(q.domain)}</span>
-                <button
-                  className="text-button"
-                  aria-pressed={session.flags.includes(q.id)}
-                  onClick={onFlag}
-                >
-                  {session.flags.includes(q.id)
-                    ? t("● Ditandai")
-                    : t("Tandai untuk review")}
-                </button>
-              </div>
-              <article className="panel question-panel">
-                <span className="eyebrow">
-                  {t("SOAL")} {session.index + 1}
-                </span>
-                <h1 ref={heading} tabIndex={-1} lang={q.lang}>
-                  {q.prompt}
-                </h1>
-                <fieldset ref={choices} disabled={busy || feedback}>
-                  <legend>
-                    {q.correctAnswers.length === 1
-                      ? t("Pilih satu jawaban.")
-                      : t("Pilih {count} jawaban.", {
-                          count: q.correctAnswers.length,
-                        })}
-                  </legend>
-                  <div className="choice-list">
-                    {q.options.map((option) => (
-                      <label
-                        className={`choice ${selected.includes(option.id) ? "selected" : ""} ${feedback && q.correctAnswers.includes(option.id) ? "correct" : ""} ${feedback && selected.includes(option.id) && !q.correctAnswers.includes(option.id) ? "incorrect" : ""}`}
-                        key={option.id}
-                      >
-                        <input
-                          type={q.type === "single" ? "radio" : "checkbox"}
-                          name={q.id}
-                          checked={selected.includes(option.id)}
-                          value={option.id}
-                          onChange={() => answer(option.id)}
-                          disabled={
-                            !selected.includes(option.id) &&
-                            q.type === "multiple" &&
-                            selected.length >= q.correctAnswers.length
-                          }
-                        />
-                        <strong className="choice-letter">{option.id}.</strong>
-                        <span lang={q.lang}>{option.text}</span>
-                      </label>
-                    ))}
+            (() => {
+              const [stem, leadQuestion] = splitPrompt(q.prompt);
+              return (
+                <article className="panel question-panel dojo-sheet">
+                  <div className="question-meta dojo-meta">
+                    <span className="dojo-qnum">
+                      {t("SOAL")} {session.index + 1} / {session.questions.length}
+                    </span>
+                    <span className="dojo-domain">{t(q.domain)}</span>
+                    <button
+                      className="text-button dojo-flag"
+                      aria-pressed={session.flags.includes(q.id)}
+                      onClick={onFlag}
+                    >
+                      {session.flags.includes(q.id)
+                        ? t("● Ditandai")
+                        : t("Tandai untuk review")}
+                    </button>
                   </div>
-                </fieldset>
-                {session.config.mode === "practice" && (
-                  <div className="practice-feedback">
-                    {!feedback ? (
-                      <button
-                        className="secondary"
-                        disabled={!answered(q, session.answers)}
-                        onClick={() => check(true)}
-                      >
-                        {" "}
-                        {t("Periksa jawaban & pembahasan")}{" "}
-                      </button>
-                    ) : (
-                      <>
-                        <p
-                          ref={result}
-                          tabIndex={-1}
-                          role="status"
-                          className={
-                            matches(selected, q.correctAnswers)
-                              ? "success"
-                              : "notice"
-                          }
+                  <h1 ref={heading} tabIndex={-1} lang={q.lang}>
+                    {stem}
+                    {leadQuestion && (
+                      <span className="prompt-lead">{leadQuestion}</span>
+                    )}
+                  </h1>
+                  <fieldset ref={choices} disabled={busy || feedback}>
+                    <legend>
+                      {q.correctAnswers.length === 1
+                        ? t("Pilih satu jawaban.")
+                        : t("Pilih {count} jawaban.", {
+                            count: q.correctAnswers.length,
+                          })}
+                    </legend>
+                    <div className="choice-list">
+                      {q.options.map((option) => (
+                        <label
+                          className={`choice ${selected.includes(option.id) ? "selected" : ""} ${feedback && q.correctAnswers.includes(option.id) ? "correct" : ""} ${feedback && selected.includes(option.id) && !q.correctAnswers.includes(option.id) ? "incorrect" : ""}`}
+                          key={option.id}
                         >
-                          {matches(selected, q.correctAnswers)
-                            ? t("Jawaban Anda benar.")
-                            : t("Jawaban Anda belum tepat.")}
-                        </p>
-                        <QuestionReview
-                          key={q.id}
-                          progressive
-                          question={q}
-                          selected={selected}
-                        />
+                          <input
+                            type={q.type === "single" ? "radio" : "checkbox"}
+                            name={q.id}
+                            checked={selected.includes(option.id)}
+                            value={option.id}
+                            onChange={() => answer(option.id)}
+                            disabled={
+                              !selected.includes(option.id) &&
+                              q.type === "multiple" &&
+                              selected.length >= q.correctAnswers.length
+                            }
+                          />
+                          <strong className="choice-letter">{option.id}.</strong>
+                          <span lang={q.lang}>{option.text}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                  {session.config.mode === "practice" && (
+                    <div className="practice-feedback">
+                      {!feedback ? (
                         <button
-                          className="text-button"
-                          onClick={() => check(false)}
+                          className="secondary"
+                          disabled={!answered(q, session.answers)}
+                          onClick={() => check(true)}
                         >
                           {" "}
-                          {t("Ubah jawaban")}{" "}
+                          {t("Periksa jawaban & pembahasan")}{" "}
                         </button>
-                      </>
-                    )}
-                  </div>
-                )}
-              </article>
-            </>
+                      ) : (
+                        <>
+                          <p
+                            ref={result}
+                            tabIndex={-1}
+                            role="status"
+                            className={
+                              matches(selected, q.correctAnswers)
+                                ? "success"
+                                : "notice"
+                            }
+                          >
+                            {matches(selected, q.correctAnswers)
+                              ? t("Jawaban Anda benar.")
+                              : t("Jawaban Anda belum tepat.")}
+                          </p>
+                          <QuestionReview
+                            key={q.id}
+                            progressive
+                            question={q}
+                            selected={selected}
+                          />
+                          <button
+                            className="text-button"
+                            onClick={() => check(false)}
+                          >
+                            {" "}
+                            {t("Ubah jawaban")}{" "}
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </article>
+              );
+            })()
           )}
         </section>
       </div>
