@@ -2,6 +2,18 @@ import { useLanguage } from "../i18n/context";
 import { useState } from "react";
 import { authConfigured, supabase } from "../lib/supabase";
 import StudioIcon from "../components/StudioIcon";
+import manifest from "../data/banks/manifest.json";
+import certifications from "../data/certifications.json";
+import blueprintArt from "../assets/studio-edtech-hero.jpg";
+
+const BANK_LEDGER = [
+  { key: "ccp", idCount: manifest["ccp-id"].count, enCount: manifest["ccp-en"].count },
+  { key: "saa", idCount: manifest["saa-id"].count, enCount: manifest["saa-en"].count },
+  { key: "gcp-ace", idCount: manifest["gcp-ace-id"].count, enCount: manifest["gcp-ace-en"].count },
+  { key: "ccna", idCount: manifest["ccna-id"].count, enCount: manifest["ccna-en"].count },
+] as const;
+
+const TOTAL_ITEMS = BANK_LEDGER.reduce((sum, r) => sum + r.idCount + r.enCount, 0);
 export default function Auth({
   onGuest,
   onQuick,
@@ -71,45 +83,32 @@ export default function Auth({
     <main className="auth-shell">
       <div className="auth-intro">
         <div className="auth-wordmark">
-          <span className="brand-mark">
+          <span className="brand-mark" aria-hidden="true">
             <StudioIcon name="layers" />
           </span>
           <strong>Exam Studio</strong>
         </div>
-        <span className="eyebrow">AWS · GOOGLE CLOUD · CISCO</span>
         <h1>
-          {" "}
-          {t("Latihan terarah.")} <br /> {t("Ujian lebih siap.")}{" "}
+          {t("Latihan terarah.")} <br /> {t("Ujian lebih siap.")}
         </h1>
         <p>
-          {" "}
           {t(
             "Latih konsep, evaluasi keputusan, dan ulangi materi yang perlu Anda kuasai.",
-          )}{" "}
+          )}
         </p>
-        <div className="auth-facts">
-          <span>
-            <StudioIcon name="study" />
-            CLF-C02 · SAA-C03 · Google Cloud ACE · CCNA 200-301
-          </span>
-          <span>
-            <StudioIcon name="layers" />
-            {t("Bahasa Indonesia & English")}
-          </span>
-          <span>
-            <StudioIcon name="check" />
-            {t("Progres tersimpan otomatis")}
-          </span>
-        </div>
         <div className="auth-cta-stack">
           <button
             className="primary quick-start"
             onClick={guestLink ? onGuest : onQuick}
           >
-            {guestLink
-              ? t("Coba latihan sebagai tamu")
-              : t("Coba 10 soal tanpa akun")}
-            <StudioIcon name="arrow" />
+            <span>
+              {guestLink
+                ? t("Coba latihan sebagai tamu")
+                : t("Coba 10 soal tanpa akun")}
+            </span>
+            <span className="btn-arrow-circle" aria-hidden="true">
+              <StudioIcon name="arrow" />
+            </span>
           </button>
           <div className="auth-secondary-actions">
             <a className="button auth-class-entry" href="#live">
@@ -127,13 +126,44 @@ export default function Auth({
             </button>
           </div>
         </div>
-        <small>
-          {t(
-            "Pilih jalur Anda, lalu mulai diagnostik singkat. Progres tersimpan di browser ini.",
-          )}
-        </small>
+        <div className="bank-ledger" aria-label="Ringkasan bank soal">
+          <div className="bank-ledger-head">
+            <span>TRACK</span>
+            <span>ID / EN</span>
+            <span>DURATION</span>
+          </div>
+          {BANK_LEDGER.map(({ key, idCount, enCount }) => {
+            const meta = certifications[key];
+            return (
+              <div className="bank-ledger-row" key={key}>
+                <span className="ledger-code">
+                  <span className="ledger-dot" data-provider={meta.provider} />
+                  {meta.code}
+                </span>
+                <span className="ledger-num">
+                  {idCount} / {enCount}
+                </span>
+                <span className="ledger-num">{meta.minutes}m</span>
+              </div>
+            );
+          })}
+        </div>
       </div>
       <section className="panel auth-panel" id="account-login" tabIndex={-1}>
+        <div className="auth-art-frame" aria-hidden="true">
+          <img
+            src={blueprintArt}
+            alt=""
+            className="auth-art-img"
+            width={1024}
+            height={576}
+          />
+          <div className="auth-art-caption">
+            <span>{TOTAL_ITEMS.toLocaleString("id-ID")} soal terlokalisasi</span>
+            <span>ID · EN</span>
+          </div>
+        </div>
+        <div className="auth-form-body">
         <h2>
           {mode === "register"
             ? t("Buat akun")
@@ -216,6 +246,7 @@ export default function Auth({
         </div>
         <hr />
         <small>{t("Progres tamu tersimpan di browser ini.")}</small>
+        </div>
       </section>
       <p className="independent-note">
         {" "}

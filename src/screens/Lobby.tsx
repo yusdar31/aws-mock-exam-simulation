@@ -243,33 +243,48 @@ export default function Lobby({
       {!selected ? (
         <section className="panel setup-section entry-section">
           <div className="track-grid">
-            {EXAM_TYPES.map((type) => (
-              <button
-                key={type}
-                className="track"
-                data-provider={CERTIFICATIONS[type].provider}
-                data-exam={type}
-                onClick={() => choose(type)}
-              >
-                <span className="eyebrow">
-                  {CERTIFICATIONS[type].code} · {CERTIFICATIONS[type].level}
-                </span>
-                <strong>{CERTIFICATIONS[type].name}</strong>
-                <span>{t(CERTIFICATIONS[type].description)}</span>
-                <span className="track-meta" aria-hidden="true">
-                  <span>
-                    {CERTIFICATIONS[type].questions} ·{" "}
-                    {CERTIFICATIONS[type].minutes} min
+            {EXAM_TYPES.map((type) => {
+              const cert = CERTIFICATIONS[type];
+              const weights = Object.values(BLUEPRINT[type]);
+              const peak = Math.max(...weights);
+              return (
+                <button
+                  key={type}
+                  className="track"
+                  data-provider={cert.provider}
+                  data-exam={type}
+                  onClick={() => choose(type)}
+                >
+                  <span className="eyebrow">
+                    {cert.code} · {cert.level}
                   </span>
-                  <StudioIcon name="arrow" />
-                </span>
-                {type === "gcp-ace" && (
-                  <small>
-                    {t("Latihan tersedia \u00b7 Simulasi menunggu review")}
-                  </small>
-                )}
-              </button>
-            ))}
+                  <strong>{cert.name}</strong>
+                  <span>{t(cert.description)}</span>
+                  <span className="track-blueprint" aria-hidden="true">
+                    {Object.entries(BLUEPRINT[type]).map(([dom, pct]) => (
+                      <span
+                        key={dom}
+                        className={pct === peak ? "peak" : undefined}
+                        style={{ flexGrow: pct }}
+                      />
+                    ))}
+                  </span>
+                  <span className="track-meta" aria-hidden="true">
+                    <span>
+                      {cert.questions} soal · {cert.minutes} menit
+                    </span>
+                    <span className="track-arrow">
+                      <StudioIcon name="arrow" />
+                    </span>
+                  </span>
+                  {type === "gcp-ace" && (
+                    <small>
+                      {t("Latihan tersedia \u00b7 Simulasi menunggu review")}
+                    </small>
+                  )}
+                </button>
+              );
+            })}
           </div>
           <div className="entry-presets">
             <div className="actions question-presets">
@@ -495,6 +510,13 @@ export default function Lobby({
                             : counts[domain] || 0}{" "}
                           {t("soal tersedia")}
                         </small>
+                        <span className="domain-bar" aria-hidden="true">
+                          <span
+                            style={{
+                              width: `${Math.min(100, BLUEPRINT[config.examType][domain] * 2.5)}%`,
+                            }}
+                          />
+                        </span>
                       </span>
                       <span className="domain-weight">
                         {BLUEPRINT[config.examType][domain]}%

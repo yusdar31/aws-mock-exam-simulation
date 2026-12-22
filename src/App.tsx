@@ -776,7 +776,7 @@ export default function App() {
         {user && !active && (
           <header className="app-header">
             <a className="brand" href="#lobby">
-              <span className="brand-mark">
+              <span className="brand-mark" aria-hidden="true">
                 <StudioIcon name="layers" />
               </span>
               <strong>Exam Studio</strong>
