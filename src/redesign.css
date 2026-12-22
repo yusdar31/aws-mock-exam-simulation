@@ -474,8 +474,8 @@ body > details.reading-settings > summary {
   max-width: 1200px;
   min-height: calc(100dvh - 120px);
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 440px);
-  gap: 56px;
+  grid-template-columns: minmax(0, 1.22fr) minmax(350px, 420px);
+  gap: 48px;
   align-items: center;
   padding: 20px 28px 36px;
 }
@@ -496,11 +496,12 @@ body > details.reading-settings > summary {
 }
 
 .auth-intro h1 {
-  font-size: clamp(40px, 5vw, 64px);
-  line-height: 1;
+  font-size: clamp(32px, 3.85vw, 48px);
+  line-height: 1.08;
   letter-spacing: -0.025em;
   color: var(--ink);
   margin: 0 0 20px;
+  text-wrap: balance;
 }
 
 .auth-intro > p {
@@ -587,14 +588,14 @@ html[data-theme="dark"] .auth-intro .quick-start {
   font-size: 14px;
 }
 
-/* Monochrome Live Counter Ledger (Ramp dark band #1a1919) */
+/* Light Editorial Bank Ledger matching the Paper card aesthetic */
 .bank-ledger {
   max-width: 480px;
-  background: var(--obsidian);
-  border: 1px solid var(--obsidian-border);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-wash);
   padding: 14px 18px;
-  color: var(--obsidian-ink);
+  color: var(--ink);
 }
 
 .bank-ledger-head {
@@ -605,7 +606,7 @@ html[data-theme="dark"] .auth-intro .quick-start {
   line-height: 2;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--obsidian-muted);
+  color: var(--muted);
   padding-bottom: 6px;
 }
 
@@ -619,10 +620,10 @@ html[data-theme="dark"] .auth-intro .quick-start {
   grid-template-columns: 1.8fr 1fr 0.7fr;
   gap: 12px;
   align-items: center;
-  padding: 8px 0;
-  border-top: 1px solid var(--obsidian-border);
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
   font-size: 14px;
-  color: var(--obsidian-ink);
+  color: var(--ink);
 }
 
 .ledger-code {
@@ -632,15 +633,16 @@ html[data-theme="dark"] .auth-intro .quick-start {
 }
 
 .ledger-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 2px;
   background: var(--color-highlighter-yellow);
+  border: 1px solid var(--correct-border);
   flex-shrink: 0;
 }
 
 .ledger-num {
-  color: var(--obsidian-ink);
+  color: var(--muted);
   font-size: 13px;
 }
 
