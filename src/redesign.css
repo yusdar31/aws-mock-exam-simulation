@@ -47,6 +47,15 @@
   --selected-border: var(--color-ink);
   --focus: var(--color-ink);
 
+  /* Theme-harmonized green (warm moss/olive derived from #e4f222) */
+  --correct-bg: #f4f7dc;
+  --correct-border: #6f8015;
+  --correct-ink: #343d07;
+  --correct-pill-bg: #ebf0c2;
+  --correct-pill-border: #91a51e;
+  --review-correct-bg: var(--correct-bg);
+  --review-correct-ink: var(--correct-ink);
+
   /* Named radii from DESIGN.md (6 / 10 / 12 / 16px) */
   --radius-btn: 6px;
   --radius-tag: 6px;
@@ -85,6 +94,14 @@ html[data-theme="dark"] {
   --selected-bg: #262523;
   --selected-border: #e4f222;
   --focus: #e4f222;
+
+  --correct-bg: #20250c;
+  --correct-border: #b8ca24;
+  --correct-ink: #eef4c0;
+  --correct-pill-bg: #2a3110;
+  --correct-pill-border: #9db026;
+  --review-correct-bg: var(--correct-bg);
+  --review-correct-ink: var(--correct-ink);
 }
 
 html[data-theme="paper"] {
@@ -1430,10 +1447,12 @@ html[data-theme="dark"] .question-panel .choice.selected .choice-letter {
 }
 
 .question-panel .choice.correct,
-.question-panel .choice.correct.selected {
-  background: #effaf3;
-  border-color: #16834a;
-  box-shadow: inset 4px 0 0 #16834a;
+.question-panel .choice.correct.selected,
+html[data-theme="dark"] .question-panel .choice.correct,
+html[data-theme="dark"] .question-panel .choice.correct.selected {
+  background: var(--correct-bg);
+  border-color: var(--correct-border);
+  box-shadow: inset 4px 0 0 var(--correct-border);
 }
 
 .question-panel .choice.incorrect,
@@ -1830,20 +1849,27 @@ html[data-theme="dark"] .session-view .navigator-grid button.incorrect:hover:not
 }
 
 .session-view .exam-layout {
-  padding: 10px var(--session-gutter) 12px;
+  background: var(--surface);
+  padding: 14px var(--session-gutter) 20px;
+}
+
+.session-view .exam-layout.pinned .navigator {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
 }
 
 .session-view .exam-shell,
 .exam-shell.session-view {
-  padding-bottom: 68px;
+  padding-bottom: 0;
 }
 
 .panel.question-panel.dojo-sheet {
-  padding: 14px 22px 16px;
+  padding: 0 0 18px;
   margin-bottom: 0;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border-radius: 0;
+  border: 0;
+  background: transparent;
 }
 
 .question-meta.dojo-meta {
@@ -1851,8 +1877,8 @@ html[data-theme="dark"] .session-view .navigator-grid button.incorrect:hover:not
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 12px;
-  padding: 0 0 10px;
+  margin: 0 0 8px;
+  padding: 0 0 8px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1901,46 +1927,122 @@ html[data-theme="dark"] .session-view .navigator-grid button.incorrect:hover:not
   color: var(--on-action);
 }
 
-/* Compact, calm desktop reading rhythm: full long scenario + all choices without scroll! */
+/* Respect reading.css --prompt/--answer sizes (tested by reading-browser.mjs) */
 .panel.question-panel.dojo-sheet h1 {
   font-weight: 400;
-  font-size: var(--reading-size, 15.5px);
-  line-height: var(--leading, 1.54);
+  font-size: var(--prompt);
+  line-height: var(--leading, 1.48);
   letter-spacing: 0;
   color: var(--ink);
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   text-wrap: pretty;
 }
 
 .prompt-lead {
   display: block;
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--ink);
 }
 
 .panel.question-panel.dojo-sheet > fieldset {
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .panel.question-panel.dojo-sheet legend {
   font-size: 12.5px;
   color: var(--muted);
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 .panel.question-panel.dojo-sheet .choice-list {
-  gap: var(--answer-gap, 7px);
+  gap: var(--answer-gap, 6px);
 }
 
 .panel.question-panel.dojo-sheet .choice,
 html[data-theme="dark"] .panel.question-panel.dojo-sheet .choice {
-  padding: 9px 14px;
+  padding: 8px 13px;
   gap: 10px;
-  font-size: var(--reading-size, 14.5px);
-  line-height: var(--leading, 1.46);
+  font-size: var(--answer);
+  line-height: var(--leading, 1.38);
   min-height: 44px;
   align-items: flex-start;
   border-radius: var(--radius-input);
+}
+
+@media (min-width: 768px) and (min-height: 560px) {
+  .session-view .exam-layout {
+    padding: 12px var(--session-gutter) 16px;
+  }
+
+  .question-meta.dojo-meta {
+    margin: 0 0 10px;
+    padding: 0 0 10px;
+  }
+
+  .panel.question-panel.dojo-sheet h1 {
+    line-height: var(--leading, 1.5);
+    margin: 0 0 10px;
+  }
+
+  .prompt-lead {
+    margin-top: 6px;
+  }
+
+  .panel.question-panel.dojo-sheet > fieldset {
+    margin-top: 6px;
+  }
+
+  .panel.question-panel.dojo-sheet legend {
+    margin: 0 0 8px;
+  }
+
+  .panel.question-panel.dojo-sheet .choice-list {
+    gap: 8px;
+  }
+
+  .panel.question-panel.dojo-sheet .choice,
+  html[data-theme="dark"] .panel.question-panel.dojo-sheet .choice {
+    padding: 10px 15px;
+    line-height: var(--leading, 1.44);
+  }
+}
+
+@media (min-width: 768px) and (min-height: 720px) {
+  .session-view .exam-layout {
+    padding: 20px var(--session-gutter) 24px;
+  }
+
+  .question-meta.dojo-meta {
+    margin: 0 0 14px;
+    padding: 0 0 12px;
+  }
+
+  .panel.question-panel.dojo-sheet h1 {
+    line-height: var(--leading, 1.56);
+    margin: 0 0 14px;
+  }
+
+  .prompt-lead {
+    margin-top: 10px;
+  }
+
+  .panel.question-panel.dojo-sheet > fieldset {
+    margin-top: 8px;
+  }
+
+  .panel.question-panel.dojo-sheet legend {
+    margin: 0 0 10px;
+  }
+
+  .panel.question-panel.dojo-sheet .choice-list {
+    gap: 10px;
+  }
+
+  .panel.question-panel.dojo-sheet .choice,
+  html[data-theme="dark"] .panel.question-panel.dojo-sheet .choice {
+    padding: 14px 16px;
+    line-height: var(--leading, 1.48);
+  }
 }
 
 .panel.question-panel.dojo-sheet .choice input {
@@ -1956,14 +2058,265 @@ html[data-theme="dark"] .panel.question-panel.dojo-sheet .choice .choice-letter 
 }
 
 .panel.question-panel.dojo-sheet .practice-feedback {
+  margin-top: 12px;
+  padding-top: 12px;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.panel.question-panel.dojo-sheet .practice-feedback > p[role="status"] {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-input);
+  margin: 0;
+  font-size: 14px;
+}
+
+.panel.question-panel.dojo-sheet .practice-feedback > p[role="status"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.panel.question-panel.dojo-sheet .practice-feedback > p.notice {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-left: 4px solid #b91c1c;
+  color: #7f1d1d;
+}
+
+.panel.question-panel.dojo-sheet .practice-feedback > p.success,
+html[data-theme="dark"] .panel.question-panel.dojo-sheet .practice-feedback > p.success {
+  background: var(--correct-bg);
+  border: 1px solid var(--correct-pill-border);
+  border-left: 4px solid var(--correct-border);
+  color: var(--correct-ink);
+}
+
+html[data-theme="dark"] .panel.question-panel.dojo-sheet .practice-feedback > p.notice {
+  background: #35181e;
+  border-color: #7f1d1d;
+  border-left-color: #f87171;
+  color: #fecaca;
+}
+
+.rationale {
+  width: 100%;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-wash);
+  padding: 16px 20px;
+  margin-top: 0;
+}
+
+.rationale > strong {
+  display: inline-flex;
+  font-size: 10px;
+  line-height: 2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.rationale > p {
+  margin: 0 0 10px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.rationale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 8px 4px;
+}
+
+.rationale-actions button {
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  color: var(--ink);
+}
+
+.rationale-actions button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.rationale .review-options {
+  margin: 12px 0 0;
+}
+
+.rationale .review-choice {
+  padding: 12px 0;
+}
+
+.rationale .review-choice.is-correct {
+  padding-left: 12px;
+  border-left: 3px solid var(--correct-border);
+}
+
+.review-choice-status strong,
+html[data-theme="dark"] .review-choice-status strong {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
+  background: var(--correct-pill-bg);
+  border: 1px solid var(--correct-pill-border);
+  color: var(--correct-ink);
+  font-size: 12px;
+}
+
+.review-choice-status span {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.rationale > a {
+  display: inline-block;
   margin-top: 10px;
-  padding-top: 10px;
+  font-size: 13px;
+}
+
+.translated-rationale {
+  margin: 10px 0;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+}
+
+/* ── Live Class Session — Ramp Editorial Consistency ─────────────────── */
+
+.live-page .live-timer {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-btn);
+  background: var(--obsidian);
+  border: 1px solid var(--obsidian);
+  color: var(--color-highlighter-yellow);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-page .live-numbers {
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.live-page .live-numbers button {
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.live-page .live-numbers button.answered {
+  background: var(--surface-soft);
+  border-color: var(--ink);
+}
+
+.live-page .live-numbers button[aria-current="step"],
+.live-page .live-numbers button.answered[aria-current="step"],
+html[data-theme="dark"] .live-page .live-numbers button[aria-current="step"],
+html[data-theme="dark"] .live-page .live-numbers button.answered[aria-current="step"] {
+  background: var(--action);
+  border-color: var(--ink);
+  border-width: 1px;
+  color: var(--on-action);
+}
+
+.live-page .live-numbers .live-complete {
+  top: 2px;
+  right: 3px;
+  font-size: 10px;
+}
+
+.live-question-card {
+  padding: 16px 22px 18px;
+}
+
+.live-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.live-card-meta .live-qnum {
+  display: inline-flex;
+  padding: 0 8px;
+  min-height: 24px;
+  border-radius: var(--radius-tag);
+  background: var(--obsidian);
+  color: var(--color-highlighter-yellow);
+  font-size: 10px;
+  line-height: 2.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.live-card-meta .classroom-flag {
+  margin: 0;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.live-card-meta .classroom-flag[aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--ink);
+  color: var(--on-action);
+}
+
+.live-page .live-question-card h2 {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  font-weight: 400;
+}
+
+.live-page .live-question-card fieldset {
+  margin-top: 8px;
+}
+
+.live-page .live-question-card .choice-list {
   gap: 8px;
 }
 
-.panel.question-panel.dojo-sheet .practice-feedback > button.secondary {
-  min-height: 38px;
-  font-size: 13.5px;
+.live-page .live-question-card .choice {
+  padding: 10px 14px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.48;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.live-page .live-question-card .choice.selected {
+  background: var(--selected-bg);
+  border-color: var(--selected-border);
+  box-shadow: inset 4px 0 0 var(--action);
 }
 
 .session-view .exam-footer {
@@ -1972,6 +2325,18 @@ html[data-theme="dark"] .panel.question-panel.dojo-sheet .choice .choice-letter 
 
 .session-view .exam-footer button {
   min-height: 40px;
+}
+
+.session-view .exam-footer .footer-check-btn {
+  margin-inline: auto;
+  border-color: var(--ink);
+  color: var(--ink);
+  background: transparent;
+  padding-inline: 18px;
+}
+
+.session-view .exam-footer .footer-check-btn:hover:not(:disabled) {
+  background: var(--surface-soft);
 }
 
 /* ── Utility-Focused Subtle Ramp Animations ───────────────────────────── */
@@ -2082,13 +2447,28 @@ button.primary:hover:not(:disabled) .btn-arrow-circle {
 }
 
 @media (max-width: 600px) {
+  .exam-shell.session-view {
+    padding-bottom: 0;
+  }
+
+  .session-view .exam-footer .primary-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .session-view .exam-footer .footer-check-btn {
+    order: -1;
+    flex: 1 0 100%;
+    margin-inline: 0;
+  }
+
   .panel.question-panel.dojo-sheet {
-    padding: 12px 12px 14px;
+    padding: 0 0 16px;
   }
 
   .panel.question-panel.dojo-sheet h1 {
-    font-size: var(--reading-size, 15.5px);
-    line-height: var(--leading, 1.56);
+    font-size: var(--prompt);
+    line-height: var(--leading, 1.5);
   }
 
   .panel.question-panel.dojo-sheet .choice,

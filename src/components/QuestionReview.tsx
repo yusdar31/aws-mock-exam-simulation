@@ -57,31 +57,37 @@ export default function QuestionReview({
     <div className="rationale">
       <strong>{t("Pembahasan")}</strong>
       <p lang={question.lang}>{question.explanation}</p>
-      {question.lang === "en" &&
-        (translation ? (
-          <div className="translated-rationale">
-            <strong>{t("Penjelasan Bahasa Indonesia")}</strong>
-            <p lang="id">{translation}</p>
-          </div>
-        ) : (
-          <button disabled={busy} onClick={translate}>
-            {busy
-              ? t("Menyiapkan terjemahan…")
-              : t("Tampilkan Bahasa Indonesia")}
+      <div className="rationale-actions">
+        {question.lang === "en" &&
+          !translation && (
+            <button disabled={busy} onClick={translate}>
+              {busy
+                ? t("Menyiapkan terjemahan…")
+                : t("Tampilkan Bahasa Indonesia")}
+            </button>
+          )}
+        {progressive && extra.length > 0 && (
+          <button
+            aria-expanded={expanded}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {language === "en"
+              ? expanded
+                ? "Hide other options"
+                : "Explain other options"
+              : expanded
+                ? "Sembunyikan opsi lain"
+                : "Bahas opsi lain"}
           </button>
-        ))}
-      {notice && <p role="status">{t(notice)}</p>}
-      {progressive && extra.length > 0 && (
-        <button aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-          {language === "en"
-            ? expanded
-              ? "Hide other options"
-              : "Explain other options"
-            : expanded
-              ? "Sembunyikan opsi lain"
-              : "Bahas opsi lain"}
-        </button>
+        )}
+      </div>
+      {question.lang === "en" && translation && (
+        <div className="translated-rationale">
+          <strong>{t("Penjelasan Bahasa Indonesia")}</strong>
+          <p lang="id">{translation}</p>
+        </div>
       )}
+      {notice && <p role="status">{t(notice)}</p>}
       <ul className="review-options" role="list">
         {question.options.map((option) => {
           const correct = question.correctAnswers.includes(option.id);

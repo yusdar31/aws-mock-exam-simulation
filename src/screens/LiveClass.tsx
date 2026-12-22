@@ -1240,25 +1240,27 @@ export default function LiveClass({
                       })}
                     </nav>
                     {question && (
-                      <article className="panel">
-                        {room.status === "running" &&
-                          !room.member?.submitted && (
-                            <button
-                              className="classroom-flag"
-                              aria-pressed={flags.includes(question.id)}
-                              disabled={locked}
-                              onClick={() => void toggleFlag()}
-                            >
-                              {t(
-                                flags.includes(question.id)
-                                  ? "Hapus tanda review"
-                                  : "Tandai untuk review",
-                              )}
-                            </button>
-                          )}
-                        <span className="eyebrow">
-                          {t("Soal")} {displayedIndex + 1}/{room.total}
-                        </span>
+                      <article className="panel live-question-card">
+                        <div className="live-card-meta">
+                          <span className="eyebrow live-qnum">
+                            {t("Soal")} {displayedIndex + 1}/{room.total}
+                          </span>
+                          {room.status === "running" &&
+                            !room.member?.submitted && (
+                              <button
+                                className="classroom-flag"
+                                aria-pressed={flags.includes(question.id)}
+                                disabled={locked}
+                                onClick={() => void toggleFlag()}
+                              >
+                                {t(
+                                  flags.includes(question.id)
+                                    ? "Hapus tanda review"
+                                    : "Tandai untuk review",
+                                )}
+                              </button>
+                            )}
+                        </div>
                         <h2 ref={heading} tabIndex={-1} lang={question.lang}>
                           {question.prompt}
                         </h2>

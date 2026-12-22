@@ -588,48 +588,34 @@ export default function Exam({
                       ))}
                     </div>
                   </fieldset>
-                  {session.config.mode === "practice" && (
+                  {session.config.mode === "practice" && feedback && (
                     <div className="practice-feedback">
-                      {!feedback ? (
-                        <button
-                          className="secondary"
-                          disabled={!answered(q, session.answers)}
-                          onClick={() => check(true)}
-                        >
-                          {" "}
-                          {t("Periksa jawaban & pembahasan")}{" "}
-                        </button>
-                      ) : (
-                        <>
-                          <p
-                            ref={result}
-                            tabIndex={-1}
-                            role="status"
-                            className={
-                              matches(selected, q.correctAnswers)
-                                ? "success"
-                                : "notice"
-                            }
-                          >
-                            {matches(selected, q.correctAnswers)
-                              ? t("Jawaban Anda benar.")
-                              : t("Jawaban Anda belum tepat.")}
-                          </p>
-                          <QuestionReview
-                            key={q.id}
-                            progressive
-                            question={q}
-                            selected={selected}
-                          />
-                          <button
-                            className="text-button"
-                            onClick={() => check(false)}
-                          >
-                            {" "}
-                            {t("Ubah jawaban")}{" "}
-                          </button>
-                        </>
-                      )}
+                      <p
+                        ref={result}
+                        tabIndex={-1}
+                        role="status"
+                        className={
+                          matches(selected, q.correctAnswers)
+                            ? "success"
+                            : "notice"
+                        }
+                      >
+                        {matches(selected, q.correctAnswers)
+                          ? t("Jawaban Anda benar.")
+                          : t("Jawaban Anda belum tepat.")}
+                      </p>
+                      <QuestionReview
+                        key={q.id}
+                        question={q}
+                        selected={selected}
+                      />
+                      <button
+                        className="text-button"
+                        onClick={() => check(false)}
+                      >
+                        {" "}
+                        {t("Ubah jawaban")}{" "}
+                      </button>
                     </div>
                   )}
                 </article>
@@ -672,6 +658,16 @@ export default function Exam({
                 {" "}
                 {t("Sebelumnya")}{" "}
               </button>
+              {session.config.mode === "practice" && !feedback && (
+                <button
+                  className="secondary footer-check-btn"
+                  disabled={!answered(q, session.answers)}
+                  onClick={() => check(true)}
+                >
+                  {" "}
+                  {t("Periksa jawaban & pembahasan")}{" "}
+                </button>
+              )}
               {session.index < session.questions.length - 1 ? (
                 <button
                   className="primary"

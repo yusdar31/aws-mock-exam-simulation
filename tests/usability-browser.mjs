@@ -337,20 +337,9 @@ try {
     .getByRole("button", { name: "Periksa jawaban & pembahasan", exact: true })
     .click();
   const choices = page.locator(".rationale .review-choice");
-  const visible = new Set([...q1WrongIds, ...q1.correctAnswers]);
   await expect(choices).toHaveCount(q1.options.length);
-  for (const [i, option] of q1.options.entries()) {
-    await expect(choices.nth(i)).toBeVisible({ visible: visible.has(option.id) });
-  }
-  if (visible.size < q1.options.length) {
-    const toggle = page.locator(".rationale button[aria-expanded]");
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await toggle.click();
-    await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(choices.filter({ visible: true })).toHaveCount(q1.options.length);
-    await toggle.click();
-    await expect(choices.filter({ visible: true })).toHaveCount(visible.size);
-  }
+  await expect(choices.filter({ visible: true })).toHaveCount(q1.options.length);
+  await expect(page.locator(".rationale button[aria-expanded]")).toHaveCount(0);
   await page.getByRole("button", { name: /Navigator/ }).click();
   await expect(page.locator(".navigator:modal")).toBeVisible();
   const navFirst = page.locator(".navigator-grid button").first();
@@ -402,7 +391,7 @@ try {
   await page
     .getByRole("button", { name: "Periksa jawaban & pembahasan", exact: true })
     .click();
-  await expect(choices.filter({ visible: true })).toHaveCount(q2.correctAnswers.length);
+  await expect(choices.filter({ visible: true })).toHaveCount(q2.options.length);
   await page.getByRole("button", { name: /Navigator/ }).click();
   await expect(navFirst).toBeVisible();
   await expect(navFirst).toHaveClass(/\bincorrect\b/);
