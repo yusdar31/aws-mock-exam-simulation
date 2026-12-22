@@ -904,15 +904,6 @@ export default function App() {
                 key={`${session.id}-${phase}`}
                 session={session}
                 storageStatus={syncStatus}
-                onConfidence={(value) =>
-                  update((s) => ({
-                    ...s,
-                    confidence: {
-                      ...s.confidence,
-                      [s.questions[s.index].id]: value,
-                    },
-                  }))
-                }
                 reviewing={phase === "review"}
                 busy={busy}
                 onAnswer={(option) =>

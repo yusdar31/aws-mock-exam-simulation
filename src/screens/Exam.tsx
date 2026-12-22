@@ -5,10 +5,8 @@ import { answered, matches } from "../lib/exam";
 import Timer from "../components/Timer";
 import QuestionReview from "../components/QuestionReview";
 import LanguageSelector from "../components/LanguageSelector";
-import QuestionTools from "../components/QuestionTools";
 import { CERTIFICATIONS } from "../lib/catalog";
 import ReadingSettings from "../components/ReadingSettings";
-import { HighlightPrompt } from "../components/HighlightPrompt";
 import { useLearning } from "../learning/context";
 import "./exam-session.css";
 export default function Exam({
@@ -24,7 +22,6 @@ export default function Exam({
   onReview,
   onFinish,
   storageStatus,
-  onConfidence,
 }: {
   session: Session;
   reviewing: boolean;
@@ -38,7 +35,6 @@ export default function Exam({
   onReview: (value: boolean) => void;
   onFinish: () => void;
   storageStatus: string;
-  onConfidence: (value: "sure" | "unsure") => void;
 }) {
   const { t, language } = useLanguage();
   const en = language === "en";
@@ -531,10 +527,7 @@ export default function Exam({
                   {t("SOAL")} {session.index + 1}
                 </span>
                 <h1 ref={heading} tabIndex={-1} lang={q.lang}>
-                  <HighlightPrompt
-                    text={q.prompt}
-                    questionId={`${session.id}:${q.id}`}
-                  />
+                  {q.prompt}
                 </h1>
                 <fieldset ref={choices} disabled={busy || feedback}>
                   <legend>
@@ -570,20 +563,6 @@ export default function Exam({
                 </fieldset>
                 {session.config.mode === "practice" && (
                   <div className="practice-feedback">
-                    <fieldset className="confidence">
-                      <legend>{t("Seberapa yakin Anda? (opsional)")}</legend>
-                      <div className="confidence-options">
-                        {(["sure", "unsure"] as const).map((value) => (
-                          <button
-                            key={value}
-                            aria-pressed={session.confidence?.[q.id] === value}
-                            onClick={() => onConfidence(value)}
-                          >
-                            {t(value === "sure" ? "Yakin" : "Ragu")}
-                          </button>
-                        ))}
-                      </div>
-                    </fieldset>
                     {!feedback ? (
                       <button
                         className="secondary"
@@ -625,9 +604,6 @@ export default function Exam({
                       </>
                     )}
                   </div>
-                )}
-                {session.config.mode === "practice" && (
-                  <QuestionTools key={q.id} question={q} />
                 )}
               </article>
             </>

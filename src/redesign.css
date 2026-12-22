@@ -19,7 +19,16 @@
   --border: #dce4ef;
   --border-strong: #c2cedd;
 
-  /* Calm ocean blue primary (5.3:1+ contrast with white) */
+  /* AWS Console accent (Squid Ink header + Smile Orange primary) */
+  --aws-navy: #232f3e;
+  --aws-navy-deep: #16191f;
+  --aws-orange: #ff9900;
+  --aws-orange-hover: #ec7211;
+  --aws-orange-soft: #fff8eb;
+  --aws-orange-border: #f5b963;
+  --aws-orange-ink: #8a4300;
+
+  /* Ocean blue secondary (EdTech info/links) + classic AWS orange primary */
   --action: #0b6bcb;
   --action-hover: #0957a6;
   --action-soft: #eaf3fd;
@@ -27,9 +36,9 @@
   --action-ink: #084f96;
   --on-action: #ffffff;
 
-  --selected-bg: #eef5fd;
-  --selected-border: #0b6bcb;
-  --focus: #0b6bcb;
+  --selected-bg: #fff8eb;
+  --selected-border: #ec7211;
+  --focus: #ec7211;
 
   /* Semantic accents */
   --accent: #d97706;
@@ -77,6 +86,14 @@ html[data-theme="dark"] {
   --border: #2c3a52;
   --border-strong: #3e506e;
 
+  --aws-navy: #0c121c;
+  --aws-navy-deep: #090e17;
+  --aws-orange: #ff9900;
+  --aws-orange-hover: #ffad33;
+  --aws-orange-soft: #2e2010;
+  --aws-orange-border: #9a5b13;
+  --aws-orange-ink: #fdba74;
+
   --action: #38bdf8;
   --action-hover: #7dd3fc;
   --action-soft: #132c46;
@@ -84,9 +101,9 @@ html[data-theme="dark"] {
   --action-ink: #7dd3fc;
   --on-action: #0b1627;
 
-  --selected-bg: #162e49;
-  --selected-border: #38bdf8;
-  --focus: #38bdf8;
+  --selected-bg: #2a2113;
+  --selected-border: #ff9900;
+  --focus: #ff9900;
 
   --accent: #f59e0b;
   --success: #34d399;
@@ -214,17 +231,18 @@ html[data-theme="dark"] button.primary:disabled {
 
 button.primary,
 html[data-theme="dark"] button.primary {
-  background: var(--action);
-  border-color: var(--action);
-  color: var(--on-action);
-  box-shadow: 0 2px 6px rgb(11 107 203 / 22%);
+  background: var(--aws-orange);
+  border-color: #d97706;
+  color: #16191f;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgb(236 114 17 / 22%);
 }
 
 button.primary:hover:not(:disabled),
 html[data-theme="dark"] button.primary:hover:not(:disabled) {
-  background: var(--action-hover);
-  border-color: var(--action-hover);
-  color: var(--on-action);
+  background: var(--aws-orange-hover);
+  border-color: #c25e0b;
+  color: #16191f;
   filter: none;
 }
 
@@ -278,19 +296,19 @@ textarea:focus-visible {
   color: var(--action-ink);
 }
 
-/* ── Friendly Brand Mark ──────────────────────────────────────────────── */
+/* ── AWS Console Squid Ink Header + Friendly EdTech Brand Mark ─────────── */
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0b6bcb 0%, #0284c7 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #ff9900 0%, #ec7211 100%);
+  color: #16191f;
   border: 0;
-  box-shadow: 0 4px 10px -4px rgb(11 107 203 / 45%);
+  box-shadow: 0 3px 10px -4px rgb(255 153 0 / 50%);
   flex-shrink: 0;
 }
 
@@ -299,29 +317,32 @@ textarea:focus-visible {
   height: 19px;
 }
 
-/* ── Global Header ────────────────────────────────────────────────────── */
+/* ── Global Header (AWS Console Squid Ink Bar) ────────────────────────── */
 
 .app-header {
   position: sticky;
   top: 0;
   z-index: 35;
-  min-height: 66px;
-  padding: 10px max(24px, calc((100% - 1200px) / 2));
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 4px rgb(23 35 54 / 3%);
+  min-height: 62px;
+  padding: 8px max(24px, calc((100% - 1200px) / 2));
+  background: var(--aws-navy);
+  border-top: 3px solid var(--aws-orange);
+  border-bottom: 1px solid #16191f;
+  box-shadow: 0 2px 10px rgb(15 23 42 / 14%);
+  color: #f8fafc;
 }
 
 .app-header .brand {
   gap: 10px;
+  color: #ffffff;
 }
 
 .app-header .brand strong {
   font-family: var(--font-display);
-  font-size: 17.5px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.025em;
-  color: var(--ink);
+  color: #ffffff;
 }
 
 .app-header nav {
@@ -331,34 +352,36 @@ textarea:focus-visible {
 }
 
 .app-header nav a {
-  padding: 8px 14px;
+  padding: 8px 13px;
   min-height: 40px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--muted);
+  color: #dbe4ee;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
 }
 
 .app-header nav a:hover {
-  background: var(--surface-soft);
-  color: var(--ink);
+  background: rgb(255 255 255 / 10%);
+  color: #ffffff;
 }
 
 .app-header nav a[aria-current="page"] {
-  background: var(--action-soft);
-  color: var(--action-ink);
-  box-shadow: none;
+  background: rgb(255 255 255 / 10%);
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 var(--aws-orange);
 }
 
 .app-header .language-selector select {
-  min-height: 38px;
+  min-height: 36px;
   padding: 4px 10px;
-  border-radius: 8px;
-  background: var(--surface-soft);
-  border-color: var(--border);
+  border-radius: 6px;
+  background: #161f2c;
+  border-color: #415166;
+  color: #f8fafc;
+  color-scheme: dark;
   font-size: 13px;
   font-weight: 500;
 }
@@ -366,14 +389,22 @@ textarea:focus-visible {
 .app-header .account > span {
   font-size: 13px;
   font-weight: 600;
-  color: var(--muted);
+  color: #cbd5e1;
 }
 
 .app-header .account button {
-  min-height: 38px;
-  padding: 6px 14px;
+  min-height: 36px;
+  padding: 5px 12px;
   font-size: 13px;
-  border-radius: 8px;
+  border-radius: 6px;
+  background: transparent;
+  border-color: #4b5c73;
+  color: #f8fafc;
+}
+
+.app-header .account button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 12%);
+  border-color: #94a3b8;
 }
 
 .app-footer {
@@ -496,7 +527,7 @@ html[data-theme="dark"] .auth-intro .quick-start {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgb(255 255 255 / 18%);
+  background: rgb(22 25 31 / 14%);
   flex-shrink: 0;
   transition: transform var(--motion-feedback);
 }
@@ -955,51 +986,176 @@ html[data-theme="dark"] .auth-art-frame {
   box-shadow: inset 0 0 0 1px var(--action);
 }
 
-/* ── Lobby Setup — Bright, Cohesive Two-Column Layout ─────────────────── */
+/* ── Restructured Lobby — Mode Cards + Compact 2×2 Grid + Console Launch ── */
 
 .lobby-page .setup-section:not(.entry-section) {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 26px 28px;
+  border-radius: 14px;
+  padding: 24px 26px;
   box-shadow: var(--shadow-card);
 }
 
+.lobby-page .setup-heading {
+  margin-bottom: 14px;
+}
+
 .lobby-page .setup-heading h2 {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
 }
 
-/* Clean soft segmented tabs across Lobby, History, Study */
-.segmented {
+/* Mode selection cards (accessible button stretched via ::after) */
+.segmented.mode-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  transition: border-color var(--motion-feedback), background-color var(--motion-feedback), box-shadow var(--motion-feedback);
+}
+
+.mode-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+}
+
+.mode-card.selected {
+  border-color: var(--aws-orange-hover);
+  background: var(--aws-orange-soft);
+  box-shadow: inset 3px 0 0 var(--aws-orange);
+}
+
+.segmented.mode-cards .mode-card > button {
+  padding: 0;
+  min-height: 28px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+  position: static;
+}
+
+.segmented.mode-cards .mode-card > button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.segmented.mode-cards .mode-card > button:hover:not(:disabled),
+.segmented.mode-cards .mode-card.selected > button,
+html[data-theme="dark"] .segmented.mode-cards .mode-card.selected > button {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.mode-card-desc {
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+.mode-card.selected .mode-card-desc {
+  color: var(--ink);
+}
+
+/* Compact 2×2 configuration grid */
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--surface-soft);
+  align-items: start;
+}
+
+.config-grid label {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.config-count-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.config-count-group .question-presets {
+  gap: 6px;
+  margin: 0;
+}
+
+.config-count-group .question-presets button {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  border-radius: 6px;
+}
+
+.config-count-group #limit-error {
+  margin: 0;
+}
+
+.lobby-page #capacity {
+  display: block;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--surface-soft);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Clean soft segmented tabs across History & Study */
+.segmented:not(.mode-cards) {
   background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 4px;
   gap: 4px;
 }
 
-.segmented button {
-  border-radius: 8px;
+.segmented:not(.mode-cards) button {
+  border-radius: 7px;
   border: 1px solid transparent;
   font-weight: 600;
   color: var(--muted);
   background: transparent;
 }
 
-.segmented button:hover:not(:disabled):not(.selected):not([aria-pressed="true"]) {
+.segmented:not(.mode-cards) button:hover:not(:disabled):not(.selected):not([aria-pressed="true"]) {
   color: var(--ink);
   background: var(--surface-hover);
 }
 
-.segmented button.selected,
-.segmented button[aria-pressed="true"],
-html[data-theme="dark"] .segmented button.selected,
-html[data-theme="dark"] .segmented button[aria-pressed="true"] {
+.segmented:not(.mode-cards) button.selected,
+.segmented:not(.mode-cards) button[aria-pressed="true"],
+html[data-theme="dark"] .segmented:not(.mode-cards) button.selected,
+html[data-theme="dark"] .segmented:not(.mode-cards) button[aria-pressed="true"] {
   background: var(--surface);
-  border-color: var(--action-soft-border);
-  color: var(--action-ink);
-  box-shadow: 0 2px 6px rgb(23 35 54 / 8%);
+  border-color: var(--border-strong);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgb(23 35 54 / 8%), inset 0 -2px 0 var(--aws-orange);
 }
 
 .domain-settings {
@@ -1040,35 +1196,52 @@ html[data-theme="dark"] .segmented button[aria-pressed="true"] {
   font-weight: 700;
 }
 
-/* Bright, trustworthy Launch Summary card */
+/* AWS Console Squid Ink Header Launch Card */
 .launch-panel,
 html[data-theme="dark"] .launch-panel {
   background: var(--surface);
-  border: 1px solid var(--action-soft-border);
-  border-radius: 16px;
-  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
   box-shadow: var(--shadow-elevated);
   color: var(--ink);
 }
 
-.launch-panel > .eyebrow {
-  color: var(--action-ink);
-  background: var(--action-soft);
-  display: inline-flex;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  margin-bottom: 10px;
+.launch-panel-head {
+  background: var(--aws-navy);
+  border-top: 3px solid var(--aws-orange);
+  padding: 18px 22px;
 }
 
-.launch-panel h2 {
-  font-size: 22px;
+.launch-panel-head > .eyebrow {
+  color: #ffb84d;
+  background: transparent;
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.launch-panel-head h2 {
+  font-size: 20px;
   font-weight: 700;
-  color: var(--ink);
+  color: #ffffff;
+  margin: 0;
+}
+
+.launch-panel-body {
+  padding: 18px 22px 22px;
+}
+
+.launch-panel-body dl {
+  margin: 0 0 14px;
 }
 
 .launch-panel dl div {
-  padding: 12px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--surface-soft);
 }
 
@@ -1086,37 +1259,40 @@ html[data-theme="dark"] .launch-panel {
 .launch-panel .bank-status {
   background: var(--action-soft);
   border: 1px solid var(--action-soft-border);
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin-top: 14px;
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-top: 12px;
 }
 
 .launch-panel .bank-status p {
-  margin: 0 0 6px;
-  font-size: 13px;
+  margin: 0 0 4px;
+  font-size: 12.5px;
   color: var(--ink);
 }
 
 .launch-panel .bank-status .text-button {
   padding: 2px 0;
-  min-height: 36px;
-  font-size: 13px;
+  min-height: 34px;
+  font-size: 12.5px;
   color: var(--action-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .launch-panel .start-button {
-  min-height: 50px;
-  border-radius: 12px;
+  min-height: 48px;
+  border-radius: 10px;
   font-size: 15px;
   font-weight: 700;
+  margin: 14px 0 8px;
 }
 
-.launch-panel > a {
+.launch-panel-body > a {
+  display: inline-block;
   color: var(--action-ink);
   font-size: 13px;
   font-weight: 600;
+  padding-block: 6px;
 }
 
 .launch-column > details.panel {
@@ -1139,13 +1315,19 @@ html[data-theme="dark"] .launch-panel {
   box-shadow: var(--shadow-card);
 }
 
-/* ── Exam Workspace — Calm, Distraction-Free ──────────────────────────── */
+/* ── Exam Workspace — Tutorials Dojo / Coursera Calm Reading Experience ── */
 
 .session-view .exam-header {
   position: sticky;
   top: 0;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: var(--aws-navy);
+  border-bottom: 1px solid #16191f;
+  color: #ffffff;
+}
+
+.session-view .exam-header strong,
+.session-view .exam-header small {
+  color: #e2e8f0;
 }
 
 .exam-progress-track {
@@ -1154,88 +1336,129 @@ html[data-theme="dark"] .launch-panel {
   right: 0;
   bottom: 0;
   height: 3px;
-  background: var(--surface-soft);
+  background: #334155;
   overflow: hidden;
   pointer-events: none;
 }
 
 .exam-progress-track > div {
   height: 100%;
-  background: var(--action);
+  background: var(--aws-orange);
   transition: width 240ms var(--ease);
 }
 
 .exam-header .timer {
   font-family: var(--font-mono);
   font-weight: 600;
-  border-radius: 8px;
-  background: var(--surface-soft);
-  border-color: var(--border);
-  color: var(--ink);
+  border-radius: 6px;
+  background: #161f2c;
+  border-color: #415166;
+  color: #ffffff;
 }
 
 .exam-header .timer.warning {
-  background: var(--warn-bg);
-  border-color: var(--warn-border);
-  color: var(--warn-ink);
+  background: #5c2800;
+  border-color: #ff9900;
+  color: #ffd599;
 }
 
 .exam-header .navigator-toggle,
 html[data-theme="dark"] .exam-header .navigator-toggle {
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: 600;
-  background: var(--surface);
-  border-color: var(--border-strong);
-  color: var(--ink);
+  background: transparent;
+  border-color: #4b5c73;
+  color: #f8fafc;
 }
 
 .exam-header .navigator-toggle:hover:not(:disabled),
 html[data-theme="dark"] .exam-header .navigator-toggle:hover:not(:disabled) {
-  background: var(--surface-soft);
+  background: rgb(255 255 255 / 12%);
+  border-color: #94a3b8;
+}
+
+.session-view .question-meta {
+  padding-inline: 2px;
 }
 
 .session-view .question-meta > span {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
-  border-radius: 999px;
+  padding: 5px 12px;
+  border-radius: 6px;
   background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--muted);
 }
 
+.session-view .question-meta .text-button {
+  color: var(--action-ink);
+}
+
 .session-view .question-meta .text-button[aria-pressed="true"] {
-  color: var(--warn-ink);
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-border);
-  border-radius: 8px;
+  color: var(--aws-orange-ink);
+  background: var(--aws-orange-soft);
+  border: 1px solid var(--aws-orange-border);
+  border-radius: 6px;
   padding: 6px 12px;
 }
 
+/* Key UX upgrade: long AWS scenario stems in calm weight-500 reading rhythm! */
 .panel.question-panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-top: 3px solid var(--aws-navy);
+  border-radius: 14px;
   box-shadow: var(--shadow-card);
+  padding: 24px 28px;
+}
+
+html[data-theme="dark"] .panel.question-panel {
+  border-top-color: var(--aws-orange);
 }
 
 .question-panel > .eyebrow {
-  color: var(--action-ink);
+  color: var(--aws-orange-ink);
+  background: var(--aws-orange-soft);
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.panel.question-panel h1 {
+  font-weight: 500;
+  font-size: clamp(16.5px, 1.35vw, 18.5px);
+  line-height: 1.75;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin-bottom: 14px;
+  text-wrap: pretty;
+}
+
+.question-panel legend {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 14px;
+  padding-top: 4px;
 }
 
 .highlight-tools {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-block: 10px 4px;
+  margin-block: 6px 10px;
 }
 
 .highlight-tools button {
   min-height: 44px;
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--surface-soft);
   border-color: var(--border);
   font-size: 13px;
@@ -1244,12 +1467,14 @@ html[data-theme="dark"] .exam-header .navigator-toggle:hover:not(:disabled) {
 .question-panel .choice,
 html[data-theme="dark"] .question-panel .choice {
   align-items: flex-start;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1.5px solid var(--border);
   background: var(--surface);
   color: var(--ink);
-  padding: 13px 16px;
-  gap: 12px;
+  padding: 15px 18px;
+  gap: 14px;
+  line-height: 1.62;
+  font-weight: 400;
 }
 
 .question-panel .choice:hover,
@@ -1259,8 +1484,12 @@ html[data-theme="dark"] .question-panel .choice:hover {
 }
 
 .question-panel .choice input {
-  margin-top: 4px;
-  accent-color: var(--action);
+  margin-top: 5px;
+  accent-color: var(--aws-navy);
+}
+
+html[data-theme="dark"] .question-panel .choice input {
+  accent-color: var(--aws-orange);
 }
 
 .question-panel .choice .choice-letter,
@@ -1283,17 +1512,23 @@ html[data-theme="dark"] .question-panel .choice .choice-letter {
 
 .question-panel .choice.selected,
 html[data-theme="dark"] .question-panel .choice.selected {
-  background: var(--selected-bg);
-  border-color: var(--selected-border);
-  box-shadow: inset 3px 0 0 var(--selected-border);
+  background: var(--aws-orange-soft);
+  border-color: var(--aws-orange-hover);
+  box-shadow: inset 4px 0 0 var(--aws-orange);
   color: var(--ink);
 }
 
 .question-panel .choice.selected .choice-letter,
 html[data-theme="dark"] .question-panel .choice.selected .choice-letter {
-  background: var(--action);
-  border-color: var(--action);
-  color: var(--on-action);
+  background: var(--aws-navy);
+  border-color: var(--aws-navy);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .question-panel .choice.selected .choice-letter {
+  background: var(--aws-orange);
+  border-color: var(--aws-orange);
+  color: #16191f;
 }
 
 .question-panel .choice.correct,
@@ -1653,9 +1888,22 @@ html[data-theme="dark"] .session-view .navigator-grid button.incorrect:hover:not
     margin-top: 22px;
   }
 
-  .lobby-page .setup-section:not(.entry-section),
+  .lobby-page .setup-section:not(.entry-section) {
+    padding: 18px 16px;
+  }
+
+  .segmented.mode-cards,
+  .config-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .panel.question-panel {
+    padding: 16px 14px;
+  }
+
   .launch-panel {
-    padding: 20px 18px;
+    padding: 0;
   }
 
   .result-page .result-summary {

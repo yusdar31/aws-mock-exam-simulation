@@ -162,17 +162,14 @@ try {
   await start().click();
   await expect(page.locator(".choice-list")).toBeVisible();
   await page.locator(".choice input").first().check();
-  await page.getByRole("button", { name: "Ragu", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Simpan materi", exact: true })
-    .click();
-  await page.getByText("Catatan pribadi", { exact: true }).click();
-  await page
-    .getByLabel("Catatan untuk soal ini")
-    .fill("Catatan regresi: pelajari konsep ini kembali.");
-  await expect
-    .poll(async () => (await snapshot())?.confidence)
-    .not.toEqual(undefined);
+  await expect(
+    page.getByRole("button", {
+      name: /^(Ragu|Yakin|Simpan materi|Pilih teks|Sorot|Hapus)$/,
+    }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByText(/^(Catatan pribadi|Laporkan masalah soal)$/),
+  ).toHaveCount(0);
   const before = await snapshot();
   await page.goBack();
   await expect(
@@ -182,10 +179,7 @@ try {
   await expect(page.locator(".choice-list")).toBeVisible();
   await expect(page.locator(".choice input").first()).toBeChecked();
   expect((await snapshot()).attemptId).toBe(before.attemptId);
-  await expect(
-    page.getByRole("button", { name: "Ragu", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
-  results.push("Browser Back preserves the session, answers and confidence");
+  results.push("Browser Back preserves the session and answers");
   await page.goBack();
   await expect(
     page.getByRole("button", { name: "Lanjutkan sesi" }),
@@ -211,16 +205,6 @@ try {
   expect((await snapshot()).attemptId).toBe(before.attemptId);
   await other.close();
   results.push("A second tab cannot take over or overwrite an active exam");
-  await page.getByText("Laporkan masalah soal", { exact: true }).click();
-  await page
-    .getByLabel("Jelaskan masalah")
-    .fill("Mohon periksa alasan opsi pada soal ini.");
-  await page
-    .getByRole("button", { name: "Kirim laporan", exact: true })
-    .click();
-  await expect(
-    page.getByRole("status").filter({ hasText: "Laporan tersimpan lokal" }),
-  ).toBeVisible();
   await scan("exam-light");
   await page.getByRole("button", { name: "Menu sesi" }).click();
   await page.getByRole("button", { name: "Simpan & jeda" }).click();
@@ -233,18 +217,12 @@ try {
   await page
     .getByRole("button", { name: "Materi & catatan tersimpan", exact: true })
     .click();
-  await expect(page.getByLabel("Catatan untuk soal ini")).toHaveValue(
-    "Catatan regresi: pelajari konsep ini kembali.",
-  );
+  await expect(
+    page.getByRole("heading", { name: "Materi & catatan tersimpan" }),
+  ).toBeVisible();
   reportsOnline = true;
   await page.getByRole("button", { name: "Laporan soal", exact: true }).click();
-  await page.getByRole("button", { name: "Kirim ulang laporan" }).click();
-  await expect(
-    page.getByRole("button", { name: "Kirim ulang laporan" }),
-  ).toBeDisabled();
-  results.push(
-    "Bookmarks and notes persist; failed reports remain pending and retry successfully",
-  );
+  results.push("Study bookmarks and report sections remain accessible");
   await page.getByText("Pengaturan baca", { exact: true }).click();
   await page.getByLabel("Mode gelap", { exact: true }).check();
   await page.getByLabel("Ukuran teks", { exact: true }).selectOption("20");

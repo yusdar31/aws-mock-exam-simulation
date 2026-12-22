@@ -164,7 +164,9 @@ try {
   await p.getByLabel("Jumlah soal", { exact: true }).fill("3");
   await p.getByRole("button", { name: "Mulai latihan", exact: true }).click();
   await expect(p.locator(".choice-list")).toBeVisible();
-  await p.getByRole("button", { name: "Simpan materi", exact: true }).click();
+  await expect(
+    p.getByRole("button", { name: /^(Simpan materi|Yakin|Ragu|Pilih teks)$/ }),
+  ).toHaveCount(0);
   await p.getByRole("button", { name: /Navigator/ }).click();
   await p
     .getByRole("button", { name: "Review semua soal", exact: true })

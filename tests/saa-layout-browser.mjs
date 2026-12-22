@@ -93,14 +93,8 @@ try {
   expect(rows.every(r => r.gap >= 16 && r.hit)).toBe(true);
   for (let i=0; i<q.correctAnswers.length-1; i++) await page.locator('.choice input').nth(i).check();
   await button(/^Tandai untuk review$/).click();
-  await button(/^Pilih teks$/).tap();
-  const field = page.locator('.highlight-tools textarea');
-  await field.press('Home');
-  await field.press('Shift+ArrowRight');
-  await button(/^Sorot$/).press('Enter');
-  await expect(page.locator('.highlight-prompt mark')).toBeVisible();
-  await button(/^Hapus semua$/).tap();
-  await expect(page.locator('.highlight-prompt mark')).toHaveCount(0);
+  await expect(page.locator('.highlight-tools')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^(Pilih teks|Sorot|Hapus|Yakin|Ragu|Simpan materi)$/ })).toHaveCount(0);
   await button(/^Berikutnya$/).click();
   await button(/^Sebelumnya$/).click();
   await expect(last.locator('input')).toBeChecked();

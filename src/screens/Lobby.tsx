@@ -322,79 +322,133 @@ export default function Lobby({
                 <div className="setup-heading">
                   <h2>{t("Mode belajar")}</h2>
                 </div>
-                <div className="segmented">
+                <div className="segmented mode-cards">
                   {(["practice", "simulation"] as const).map((mode) => (
-                    <button
-                      aria-pressed={config.mode === mode}
-                      className={config.mode === mode ? "selected" : ""}
+                    <div
                       key={mode}
-                      onClick={() => onConfig({ ...config, mode })}
+                      className={`mode-card${config.mode === mode ? " selected" : ""}`}
                     >
-                      {mode === "practice" ? t("Latihan") : t("Simulasi penuh")}
-                    </button>
+                      <button
+                        aria-pressed={config.mode === mode}
+                        className={config.mode === mode ? "selected" : ""}
+                        onClick={() => onConfig({ ...config, mode })}
+                      >
+                        {mode === "practice" ? t("Latihan") : t("Simulasi penuh")}
+                      </button>
+                      <small className="mode-card-desc">
+                        {mode === "practice"
+                          ? t(
+                              "Pembahasan dapat dibuka setelah menjawab. Anda dapat menjeda sesi.",
+                            )
+                          : t(
+                              "{count} soal · {minutes} menit · waktu terus berjalan setelah keluar. Tanpa petunjuk jawaban.",
+                              {
+                                count: EXAM_COUNTS[config.examType],
+                                minutes: EXAM_MINUTES[config.examType],
+                              },
+                            )}
+                      </small>
+                    </div>
                   ))}
                 </div>
-                <p>
-                  {config.mode === "practice"
-                    ? t(
-                        "Pembahasan dapat dibuka setelah menjawab. Anda dapat menjeda sesi.",
-                      )
-                    : t(
-                        "{count} soal · {minutes} menit · waktu terus berjalan setelah keluar. Tanpa petunjuk jawaban.",
-                        {
-                          count: EXAM_COUNTS[config.examType],
-                          minutes: EXAM_MINUTES[config.examType],
-                        },
-                      )}
-                </p>
-                <label>
-                  {" "}
-                  {t("Bahasa soal")}{" "}
-                  <select
-                    aria-label={t("Bahasa soal")}
-                    value={config.lang}
-                    onChange={(event) =>
-                      onConfig({
-                        ...config,
-                        lang: event.target.value as Config["lang"],
-                      })
-                    }
-                  >
-                    <option value="id">{t("Bahasa Indonesia")}</option>
-                    <option
-                      value="en"
-                      disabled={!certification.languages.includes("en")}
+                <div className="config-grid">
+                  <label>
+                    {" "}
+                    {t("Bahasa soal")}{" "}
+                    <select
+                      aria-label={t("Bahasa soal")}
+                      value={config.lang}
+                      onChange={(event) =>
+                        onConfig({
+                          ...config,
+                          lang: event.target.value as Config["lang"],
+                        })
+                      }
                     >
-                      {t(
-                        certification.languages.includes("en")
-                          ? "English"
-                          : "English belum tersedia",
-                      )}
-                    </option>
-                  </select>
-                </label>
-                {config.mode === "practice" && (
-                  <div className="two-columns">
+                      <option value="id">{t("Bahasa Indonesia")}</option>
+                      <option
+                        value="en"
+                        disabled={!certification.languages.includes("en")}
+                      >
+                        {t(
+                          certification.languages.includes("en")
+                            ? "English"
+                            : "English belum tersedia",
+                        )}
+                      </option>
+                    </select>
+                  </label>
+                  {config.mode === "practice" && (
                     <label>
-                      {" "}
-                      {t("Jumlah soal")}{" "}
-                      <input
-                        type="number"
-                        aria-describedby="capacity limit-error"
-                        aria-invalid={
-                          !Number.isInteger(config.limit) ||
-                          config.limit < 1 ||
-                          config.limit > Math.min(200, capacity)
-                        }
-                        step={1}
-                        min={1}
-                        max={Math.min(200, capacity)}
-                        value={config.limit}
+                      {t("Jenis materi")}
+                      <select
+                        value={config.content || "all"}
                         onChange={(e) =>
-                          onConfig({ ...config, limit: Number(e.target.value) })
+                          onConfig({
+                            ...config,
+                            content: e.target.value as Config["content"],
+                          })
                         }
-                      />
+                      >
+                        <option value="all">{t("Semua materi")}</option>
+                        <option value="new">{t("Belum pernah dicoba")}</option>
+                        <option value="reviewed">
+                          {t("Materi dengan referensi")}
+                        </option>
+                        <option value="archive">{t("Arsip latihan")}</option>
+                      </select>
                     </label>
+                  )}
+                  {config.mode === "practice" && (
+                    <div className="config-count-group">
+                      <label>
+                        {" "}
+                        {t("Jumlah soal")}{" "}
+                        <input
+                          type="number"
+                          aria-describedby="capacity limit-error"
+                          aria-invalid={
+                            !Number.isInteger(config.limit) ||
+                            config.limit < 1 ||
+                            config.limit > Math.min(200, capacity)
+                          }
+                          step={1}
+                          min={1}
+                          max={Math.min(200, capacity)}
+                          value={config.limit}
+                          onChange={(e) =>
+                            onConfig({ ...config, limit: Number(e.target.value) })
+                          }
+                        />
+                      </label>
+                      <div className="actions question-presets">
+                        {[10, 20].map((n) => (
+                          <button
+                            key={n}
+                            disabled={capacity < n}
+                            onClick={() => onConfig({ ...config, limit: n })}
+                          >
+                            {n} {t("soal")}
+                          </button>
+                        ))}
+                        <button
+                          disabled={!capacity}
+                          onClick={() =>
+                            onConfig({
+                              ...config,
+                              limit: Math.min(200, capacity),
+                            })
+                          }
+                        >
+                          {t("Semua tersedia")}
+                        </button>
+                      </div>
+                      <small id="limit-error" role="status">
+                        {!loading && !busy && startReason}
+                      </small>
+                    </div>
+                  )}
+                  {config.mode === "practice" && (
                     <label>
                       {" "}
                       {t("Durasi")}{" "}
@@ -416,56 +470,8 @@ export default function Lobby({
                         ))}
                       </select>
                     </label>
-                  </div>
-                )}
-                {config.mode === "practice" && (
-                  <>
-                    <small id="limit-error" role="status">
-                      {!loading && !busy && startReason}
-                    </small>
-                    <div className="actions question-presets">
-                      {[10, 20].map((n) => (
-                        <button
-                          key={n}
-                          disabled={capacity < n}
-                          onClick={() => onConfig({ ...config, limit: n })}
-                        >
-                          {n} {t("soal")}
-                        </button>
-                      ))}
-                      <button
-                        disabled={!capacity}
-                        onClick={() =>
-                          onConfig({
-                            ...config,
-                            limit: Math.min(200, capacity),
-                          })
-                        }
-                      >
-                        {t("Semua tersedia")}
-                      </button>
-                    </div>
-                    <label>
-                      {t("Jenis materi")}
-                      <select
-                        value={config.content || "all"}
-                        onChange={(e) =>
-                          onConfig({
-                            ...config,
-                            content: e.target.value as Config["content"],
-                          })
-                        }
-                      >
-                        <option value="all">{t("Semua materi")}</option>
-                        <option value="new">{t("Belum pernah dicoba")}</option>
-                        <option value="reviewed">
-                          {t("Materi dengan referensi")}
-                        </option>
-                        <option value="archive">{t("Arsip latihan")}</option>
-                      </select>
-                    </label>
-                  </>
-                )}
+                  )}
+                </div>
                 <small id="capacity">
                   {loading
                     ? t("Memuat bank soal…")
@@ -534,12 +540,15 @@ export default function Lobby({
             </div>
             <aside className="stack launch-column">
               <section className="panel launch-panel">
-                <span className="eyebrow">
-                  {config.mode === "simulation"
-                    ? t("SIMULASI PENUH")
-                    : t("LATIHAN PERSONAL")}
-                </span>
-                <h2>{certification.name}</h2>
+                <div className="launch-panel-head">
+                  <span className="eyebrow">
+                    {config.mode === "simulation"
+                      ? t("SIMULASI PENUH")
+                      : t("LATIHAN PERSONAL")}
+                  </span>
+                  <h2>{certification.name}</h2>
+                </div>
+                <div className="launch-panel-body">
                 <dl>
                   <div>
                     <dt>{t("Soal")}</dt>
@@ -623,6 +632,7 @@ export default function Lobby({
                     provider: certification.provider,
                   })}{" "}
                 </a>
+                </div>
               </section>
               <details className="panel">
                 <summary>{t("Belajar dari hasil")}</summary>
