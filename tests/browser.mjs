@@ -237,8 +237,11 @@ try {
   );
   await page.getByRole("button", { name: "Menu sesi" }).click();
   await page.getByRole("button", { name: "Simpan & jeda" }).click();
-  await page.getByRole("button", { name: "Ganti", exact: true }).click();
-  await page.getByRole("button", { name: /Solutions Architect/ }).click();
+  const change = page.getByRole("button", { name: "Ganti", exact: true });
+  const saa = page.getByRole("button", { name: /Solutions Architect/ });
+  await expect(change.or(saa)).toBeVisible();
+  if (await change.isVisible()) await change.click();
+  await saa.click();
   await page.getByLabel("Bahasa soal", { exact: true }).selectOption("en");
   await page
     .getByRole("button", { name: "Simulasi penuh", exact: true })

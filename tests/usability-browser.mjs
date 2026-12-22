@@ -253,7 +253,7 @@ try {
   await page.screenshot({ path: `${out}/study-dark.png`, fullPage: true });
   await page.getByRole("link", { name: "Ruang belajar", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Persiapkan percobaan Anda" }),
+    page.getByRole("heading", { level: 1, name: /CLF-C02/ }),
   ).toBeVisible();
   await scan("lobby-dark");
   await page.getByRole("button", { name: "Lanjutkan sesi" }).click();
@@ -324,7 +324,7 @@ try {
   ).toHaveLength(1);
   results.push("An invalid backup is rejected before any result is written");
   await page.reload();
-  await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
+  await page.getByRole("button", { name: "Coba latihan sebagai tamu" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("link", { name: "Ruang belajar", exact: true }).click();
   for (const width of [320, 360, 390, 768, 1366]) {

@@ -4,6 +4,7 @@ import type { Attempt, Question } from "../types";
 import { formatTime, matches, PRACTICE_TARGET } from "../lib/exam";
 import CompactReview from "../components/CompactReview";
 import { CERTIFICATIONS } from "../lib/catalog";
+import "./result.css";
 export default function Result({
   attempt,
   onBack,
@@ -65,7 +66,7 @@ export default function Result({
     }
   }
   return (
-    <main className="page">
+    <main className="page result-page">
       <div className="page-heading">
         <div>
           <span className="eyebrow">

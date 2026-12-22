@@ -49,6 +49,10 @@ try {
   const bank = JSON.parse(
     readFileSync("src/data/banks/gcp-ace-id.json", "utf8"),
   );
+  assert.equal(bank.length, 172);
+  const bankIds = new Set(bank.map((q) => q.id));
+  // Simulate a legacy response for one item without changing the bank.
+  const legacyId = "gcp_ace_id_002";
   if (!remote)
     await context.route("**/*", (route) => {
       const url = new URL(route.request().url());
@@ -61,7 +65,9 @@ try {
         );
         return route.fulfill({
           json: {
-            items,
+            items: items.map((q) => q.id === legacyId
+              ? { ...q, optionExplanations: undefined }
+              : q),
             total: items.length,
             excludedIds: [],
             source: "release",
@@ -112,27 +118,30 @@ try {
   await page
     .getByRole("button", { name: "Coba 10 soal tanpa akun", exact: true })
     .click();
-  await expect(
-    page.getByRole("button", { name: "Mulai latihan", exact: true }),
-  ).toBeEnabled();
+  const ace = page.getByRole("button", { name: /Associate Cloud Engineer/ });
+  await expect(ace).toBeVisible();
   const preferences = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("exam-study-config-v1")),
   );
   assert.deepEqual(preferences.domains, [
     "Perencanaan dan Implementasi Solusi Cloud",
   ]);
+  await ace.click();
+  await expect(
+    page.getByRole("button", { name: "Mulai latihan", exact: true }),
+  ).toBeEnabled();
   await page.locator('.app-header a[href="#banks"]').click();
   await page.locator('h2 a[href="#banks/gcp-ace-id"]').click();
   await expect(page.locator(".bank-domains li")).toHaveCount(4);
   await page
     .getByLabel("Cari soal", { exact: true })
-    .fill("ace-scenario-id-20261028-");
+    .fill("gcp_ace_id_1");
   await expect(
-    page.getByText("20 dari 24 soal ditampilkan", { exact: true }),
+    page.getByText("20 dari 73 soal ditampilkan", { exact: true }),
   ).toBeVisible();
   await page
     .getByLabel("Cari soal", { exact: true })
-    .fill("ace-scenario-id-20261028-021");
+    .fill("gcp_ace_id_127");
   await page.locator(".bank-question summary").first().click();
   const newReview = page.locator(".bank-question .rationale").first();
   await expect(newReview.locator(".is-correct")).toHaveCount(2);
@@ -149,13 +158,13 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page
     .getByLabel("Cari soal", { exact: true })
-    .fill("ace-scenario-id-20261022-");
+    .fill("gcp_ace_id_0");
   await expect(
-    page.getByText("20 dari 71 soal ditampilkan", { exact: true }),
+    page.getByText("20 dari 99 soal ditampilkan", { exact: true }),
   ).toBeVisible();
   await page
     .getByLabel("Cari soal", { exact: true })
-    .fill("ace-scenario-id-20261022-055");
+    .fill("gcp_ace_id_169");
   await page.locator(".bank-question summary").first().click();
   const calibratedReview = page.locator(".bank-question .rationale").first();
   await expect(
@@ -163,9 +172,9 @@ try {
   ).toContainText("Cloud Trace");
   await expect(calibratedReview).toContainText("Cloud Profiler");
   await expect(calibratedReview.locator(".review-choice-reason")).toHaveCount(
-    3,
+    4,
   );
-  const archived = bank.find((q) => !q.optionExplanations);
+  const archived = bank.find((q) => q.id === legacyId);
   assert.ok(archived);
   await page.getByLabel("Cari soal", { exact: true }).fill(archived.id);
   await page.locator(".bank-question summary").first().click();
@@ -174,21 +183,23 @@ try {
     archived.options.length,
   );
   await expect(review.locator("details")).toHaveCount(0);
-  await expect(review.locator(".review-choice-reason")).toHaveCount(0);
+  await expect(review.locator(".review-choice-reason")).toHaveCount(
+    remote ? 3 : 0,
+  );
   await expect(review).not.toContainText("Bandingkan opsi ini");
-  await expect(review).toContainText(
+  if (!remote) await expect(review).toContainText(
     "Pembahasan rinci setiap opsi belum tersedia",
   );
   await page.getByLabel("Bahasa tampilan").selectOption("en");
   await expect(review).toContainText("Correct answer");
   await expect(review).not.toContainText("Distractor");
-  await expect(review).toContainText("Detailed explanations for each option");
+  if (!remote) await expect(review).toContainText("Detailed explanations for each option");
   await page.getByLabel("Display language").selectOption("id");
   await page
     .getByLabel("Cari soal", { exact: true })
-    .fill("ace-scenario-id-20261021-");
+    .fill("gcp_ace_id_");
   await expect(
-    page.getByText("20 dari 100 soal ditampilkan", { exact: true }),
+    page.getByText("20 dari 172 soal ditampilkan", { exact: true }),
   ).toBeVisible();
   await page.locator(".bank-question summary").first().click();
   await expect(page.locator(".bank-question .rationale").first()).toBeVisible();
@@ -224,7 +235,7 @@ try {
   assert.equal(first.config.duration, 0); // simulation deadline comes from certification metadata
   assert.ok(first.deadline - first.savedAt <= 120 * 60 * 1000);
   assert.ok(first.deadline - first.savedAt > 119 * 60 * 1000);
-  assert.ok(first.questions.every((q) => q.id.startsWith("ace-scenario-id-")));
+  assert.ok(first.questions.every((q) => bankIds.has(q.id)));
   assert.deepEqual(
     Object.fromEntries(
       Object.keys(
@@ -244,6 +255,7 @@ try {
     },
   );
   await page.locator(".choice input").first().check();
+  await page.getByRole("button", { name: "Menu sesi" }).click();
   await page.getByLabel("Bahasa tampilan").selectOption("en");
   const changed = await snapshot();
   assert.deepEqual(
@@ -253,6 +265,7 @@ try {
   assert.equal(changed.deadline, first.deadline);
   assert.equal(changed.answers[first.questions[0].id].length, 1);
   await page.getByLabel("Display language").selectOption("id");
+  await page.keyboard.press("Escape");
   const navigatorToggle = page.getByRole("button", { name: /Navigator/ });
   if (await navigatorToggle.isVisible()) await navigatorToggle.click();
   await page
@@ -275,6 +288,7 @@ try {
   await expect(page.locator(".choice-list")).toBeVisible();
   const second = await snapshot();
   assert.equal(second.questions.length, 50);
+  assert.ok(second.questions.every((q) => bankIds.has(q.id)));
   assert.equal(
     new Set([...first.questions, ...second.questions].map((q) => q.id)).size,
     100,

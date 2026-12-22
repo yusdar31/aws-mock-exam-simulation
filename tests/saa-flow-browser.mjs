@@ -48,16 +48,16 @@ function state(page) {
   }));
 }
 
-async function flow(viewport, mobile) {
+async function flow(viewport, mobile, race = false) {
   const context = await browser.newContext({ viewport, isMobile: mobile, hasTouch: mobile });
   await context.route("**/*", route => new URL(route.request().url()).origin === base
     ? route.continue() : route.abort());
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
-  const prefix = `${run}/${mobile ? "mobile" : "desktop"}`;
+  const prefix = `${run}/${race ? "expiry-race" : mobile ? "mobile" : "desktop"}`;
   const button = (name, root = page) => root.getByRole("button", { name, exact: true });
   const guest = button(/tamu|tanpa akun/i);
-  const dialog = page.getByRole("dialog");
+  const dialog = page.getByRole("dialog", { name: /SAA-C03/i });
   const evidence = { revision, viewport, browser: browser.version(), language: "id", steps: [], axe: {} };
   page.on("pageerror", error => failures.push(error));
   async function capture(step) {
@@ -84,7 +84,7 @@ async function flow(viewport, mobile) {
     await capture("entry");
     await expect(saa.getByText(/SAA-C03/i)).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole("button", { name: /CLF-C02|Cloud Practitioner/i, pressed: true })).toHaveCount(0);
-    await expect(button(/^Mulai (latihan|simulasi)$/i).and(page.locator(":enabled"))).toHaveCount(0);
+    await expect(button(/^(Mulai latihan|Mulai simulasi|Tinjau simulasi)$/i).and(page.locator(":enabled"))).toHaveCount(0);
     const empty = { session: undefined, attempts: [] };
     expect(await state(page)).toEqual(empty);
     await saa.click();
@@ -158,39 +158,41 @@ async function flow(viewport, mobile) {
       await navigator();
       await button("Review semua soal").click();
       await expect(page.locator(".review-list button")).toHaveCount(65);
+      const counts = page.locator(".review-counts");
+      await expect(counts).toBeVisible();
+      await expect(counts).toHaveText("1 terjawab · 64 kosong atau belum lengkap · 1 ditandai");
+      const warning = page.locator("#submit-warning");
+      await expect(warning).toBeVisible();
+      await expect(warning).toContainText("Jawaban kosong atau belum lengkap dihitung salah.");
     }
     await review();
     await capture("review");
-    const totals = await page.locator(".exam-content").evaluate(el => {
-      const copy = el.cloneNode(true);
-      copy.querySelector(".review-list").remove();
-      return copy.textContent.replace(/\s+/g, " ");
-    });
-    expect(totals).toMatch(/\b64 (soal )?(kosong|belum)|(?:kosong|belum dijawab)\D{0,6}64\b/i);
-    expect(totals).toMatch(/\b1 (soal )?(terjawab|dijawab|lengkap)|terjawab\D{0,6}1\b/i);
-    expect(totals).toMatch(/\b1 (soal )?ditandai|ditandai\D{0,6}1\b/i);
     await page.locator(".review-list button").first().click();
     await preserved();
     await review();
-    let warning;
-    page.once("dialog", async d => {
-      warning = d.message();
-      await d.accept();
-    });
-    await button("Submit ujian").click();
-    if (!warning) {
-      await expect(dialog).toBeVisible();
-      warning = await dialog.innerText();
-      await capture("submit");
-      await button(/submit|kirim|akhiri/i, dialog).click();
-    }
-    expect(warning).toMatch(/\b64\b/);
-    expect(warning).toMatch(/kosong|belum dijawab|belum lengkap/i);
+    await capture("submit");
+    const submit = button("Submit ujian");
+    if (race) {
+      await expect(submit).toBeEnabled();
+      expect((await state(page)).attempts).toEqual([]);
+      // Fire the timer's expiry check before the manual save can finish.
+      await submit.evaluate((target, deadline) => {
+        const now = Date.now;
+        try {
+          Date.now = () => deadline;
+          target.click();
+          document.dispatchEvent(new Event("visibilitychange"));
+        } finally {
+          Date.now = now;
+        }
+      }, resumed.deadline);
+    } else await submit.click();
     await expect(page.getByRole("heading", { name: "Evaluasi percobaan Anda" })).toBeVisible();
     await capture("results");
     expect(await state(page)).toEqual({ session: undefined, attempts: [
       { examType: "saa", mode: "simulation", totalQuestions: 65 },
     ] });
+    if (race) evidence.steps.push("expiry-submit-single-attempt-session-cleared");
   } catch (error) {
     evidence.error = error.stack;
     failures.push(error);
@@ -209,6 +211,7 @@ try {
   browser = await chromium.launch({ channel: "chrome", headless: true });
   await flow({ width: 1366, height: 768 }, false);
   await flow({ width: 375, height: 667 }, true);
+  await flow({ width: 1366, height: 768 }, false, true);
   if (failures.length) throw new AggregateError(failures, "SAA browser flow failed");
   console.log("SAA desktop and mobile passed");
 } finally {

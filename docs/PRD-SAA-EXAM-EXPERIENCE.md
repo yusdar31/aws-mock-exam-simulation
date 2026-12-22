@@ -1,6 +1,6 @@
 # PRD: Pengalaman peserta SAA-C03 di AWS Exam Studio
 
-Versi 1.0 | 22 Desember 2026 | Status: siap untuk tahap 0, implementasi belum dimulai
+Versi 1.1 | 22 Desember 2026 | Implementasi dan tes otomatis selesai. Rilis menunggu pemeriksaan manual.
 
 Dokumen ini menjadi acuan perilaku produk dan pengujian saat implementasi. [Laporan audit](UI-UX-AUDIT-IMPLEMENTATION-PLAN.md) memuat pengukuran awal, indeks screenshot, dan batasan bukti. ID AUD merujuk ke laporan tersebut. Kriteria di bawah adalah target, bukan hasil pengujian.
 
@@ -61,12 +61,30 @@ Gunakan [arahan desain minimal](MINIMAL-DESIGN-2026-10-18.md) dan pola produk ya
 
 Tandai tahap selesai hanya setelah bukti tersedia. Simpan status per FR sebagai lulus, gagal, belum diuji atau ditunda beserta alasan dan lokasi bukti.
 
-- [ ] 0. Baseline: jalankan alur lama di profil bersih dan profil dengan sesi aktif. Gunakan soal yang sama pada kedua viewport. Reproduksi AUD-01 menggunakan screenshot, batas scroll, clipping, dan hit testing. Irisan vertikal 16 px pada audit belum membuktikan opsi tertutup. Jika FR-05 sudah lulus, cukup tambahkan regression test.
-- [ ] 1. Rancangan: pilih wireframe desktop dan mobile, catat alasan, cek teks Indonesia dan Inggris, lalu tetapkan skenario uji sebelum coding.
-- [ ] 2. Entry dan setup: kerjakan FR-01 sampai FR-04 dan FR-08 di `src/screens/Auth.tsx` dan `src/screens/Lobby.tsx`. Pastikan kedua tombol `onStart` mengikuti aturan yang sama dan `onResume` tetap terpisah. Periksa integrasi `src/App.tsx` sebelum mengubah lifecycle.
-- [ ] 3. Ruang ujian: verifikasi FR-05 sampai FR-07 di `src/screens/Exam.tsx` dan `src/screens/exam-session.css`. Uji keyboard, touch, navigasi dan recovery.
-- [ ] 4. Review dan hasil: verifikasi FR-09 dan FR-10 di `Exam.tsx`, `Result.tsx` serta komponen review. Pertahankan perilaku yang sudah memenuhi kriteria.
+- [x] 0. Baseline: uji scroll dan hit target dengan soal `curated-saa-id-67` pada enam viewport. Opsi terakhir dapat ditekan setelah scroll, sehingga footer tidak perlu diubah.
+- [x] 1. Rancangan: pertahankan satu lobby agar peserta bisa mengganti sertifikasi tanpa pindah halaman. Desktop menampilkan ringkasan di samping konfigurasi, mobile mempertahankan tombol bawah. Statistik dapat dibuka saat diperlukan.
+- [x] 2. Entry dan setup: FR-01 sampai FR-04 dan FR-08. Kedua tombol memakai satu dialog simulasi; resume tidak melalui dialog tersebut.
+- [x] 3. Ruang ujian: FR-05 sampai FR-07. Tambahkan penanda status navigator dan regression test. Pertahankan toolbar anotasi yang lulus uji keyboard dan sentuhan.
+- [x] 4. Review dan hasil: FR-09 dan FR-10. Tambahkan ringkasan status soal, peringatan jawaban kosong dan tata letak hasil mobile yang lebih ringkas.
 - [ ] 5. Verifikasi akhir: lakukan review guideline, periksa screenshot sebelum/sesudah secara visual dan lampirkan hasil test per FR beserta masalah tersisa.
+
+### Hasil eksekusi 22 Desember 2026
+
+Build dan lint lulus. `npm test`: 72/72. `npm run test:browser`: 17/17 skrip pada production preview lokal, termasuk reading settings dan dua skrip SAA. Vite memberi peringatan chunk di atas 500 kB.
+
+| FR | Hasil dan batas verifikasi |
+| --- | --- |
+| 01, 02, 03 | Tamu memilih sertifikasi sebelum mulai. Di 375 x 667, kartu SAA berada pada y 400 sampai 480 px tanpa scroll. Preset 10 soal bertahan. |
+| 04 | Escape dan Batal mengembalikan fokus tanpa membuat sesi. Konfirmasi ganda memulai satu simulasi 65 soal. |
+| 05 | Jarak minimum setelah scroll 36,59 px. Tap memilih jawaban tanpa berpindah soal. Sampel empat opsi; opsi E dan opsi lebih tinggi dari area baca belum diverifikasi. |
+| 06, 07 | Jawaban, flag dan deadline bertahan setelah reload. Sorot dengan keyboard dan hapus lewat sentuhan lulus. |
+| 08 | Bank lokal tetap berfungsi saat API approved tidak terhubung. Belum memverifikasi API live atau kekurangan kapasitas SAA secara khusus. |
+| 09 | Akurasi dan rincian domain dibandingkan dengan IndexedDB. Tes hasil mobile menghasilkan tinggi 3.637 px dari batas 4.000 px. |
+| 10 | Review 1 terjawab, 64 kosong, 1 ditandai. Submit bersamaan dengan expiry menyimpan satu hasil dan menghapus sesi aktif. |
+
+Bukti lokal: `artifacts/browser/saa-1797913004677-OYawdG/`, baseline `C:/Users/LENOVO/AppData/Local/Temp/saa-layout-Rq0BnX/`, layout akhir `C:/Users/LENOVO/AppData/Local/Temp/saa-layout-93qrWp/`. Run DEV mencatat 16 scan axe tanpa pelanggaran. Bukti lokal dapat terhapus saat pembersihan Temp atau artifacts.
+
+Sebelum rilis: periksa screenshot manual, zoom 200%, screen reader, opsi E dan kasus bank SAA kurang. Review lengkap dengan skill Vercel belum dijalankan karena paket terpisah tidak tersedia. Pemeriksaan otomatis tidak membuktikan kepatuhan WCAG penuh.
 
 ## 6. Bukti dan syarat rilis
 

@@ -82,7 +82,7 @@ try {
   await page.getByRole("button", { name: "Coba 10 soal tanpa akun" }).click();
   await expect(
     page.getByText(
-      "Bank pusat belum tersedia. Menggunakan bank terakhir yang tersimpan di perangkat.",
+      "Bank pusat belum tersedia. Menggunakan bank terakhir yang tersimpan di perangkat. 1 soal tersedia.",
       { exact: true },
     ),
   ).toBeVisible();

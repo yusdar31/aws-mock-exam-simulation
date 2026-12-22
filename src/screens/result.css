@@ -1,0 +1,47 @@
+@media screen and (max-width: 600px) {
+  .result-page .panel {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .result-page .result-summary,
+  .result-page .performance-list {
+    gap: 8px;
+  }
+
+  .result-page .performance-list > div > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .result-page .review-question {
+    margin-top: 12px;
+    padding-block: 14px 0;
+  }
+
+  .result-page .review-question h3 {
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .result-page .answer-summary {
+    margin-block: 8px;
+    gap: 6px;
+  }
+
+  .result-page .answer-summary dt,
+  .result-page .answer-summary dd {
+    display: inline;
+  }
+
+  .result-page .answer-summary dd {
+    margin-inline-start: 0.5em;
+  }
+
+  .result-page .review-explanation {
+    padding-block: 0;
+  }
+}

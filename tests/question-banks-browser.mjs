@@ -204,6 +204,7 @@ try {
     .getByRole("button", { name: "Siapkan latihan", exact: true })
     .click();
   await expect(page).toHaveURL(/#lobby$/);
+  await page.getByRole("button", { name: /Cloud Practitioner/ }).click();
   await expect(page.getByLabel("Bahasa soal", { exact: true })).toHaveValue(
     "id",
   );
