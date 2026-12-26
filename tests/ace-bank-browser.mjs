@@ -49,7 +49,7 @@ try {
   const bank = JSON.parse(
     readFileSync("src/data/banks/gcp-ace-id.json", "utf8"),
   );
-  assert.equal(bank.length, 172);
+  assert.equal(bank.length, 200);
   const bankIds = new Set(bank.map((q) => q.id));
   // Simulate a legacy response for one item without changing the bank.
   const legacyId = "gcp_ace_id_002";
@@ -199,7 +199,7 @@ try {
     .getByLabel("Cari soal", { exact: true })
     .fill("gcp_ace_id_");
   await expect(
-    page.getByText("20 dari 172 soal ditampilkan", { exact: true }),
+    page.getByText("20 dari 200 soal ditampilkan", { exact: true }),
   ).toBeVisible();
   await page.locator(".bank-question summary").first().click();
   await expect(page.locator(".bank-question .rationale").first()).toBeVisible();

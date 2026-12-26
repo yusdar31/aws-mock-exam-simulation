@@ -215,38 +215,38 @@
     "lang": "en",
     "domain": "Perencanaan dan Implementasi Solusi Cloud",
     "type": "single",
-    "prompt": "You plan to implement new changes to a previous production deployment using the Google Cloud Deployment Manager. You want to achieve this without any resource downtime during the deployment. What command should you utilize to accomplish this?",
+    "prompt": "You manage production infrastructure with Terraform through Google Cloud Infrastructure Manager. You updated the configuration to modify an existing subnet and want to apply the changes cleanly with managed state tracking. Which command should you run?",
     "options": [
       {
         "id": "A",
-        "text": "gcloud deployment-manager deployments update --config {deployment-config-path}"
+        "text": "gcloud infra-manager deployments apply projects/corp-prod/locations/us-central1/deployments/prod-net --git-source-repo=REPO_URL --git-source-directory=infra"
       },
       {
         "id": "B",
-        "text": "gcloud deployment-manager resources describe {resource-name>} --deployment {deployment-name}"
+        "text": "gcloud infra-manager deployments describe projects/corp-prod/locations/us-central1/deployments/prod-net --format=yaml"
       },
       {
         "id": "C",
-        "text": "gcloud deployment-manager deployments create --properties {deployment-config-path}"
+        "text": "gcloud infra-manager revisions list --deployment=projects/corp-prod/locations/us-central1/deployments/prod-net"
       },
       {
         "id": "D",
-        "text": "gcloud deployment-manager resources list --deployment {deployment-name}"
+        "text": "gcloud deployment-manager deployments update prod-net --config subnet.yaml"
       }
     ],
     "correctAnswers": [
       "A"
     ],
-    "explanation": "The gcloud deployment-manager command group lets you manage the deployment of Google Cloud Platform resources using Google Cloud Deployment Manager. Google Cloud Deployment Manager allows you to specify all the resources needed for your application in a declarative format using YAML. You can also use Python or Jinja2 templates to parameterize the configuration and allow the reuse of common deployment paradigms such as a load-balanced, auto-scaled instance group. The gcloud deployment-manager deployments update command updates a deployment based on a provided config file.",
+    "explanation": "Cloud Deployment Manager passed end-of-support on December 31, 2025, and Google Cloud recommends Infrastructure Manager (managed Terraform). Running gcloud infra-manager deployments apply updates the deployment from the specified Terraform source while preserving managed state.",
     "optionExplanations": {
-      "A": "The gcloud deployment-manager command group lets you manage the deployment of Google Cloud Platform resources using Google Cloud Deployment Manager. Google Cloud Deployment Manager allows you to specify all the resources needed for your application in a declarative format using YAML. You can also use Python or Jinja2 templates to parameterize the configuration and allow the reuse of common deployment paradigms such as a load-balanced, auto-scaled instance group. The gcloud deployment-manager deployments update command updates a deployment based on a provided config file.",
-      "B": "This option is incorrect because the gcloud deployment-manager resources describe command only helps you display details about a resource of a specific deployment. It does not update any deployment in GCP.",
-      "C": "This option is incorrect because this command creates a deployment instead of updating it.",
-      "D": "This option is incorrect because this deploy command does not exist. To implement an update to your current deployment, you can use the gcloud deployment-manager deployments update command instead."
+      "A": "Correct: deployments apply creates a new revision and applies updated Terraform configuration with managed state.",
+      "B": "Incorrect: describe only inspects existing deployment metadata and applies no changes.",
+      "C": "Incorrect: revisions list only reads historical revisions without modifying infrastructure.",
+      "D": "Incorrect: Cloud Deployment Manager reached end-of-support in December 2025 and is replaced by Infrastructure Manager."
     },
-    "sourceUrl": "https://cloud.google.com/sdk/gcloud/reference/deployment-manager/deployments/update",
-    "verifiedAt": "2026-11-25",
-    "version": 1,
+    "sourceUrl": "https://cloud.google.com/infrastructure-manager/docs/deploy-infra",
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
@@ -1139,15 +1139,15 @@
     "lang": "en",
     "domain": "Konfigurasi Akses dan Keamanan",
     "type": "single",
-    "prompt": "You are setting up an enterprise application suite that spans multiple GCP projects. Your Google Compute Engine instances in the td-app project needs to view the data stored on a BigQuery dataset in the td-database project. You want to follow Google-recommended practices in creating service accounts for your VM instances. What should you do?",
+    "prompt": "You are setting up an enterprise application suite that spans multiple GCP projects. Your Google Compute Engine instances in the corp-app project needs to view the data stored on a BigQuery dataset in the corp-database project. You want to follow Google-recommended practices in creating service accounts for your VM instances. What should you do?",
     "options": [
       {
         "id": "A",
-        "text": "Create a service account with bigquery.dataOwner role and attach it to the Google Compute Engine instances in td-app. Go to the Dataset permissions tab of the BigQuery datasets and add the service account."
+        "text": "Create a service account with bigquery.dataOwner role and attach it to the Google Compute Engine instances in corp-app. Go to the Dataset permissions tab of the BigQuery datasets and add the service account."
       },
       {
         "id": "B",
-        "text": "Create a service account with a bigquery.dataViewer role and attach it to the Cloud Engine instances in the td-app project. Go to the Dataset permissions tab of the BigQuery datasets and add the service account."
+        "text": "Create a service account with a bigquery.dataViewer role and attach it to the Compute Engine instances in the corp-app project. Go to the Dataset permissions tab of the BigQuery datasets and add the service account."
       },
       {
         "id": "C",
@@ -1433,38 +1433,38 @@
     "lang": "en",
     "domain": "Konfigurasi Akses dan Keamanan",
     "type": "single",
-    "prompt": "Your company stores all of its container images on Google Artifact Registry in a project called td-devops. The development team created a Google Kubernetes Engine (GKE) cluster on a separate project and needs to download container images from the td-devops project. What should you do to ensure that Kubernetes can download the images from Artifact Registry securely?",
+    "prompt": "Your company stores all of its container images on Google Artifact Registry in a project called corp-devops. The development team created a Google Kubernetes Engine (GKE) cluster on a separate project and needs to download container images from the corp-devops project. What should you do to ensure that Kubernetes can download the images from Artifact Registry securely?",
     "options": [
       {
         "id": "A",
-        "text": "Upon creating the GKE cluster, set the Access Scopes setting under Node Security to Allow Full Access to all Cloud APIs."
+        "text": "When creating the GKE cluster, set Access Scopes under Node Security to Allow Full Access to all Cloud APIs for every node."
       },
       {
         "id": "B",
-        "text": "Generate a P12 key for a new service account. Use the generated key as an imagePullSecrets in Kubernetes to access the private registry."
+        "text": "Generate a P12 key for a new service account and store it permanently as imagePullSecrets inside every Kubernetes namespace."
       },
       {
         "id": "C",
-        "text": "In the td-devops project, assign the Storage Object Viewer IAM role to the service account used by the GKE nodes."
+        "text": "In the corp-devops project, grant the Artifact Registry Reader role (roles/artifactregistry.reader) to the GKE node service account."
       },
       {
         "id": "D",
-        "text": "In the Google Cloud Storage, configure the ACLs on each container image stored and provide read-write access to the service account used by the GKE nodes."
+        "text": "In Cloud Storage, configure legacy object ACLs on each container layer and grant read-write access to the GKE node service account."
       }
     ],
     "correctAnswers": [
       "C"
     ],
-    "explanation": "Google Artifact Registry manages container images directly without relying on individual Cloud Storage buckets for each image. Instead, Artifact Registry is a unified platform that provides repository-level permissions, allowing more granular access control over specific repositories and images. To enable a Kubernetes Engine (GKE) cluster to access images stored in the Artifact Registry from another project, the appropriate IAM permissions must be set for the service account used by the GKE nodes. In this case, assigning the Artifact Registry Reader or Storage Object Viewer role (depending on the level of access needed) at the repository level in the td-devops project to the GKE service account will allow the nodes to securely pull images as needed. This approach eliminates the need for bucket-specific or object-level permissions associated with Cloud Storage, providing a simpler and more secure method for controlling access to container images.",
+    "explanation": "Artifact Registry replaced the retired Container Registry and manages repositories natively with fine-grained IAM rather than Cloud Storage buckets. Granting roles/artifactregistry.reader (Artifact Registry Reader) to the GKE node service account in corp-devops follows least privilege for cross-project image pulls.",
     "optionExplanations": {
-      "A": "This option is incorrect because this does not give permissions to access Container Registry images on a different project. GKE nodes, by default, are configured with appropriate permissions to push or pull images from an Artifact Registry storage bucket but only on the same project.",
-      "B": "This option is incorrect because it is not possible to authenticate using P12 keys in the Artifact Registry. Rather, you can use JSON keys, access tokens, standalone, and gcloud credential helpers. Using these authentication methods are best for accessing Artifact Registry images from a non-GKE environment.",
-      "C": "Google Artifact Registry manages container images directly without relying on individual Cloud Storage buckets for each image. Instead, Artifact Registry is a unified platform that provides repository-level permissions, allowing more granular access control over specific repositories and images. To enable a Kubernetes Engine (GKE) cluster to access images stored in the Artifact Registry from another project, the appropriate IAM permissions must be set for the service account used by the GKE nodes. In this case, assigning the Artifact Registry Reader or Storage Object Viewer role (depending on the level of access needed) at the repository level in the td-devops project to the GKE service account will allow the nodes to securely pull images as needed. This approach eliminates the need for bucket-specific or object-level permissions associated with Cloud Storage, providing a simpler and more secure method for controlling access to container images.",
-      "D": "Artifact Registry does not use Cloud Storage ACLs for access control. Instead, it relies on IAM roles set at the repository level to control permissions for container images. Assigning the Storage Object Viewer or Artifact Registry Reader IAM role to the service account used by the GKE nodes is the proper way to provide secure access to the images stored in the Artifact Registry."
+      "A": "Incorrect: full Cloud API access scopes are overly broad and do not replace cross-project IAM bindings on Artifact Registry.",
+      "B": "Incorrect: long-lived static P12 keys increase credential leakage risk and are discouraged over IAM roles.",
+      "C": "Correct: roles/artifactregistry.reader provides read-only pull permission scoped to Artifact Registry repositories.",
+      "D": "Incorrect: Artifact Registry does not rely on user-managed Cloud Storage bucket ACLs (unlike the retired Container Registry)."
     },
-    "sourceUrl": "https://cloud.google.com/container-registry/docs/access-control",
-    "verifiedAt": "2026-11-25",
-    "version": 1,
+    "sourceUrl": "https://cloud.google.com/artifact-registry/docs/access-control",
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
@@ -2147,7 +2147,7 @@
     "lang": "en",
     "domain": "Perencanaan dan Implementasi Solusi Cloud",
     "type": "single",
-    "prompt": "You have deployed a standalone application in a Compute Engine VM hosted in a private VPC. You want the application to be accessed through angat.tutorialsdojo.com URL within its VPC. You also don't want the IP address to change in case the VM reboots or has recovered from a crash. You want to deploy a solution with minimal cost and setup. What should you do?",
+    "prompt": "You have deployed a standalone application in a Compute Engine VM hosted in a private VPC. You want the application to be accessed through app.corp.internal URL within its VPC. You also don't want the IP address to change in case the VM reboots or has recovered from a crash. You want to deploy a solution with minimal cost and setup. What should you do?",
     "options": [
       {
         "id": "A",
@@ -2155,15 +2155,15 @@
       },
       {
         "id": "B",
-        "text": "Deploy a DNS Server from Google Cloud Marketplace. Configure the VM IP address to resolve to angat.tutorialsdojo.com."
+        "text": "Deploy a DNS Server from Google Cloud Marketplace. Configure the VM IP address to resolve to app.corp.internal."
       },
       {
         "id": "C",
-        "text": "Reserve a static internal IP address for the VM. Create a public zone on Cloud DNS with tutorialsdojo.com as DNS. Configure the static internal IP address to resolve to angat.tutorialsdojo.com using the record set."
+        "text": "Reserve a static internal IP address for the VM. Create a public zone on Cloud DNS with corp.internal as DNS. Configure the static internal IP address to resolve to app.corp.internal using the record set."
       },
       {
         "id": "D",
-        "text": "Reserve a static internal IP address for the VM. Create a private zone on Cloud DNS with tutorialsdojo.com as DNS. Configure the static internal IP address to resolve to angat.tutorialsdojo.com using the record set."
+        "text": "Reserve a static internal IP address for the VM. Create a private zone on Cloud DNS with corp.internal as DNS. Configure the static internal IP address to resolve to app.corp.internal using the record set."
       }
     ],
     "correctAnswers": [
@@ -2172,8 +2172,8 @@
     "explanation": "Cloud DNS is a high-performance, resilient, global Domain Name System (DNS) service that publishes your domain names to the global DNS in a cost-effective way. DNS is a hierarchical distributed database that lets you store IP addresses and other data and look them up by name. Cloud DNS lets you publish your zones and records in DNS without the burden of managing your own DNS servers and software. Cloud DNS offers both public zones and private managed DNS zones. A public zone is visible to the public internet, while a private zone is visible only from one or more Virtual Private Cloud (VPC) networks that you specify. A resource record set is a collection of DNS records with the same label, class, and type but with different data. Resource record sets hold the current state of the DNS records that make up a managed zone. You can add or remove DNS records in a record set by creating and executing a transaction that specifies the operations that you want to perform. A transaction is a group of one or more record changes that must be propagated together. The entire transaction either succeeds or fails, so your data is never left in an intermediate state. If a virtual machine (VM) instance requires a fixed internal IP address that does not change, you can obtain a static internal IP address for that VM using one of the following options: -Reserve a new static internal IP address and then assign the address when creating the VM. -Promote an existing ephemeral internal IP address to become a static internal IP address. Google Cloud's operations suite (formerly Stackdriver) is used for integrated monitoring, logging, and trace-managed services for applications and systems running on Google Cloud and other sources. It includes the following services: -Cloud Logging -Cloud Monitoring -Managed Service for Prometheus -Application Performance Management",
     "optionExplanations": {
       "A": "The option that says: Configure the DNS route using Cloud DNS. Monitor the VM status using Google Cloud's operations suite. Modify the Cloud DNS record set if there are changes from the VM IP Address is incorrect. Although you can use Cloud Monitoring from Google Cloud's operations suite to monitor the VM, you still have to configure the IP address from the record set manually. It also doesn't address the requirement of the VM to have a non-changing IP address.",
-      "B": "The option that says: Deploy a DNS Server from Google Cloud Marketplace. Configure the VM IP address to resolve to tutorialsdojo.com is incorrect because it will take extra steps and management to spin up the VM for the DNS server and configure the DNS policy. It also doesn't address the requirement of the VM to have a non-changing IP address.",
-      "C": "The option that says: Reserve a static internal IP address for the VM. Create a public zone on Cloud DNS with tutorialsdojo.com as DNS. Configure the static internal IP address to resolve to angat.tutorialsdojo.com using the record set is incorrect because creating a public zone will expose the VM to the public internet. A private zone should be created instead.",
+      "B": "The option that says: Deploy a DNS Server from Google Cloud Marketplace. Configure the VM IP address to resolve to corp.internal is incorrect because it will take extra steps and management to spin up the VM for the DNS server and configure the DNS policy. It also doesn't address the requirement of the VM to have a non-changing IP address.",
+      "C": "The option that says: Reserve a static internal IP address for the VM. Create a public zone on Cloud DNS with corp.internal as DNS. Configure the static internal IP address to resolve to app.corp.internal using the record set is incorrect because creating a public zone will expose the VM to the public internet. A private zone should be created instead.",
       "D": "Cloud DNS is a high-performance, resilient, global Domain Name System (DNS) service that publishes your domain names to the global DNS in a cost-effective way. DNS is a hierarchical distributed database that lets you store IP addresses and other data and look them up by name. Cloud DNS lets you publish your zones and records in DNS without the burden of managing your own DNS servers and software. Cloud DNS offers both public zones and private managed DNS zones. A public zone is visible to the public internet, while a private zone is visible only from one or more Virtual Private Cloud (VPC) networks that you specify. A resource record set is a collection of DNS records with the same label, class, and type but with different data. Resource record sets hold the current state of the DNS records that make up a managed zone. You can add or remove DNS records in a record set by creating and executing a transaction that specifies the operations that you want to perform. A transaction is a group of one or more record changes that must be propagated together. The entire transaction either succeeds or fails, so your data is never left in an intermediate state. If a virtual machine (VM) instance requires a fixed internal IP address that does not change, you can obtain a static internal IP address for that VM using one of the following options: -Reserve a new static internal IP address and then assign the address when creating the VM. -Promote an existing ephemeral internal IP address to become a static internal IP address. Google Cloud's operations suite (formerly Stackdriver) is used for integrated monitoring, logging, and trace-managed services for applications and systems running on Google Cloud and other sources. It includes the following services: -Cloud Logging -Cloud Monitoring -Managed Service for Prometheus -Application Performance Management"
     },
     "sourceUrl": "https://cloud.google.com/dns/docs/zones",
@@ -2193,34 +2193,34 @@
     "options": [
       {
         "id": "A",
-        "text": "Run a Dataflow import job using gcloud to upload the data into Cloud Spanner."
+        "text": "Create a Cloud Storage lifecycle rule to automatically pull files directly from the on-premises server into a Coldline bucket."
       },
       {
         "id": "B",
-        "text": "Using the gsutil command-line tool in Cloud SDK, move your on-premises data to Cloud Storage."
+        "text": "Use the gcloud storage cp command in Google Cloud CLI to copy the unstructured files directly into a Cloud Storage bucket."
       },
       {
         "id": "C",
-        "text": "Use the bq command-line tool in Cloud Shell and upload your on-premises data to Google BigQuery."
+        "text": "Use the bq command-line tool in Cloud Shell to upload the unstructured binary files into a Google BigQuery table."
       },
       {
         "id": "D",
-        "text": "Use the Google Cloud Console to import the unstructured data by performing a dump into Cloud SQL."
+        "text": "Use the Cloud Console export dialog to dump the unstructured files straight into a Cloud SQL relational database."
       }
     ],
     "correctAnswers": [
       "B"
     ],
-    "explanation": "Dataflow SQL can query the following sources: - Pub/Sub topics - Cloud Storage filesets - BigQuery tables BigQuery is a serverless, highly scalable, and cost-effective multi-cloud data warehouse designed for business agility. With serverless data warehousing, Google does all resource provisioning behind the scenes, so you can focus on data and analysis rather than worrying about upgrading, securing, or managing the infrastructure. Google Cloud Storage is a powerful and cost-effective storage solution for unstructured objects, perfect for everything from hosting live web content to storing data for analytics to archiving and backup. It is stated in the scenario that you need to upload unstructured data to the Google Cloud. Among the possible sources of data for running a Dataflow SQL job, Google Cloud Storage is the only storage that can support various data formats or unstructured data.",
+    "explanation": "For transferring 1 TB of unstructured files from on-premises over the command line, Google Cloud recommends gcloud storage cp instead of the legacy gsutil tool (which is scheduled to be removed from the default gcloud bundle in March 2027). gcloud storage runs parallel transfers automatically for higher throughput.",
     "optionExplanations": {
-      "A": "The option that says: Run a Dataflow import job using gcloud to upload the data into Cloud Spanner is incorrect because Cloud Spanner is commonly used for relational data since it is a fully managed relational database service. It is not suitable for storing unstructured data. You have to use Cloud Storage instead.",
-      "B": "Dataflow SQL can query the following sources: - Pub/Sub topics - Cloud Storage filesets - BigQuery tables BigQuery is a serverless, highly scalable, and cost-effective multi-cloud data warehouse designed for business agility. With serverless data warehousing, Google does all resource provisioning behind the scenes, so you can focus on data and analysis rather than worrying about upgrading, securing, or managing the infrastructure. Google Cloud Storage is a powerful and cost-effective storage solution for unstructured objects, perfect for everything from hosting live web content to storing data for analytics to archiving and backup. It is stated in the scenario that you need to upload unstructured data to the Google Cloud. Among the possible sources of data for running a Dataflow SQL job, Google Cloud Storage is the only storage that can support various data formats or unstructured data.",
-      "C": "The option that says: Use the bq command-line tool in Cloud Shell and upload your on-premises data to Google BigQuery is incorrect because loading data to BigQuery has to be in a structured format like JSON or CSV.",
-      "D": "The option that says: Use the Google Cloud Console to import the unstructured data by performing a dump into Cloud SQL is incorrect because Cloud SQL is mainly used for storing relational data which means it's not suitable for storing unstructured data."
+      "A": "Incorrect: Object Lifecycle Management only manages objects already stored inside Cloud Storage, not on-premises ingestion.",
+      "B": "Correct: gcloud storage cp is Google's recommended CLI replacement for gsutil with built-in parallel upload optimization.",
+      "C": "Incorrect: BigQuery and bq are built for structured/semi-structured analytics tables, not raw unstructured object storage.",
+      "D": "Incorrect: Cloud SQL is a managed relational database and is unsuitable for storing 1 TB of unstructured files."
     },
-    "sourceUrl": "https://cloud.google.com/dataflow/docs/guides/sql/data-sources-destinations",
-    "verifiedAt": "2026-12-02",
-    "version": 1,
+    "sourceUrl": "https://cloud.google.com/storage/docs/gsutil-transition-to-gcloud",
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
@@ -2361,34 +2361,34 @@
     "options": [
       {
         "id": "A",
-        "text": "Deploy your code to Google Cloud Functions. Set a Cloud Storage trigger when an object is deleted from your bucket."
+        "text": "Deploy the code to Cloud Run functions (formerly Cloud Functions 2nd gen) with an Eventarc trigger for Cloud Storage object deletion."
       },
       {
         "id": "B",
-        "text": "Deploy your application to Google Kubernetes Engine (GKE). Configure a cron job to trigger the application using Cloud Pub/Sub."
+        "text": "Deploy the application to a Google Kubernetes Engine cluster and configure a CronJob to poll Cloud Storage through Pub/Sub."
       },
       {
         "id": "C",
-        "text": "Utilize App Engine and configure Cloud Scheduler to trigger the application using a Pub/Sub subscription."
+        "text": "Host the script on App Engine Standard and schedule Cloud Scheduler to invoke it periodically via a Pub/Sub subscription."
       },
       {
         "id": "D",
-        "text": "Create a batch job with your code by using Cloud Dataflow. Configure the bucket as a data source."
+        "text": "Create a continuous batch job using Cloud Dataflow configured to read deletion events directly from the storage bucket."
       }
     ],
     "correctAnswers": [
       "A"
     ],
-    "explanation": "Cloud Functions can respond to change notifications emerging from Google Cloud Storage. These notifications can be configured to trigger in response to various events inside a bucket-object creation, deletion, archiving, and metadata updates. Storage-triggered functions support four trigger types. These trigger type values are used upon function deployment to specify which Cloud Storage events will trigger your functions: - google.storage.object.finalize (default) - google.storage.object.delete - google.storage.object.archive - google.storage.object.metadataUpdate You need to be able to detect whenever there is a delete event on the Cloud Storage. Cloud Functions supports responding to events inside a Cloud Storage bucket.",
+    "explanation": "Cloud Run functions (the unified brand for Cloud Functions 2nd gen) is Google's recommended serverless option for lightweight event-driven code reacting to Cloud Storage object lifecycle events like deletion via Eventarc, scaling to zero with minimal operational overhead.",
     "optionExplanations": {
-      "A": "Cloud Functions can respond to change notifications emerging from Google Cloud Storage. These notifications can be configured to trigger in response to various events inside a bucket-object creation, deletion, archiving, and metadata updates. Storage-triggered functions support four trigger types. These trigger type values are used upon function deployment to specify which Cloud Storage events will trigger your functions: - google.storage.object.finalize (default) - google.storage.object.delete - google.storage.object.archive - google.storage.object.metadataUpdate You need to be able to detect whenever there is a delete event on the Cloud Storage. Cloud Functions supports responding to events inside a Cloud Storage bucket.",
-      "B": "The option that says: Deploy your application to Google Kubernetes Engine (GKE). Configure a cron job to trigger the application using Cloud Pub/Sub is incorrect because CronJobs run tasks at specific time intervals. Even though Cloud Storage can notify a Cloud Pub/Sub topic of a delete event on a bucket, running a CronJob for your code would still be inappropriate.",
-      "C": "The option that says: Utilize App Engine and configure Cloud Scheduler to trigger the application using a Pub/Sub subscription is incorrect because Cloud Scheduler only allows you to run cron jobs based on a schedule and not based on an event from a Cloud Storage bucket.",
-      "D": "The option that says: Create a batch job with your code by using Cloud Dataflow. Configure the bucket as a data source is incorrect because Cloud Dataflow is a data processing service mostly used for batch processing and streaming analytics. It is not meant for use cases like responding to Cloud Storage events."
+      "A": "Correct: Cloud Run functions responds directly to Cloud Storage object deletion events via Eventarc with zero idle cost.",
+      "B": "Incorrect: managing a GKE cluster and polling CronJob adds unnecessary complexity and cost for a single event handler.",
+      "C": "Incorrect: scheduled polling on App Engine introduces delay and unnecessary overhead compared to direct event triggers.",
+      "D": "Incorrect: Cloud Dataflow is meant for large-scale stream/batch data processing pipelines, not simple deletion event hooks."
     },
     "sourceUrl": "https://cloud.google.com/functions/docs/calling/storage",
-    "verifiedAt": "2026-12-02",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
@@ -2865,34 +2865,34 @@
     "options": [
       {
         "id": "A",
-        "text": "Using gsutil, activate parallel composite uploads during the file transfer for faster upload."
+        "text": "Use gcloud storage cp with automatic parallel composite uploads enabled to saturate the dedicated 1 Gbps WAN link."
       },
       {
         "id": "B",
-        "text": "Lower down the value of the TCP window size when you upload the file to Cloud Storage."
+        "text": "Lower the operating system TCP window size on the upload host before transferring the 32 GB file to Cloud Storage."
       },
       {
         "id": "C",
-        "text": "Set the storage class of the bucket from Nearline to Regional."
+        "text": "Change the target bucket storage class from Nearline to Regional Standard solely to accelerate single-file upload speed."
       },
       {
         "id": "D",
-        "text": "Use the Cloud Storage browser in the Google Cloud Console to upload the file."
+        "text": "Upload the 32 GB CCTV recording through the Cloud Storage browser interface inside the Google Cloud Console."
       }
     ],
     "correctAnswers": [
       "A"
     ],
-    "explanation": "One strategy for uploading large files is called parallel composite uploads. In this upload method, a file is divided into up to 32 chunks. The chunks are uploaded in parallel to temporary objects, the final object is recreated using the temporary objects, and the temporary objects are deleted. Parallel composite uploads can be significantly faster if network and disk speed are not limiting factors; however, the final object stored in your bucket is a composite object, which only has a crc32c hash and not an MD5 hash. As a result, you must use crcmod to perform integrity checks when downloading the object with gsutil or other Python applications.",
+    "explanation": "gcloud storage cp (the official replacement for gsutil, which is being removed from the default gcloud bundle in March 2027) enables parallel composite uploads automatically by splitting large files into chunks, uploading them concurrently, and composing the final object.",
     "optionExplanations": {
-      "A": "One strategy for uploading large files is called parallel composite uploads. In this upload method, a file is divided into up to 32 chunks. The chunks are uploaded in parallel to temporary objects, the final object is recreated using the temporary objects, and the temporary objects are deleted. Parallel composite uploads can be significantly faster if network and disk speed are not limiting factors; however, the final object stored in your bucket is a composite object, which only has a crc32c hash and not an MD5 hash. As a result, you must use crcmod to perform integrity checks when downloading the object with gsutil or other Python applications.",
-      "B": "The option that says: Lower down the value of the TCP window size when you upload the file to Cloud Storage is incorrect because this will reduce the chunks of data sent over the TCP window. This would mean that you are underutilizing your bandwidth which can slow down the transfer process.",
-      "C": "The option that says: Set the storage class of the bucket from Nearline to Regional is incorrect because Regional storage only refers to the Location Type of the bucket that determines the level of availability of the stored data. It is also not a storage class type in Cloud Storage and will not help in speeding up the upload time.",
-      "D": "The option that says: Use the Cloud Storage browser in the Google Cloud Console to upload the file is incorrect because the Cloud Storage browser doesn't use the faster active parallel composite upload method. The gsutil tool can help you perform actions when you want to work with Cloud storage."
+      "A": "Correct: gcloud storage cp performs chunked parallel composite uploads automatically to maximize WAN throughput.",
+      "B": "Incorrect: shrinking the TCP window size limits in-flight bytes and degrades high-bandwidth WAN transfer speed.",
+      "C": "Incorrect: storage class affects pricing and retrieval fees, not raw upload ingress bandwidth.",
+      "D": "Incorrect: browser-based Console uploads are not designed to saturate a 1 Gbps link for a 32 GB single file."
     },
     "sourceUrl": "https://cloud.google.com/storage/docs/uploads-downloads",
-    "verifiedAt": "2026-12-02",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
@@ -4253,34 +4253,34 @@
     "lang": "en",
     "domain": "Konfigurasi Akses dan Keamanan",
     "type": "single",
-    "prompt": "Your company requires short-lived credentials for service account keys to enhance security during development. All necessary service accounts must be consolidated within a designated project named td-service-accounts. Additionally, the validity of each service account key must be restricted to a duration of two days. Your goal is to adopt the Google-recommended solution that also ensures cost efficiency. Which solution will best meet these requirements?",
+    "prompt": "Your company requires short-lived credentials for service account keys to enhance security during development. All necessary service accounts must be consolidated within a designated project named corp-service-accounts. Additionally, the validity of each service account key must be restricted to a duration of two days. Your goal is to adopt the Google-recommended solution that also ensures cost efficiency. Which solution will best meet these requirements?",
     "options": [
       {
         "id": "A",
-        "text": "Apply a DENY organizational policy constraint limiting service account key validity to 48 hours. Prohibit the association of service accounts with resources across all projects, with an exemption provided for td-service-accounts."
+        "text": "Apply a DENY organizational policy constraint limiting service account key validity to 48 hours. Prohibit the association of service accounts with resources across all projects, with an exemption provided for corp-service-accounts."
       },
       {
         "id": "B",
-        "text": "Configure a Kubernetes CronJob to rotate all service account keys within td-service-accounts every 48 hours. Prohibit the association of service accounts with resources across all projects, except for td-service-accounts."
+        "text": "Configure a Kubernetes CronJob to rotate all service account keys within corp-service-accounts every 48 hours. Prohibit the association of service accounts with resources across all projects, except for corp-service-accounts."
       },
       {
         "id": "C",
-        "text": "Deploy a Scheduled Cloud Function that automatically deletes existing service account keys and creates new ones within td-service-accounts every 48 hours while enforcing a policy that limits key lifetime."
+        "text": "Deploy a Scheduled Cloud Function that automatically deletes existing service account keys and creates new ones within corp-service-accounts every 48 hours while enforcing a policy that limits key lifetime."
       },
       {
         "id": "D",
-        "text": "Apply an organizational policy constraint that limits the lifespan of service account keys to 48 hours. Additionally, implement an organizational policy constraint to deny the creation of new service account keys, with an exemption for td-service-accounts."
+        "text": "Apply an organizational policy constraint that limits the lifespan of service account keys to 48 hours. Additionally, implement an organizational policy constraint to deny the creation of new service account keys, with an exemption for corp-service-accounts."
       }
     ],
     "correctAnswers": [
       "D"
     ],
-    "explanation": "Google Cloud Organization Policy constraints provide native, zero-cost, organization-wide governance guardrails. Setting constraints/iam.serviceAccountKeyExpiryHours to 48h enforces a 2-day maximum key lifespan, while enforcing constraints/iam.disableServiceAccountKeyCreation at the organization level and exempting the td-service-accounts project consolidates all key creation strictly within that project.",
+    "explanation": "Google Cloud Organization Policy constraints provide native, zero-cost, organization-wide governance guardrails. Setting constraints/iam.serviceAccountKeyExpiryHours to 48h enforces a 2-day maximum key lifespan, while enforcing constraints/iam.disableServiceAccountKeyCreation at the organization level and exempting the corp-service-accounts project consolidates all key creation strictly within that project.",
     "optionExplanations": {
       "A": "This option is incorrect because key validity duration is configured with a list constraint allowing specific durations (not a DENY rule), and blocking service account attachment to resources across projects breaks workloads rather than restricting key creation.",
       "B": "This option is incorrect because running a Kubernetes CronJob adds compute cost and operational complexity while needlessly prohibiting resource attachment to service accounts across projects.",
-      "C": "This option is incorrect because building custom Cloud Scheduler/Cloud Functions rotation pipelines adds unnecessary operational overhead and fails to restrict new key creation exclusively to td-service-accounts.",
-      "D": "Correct. Using Organization Policy constraints to enforce a 48-hour key expiry (constraints/iam.serviceAccountKeyExpiryHours) and deny service account key creation everywhere except td-service-accounts (constraints/iam.disableServiceAccountKeyCreation) natively fulfills both security requirements at zero extra cost."
+      "C": "This option is incorrect because building custom Cloud Scheduler/Cloud Functions rotation pipelines adds unnecessary operational overhead and fails to restrict new key creation exclusively to corp-service-accounts.",
+      "D": "Correct. Using Organization Policy constraints to enforce a 48-hour key expiry (constraints/iam.serviceAccountKeyExpiryHours) and deny service account key creation everywhere except corp-service-accounts (constraints/iam.disableServiceAccountKeyCreation) natively fulfills both security requirements at zero extra cost."
     },
     "sourceUrl": "https://cloud.google.com/resource-manager/docs/organization-policy/restricting-service-accounts",
     "verifiedAt": "2026-12-11",
@@ -4421,7 +4421,7 @@
     "lang": "en",
     "domain": "Perencanaan dan Implementasi Solusi Cloud",
     "type": "single",
-    "prompt": "You just finished building an application and you deployed it on a Google Kubernetes Engine (GKE) cluster in a custom-mode VPC in the us-west1 region. The application exposes a TCP endpoint backed with several replicas of the application. You are running another Compute Engine instance located in the same region as your cluster, but in a different custom-mode VPC called td-compute-network. The CIDR ranges of the two VPCs do not overlap. You have to establish a connection between your Compute Engine instance and the application on GKE. You want to reduce the amount of work required to accomplish the task. What should you do?",
+    "prompt": "You just finished building an application and you deployed it on a Google Kubernetes Engine (GKE) cluster in a custom-mode VPC in the us-west1 region. The application exposes a TCP endpoint backed with several replicas of the application. You are running another Compute Engine instance located in the same region as your cluster, but in a different custom-mode VPC called corp-compute-network. The CIDR ranges of the two VPCs do not overlap. You have to establish a connection between your Compute Engine instance and the application on GKE. You want to reduce the amount of work required to accomplish the task. What should you do?",
     "options": [
       {
         "id": "A",
@@ -4429,7 +4429,7 @@
       },
       {
         "id": "B",
-        "text": "1. Provision a Service of type NodePort that uses the application's Pods as its backend. 2. Build a new Compute Engine instance named proxy with two network interfaces, each assigned to a VPC. 3. Manage iptables rule on the new instance to forward traffic coming from the td-compute-network to the GKE nodes. 4. Set up your Compute Engine instance to use the address of proxy in td-compute-network as endpoint."
+        "text": "1. Provision a Service of type NodePort that uses the application's Pods as its backend. 2. Build a new Compute Engine instance named proxy with two network interfaces, each assigned to a VPC. 3. Manage iptables rule on the new instance to forward traffic coming from the corp-compute-network to the GKE nodes. 4. Set up your Compute Engine instance to use the address of proxy in corp-compute-network as endpoint."
       },
       {
         "id": "C",
@@ -4443,7 +4443,7 @@
     "correctAnswers": [
       "C"
     ],
-    "explanation": "Exposing a GKE TCP application privately across non-overlapping VPCs in the same region requires minimal effort when you create a Kubernetes Service of type LoadBalancer annotated with cloud.google.com/load-balancer-type: \"Internal\" (which provisions an Internal TCP/UDP Load Balancer) and connect both VPC networks using VPC Network Peering so the Compute Engine VM in td-compute-network can reach the internal load balancer VIP privately.",
+    "explanation": "Exposing a GKE TCP application privately across non-overlapping VPCs in the same region requires minimal effort when you create a Kubernetes Service of type LoadBalancer annotated with cloud.google.com/load-balancer-type: \"Internal\" (which provisions an Internal TCP/UDP Load Balancer) and connect both VPC networks using VPC Network Peering so the Compute Engine VM in corp-compute-network can reach the internal load balancer VIP privately.",
     "optionExplanations": {
       "A": "This option is incorrect because without the Internal load balancer annotation it creates an external public load balancer and lacks VPC Peering or private internal routing between the separate VPCs.",
       "B": "This option is incorrect because manually deploying and maintaining a dual-NIC iptables proxy VM and targeting individual NodePort endpoints adds significant operational effort instead of leveraging managed Internal Load Balancing and VPC Peering.",
@@ -5567,38 +5567,38 @@
     "lang": "en",
     "domain": "Perencanaan dan Implementasi Solusi Cloud",
     "type": "single",
-    "prompt": "You have an existing Cloud Deployment Manager template deployed in Google Cloud. After making major edits, you want to verify that all resource dependencies are satisfied before provisioning real infrastructure, using the quickest way to get feedback. What should you do?",
+    "prompt": "You maintain a production Terraform configuration deployed via Google Cloud Infrastructure Manager. After a major refactor, you want to validate resource dependencies and proposed changes before modifying live infrastructure. What should you do for the fastest feedback?",
     "options": [
       {
         "id": "A",
-        "text": "Visit Logs Explorer in Cloud Logging and filter Deployment Manager execution logs."
+        "text": "Open Logs Explorer in Cloud Logging and search past Infrastructure Manager execution records for schema warnings."
       },
       {
         "id": "B",
-        "text": "Deploy the updated template in a separate test project and watch each resource for failures."
+        "text": "Apply the refactored template into a brand-new project and observe which resources fail during provisioning."
       },
       {
         "id": "C",
-        "text": "Create or update the deployment in the same project using the --preview flag and inspect the summary for errors."
+        "text": "Create an Infrastructure Manager preview (or run terraform plan) to inspect the diff without changing live resources."
       },
       {
         "id": "D",
-        "text": "Add Python logging statements inside the Deployment Manager YAML configuration."
+        "text": "Add verbose print statements inside variable files and trigger an immediate production deployment to view outputs."
       }
     ],
     "correctAnswers": [
       "C"
     ],
-    "explanation": "Using the --preview flag with Deployment Manager expands templates and builds shell resources without instantiating live cloud resources, giving immediate dependency and configuration validation.",
+    "explanation": "Google Cloud Infrastructure Manager replaces the retired Cloud Deployment Manager. Running gcloud infra-manager previews create (equivalent to terraform plan) inspects dependencies, additions, updates, and deletions safely without mutating real infrastructure.",
     "optionExplanations": {
-      "A": "Incorrect. Logs Explorer only shows logs after an execution has run, rather than validating dependencies before creation.",
-      "B": "Incorrect. Deploying real resources in another project is slow and creates unnecessary infrastructure just to check dependencies.",
-      "C": "Correct. The --preview flag performs a dry run in Deployment Manager that checks template expansion and resource dependencies without creating actual resources.",
-      "D": "Incorrect. Adding logging statements does not provide dependency resolution or pre-deployment validation feedback."
+      "A": "Incorrect: historical logs only reveal past runs and cannot validate unexecuted configuration changes.",
+      "B": "Incorrect: provisioning real resources in another project is slower, incurs cost, and may miss drift against production state.",
+      "C": "Correct: previews create / terraform plan evaluates the dependency graph and shows exact changes before apply.",
+      "D": "Incorrect: deploying immediately to production risks downtime and does not safely preview resource mutations."
     },
-    "sourceUrl": "https://cloud.google.com/deployment-manager/docs/configuration/preview-configuration-file",
-    "verifiedAt": "2026-12-14",
-    "version": 1,
+    "sourceUrl": "https://cloud.google.com/infrastructure-manager/docs/preview-deployment",
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
@@ -6119,39 +6119,39 @@
     "lang": "en",
     "domain": "Perencanaan dan Implementasi Solusi Cloud",
     "type": "single",
-    "prompt": "Your team built an App Engine application that is running in a development project and has passed regression testing. You now need to deploy this application into a separate new project for production. What should you do?",
+    "prompt": "Your team runs a containerized web API on Cloud Run in a development project and it has passed regression tests. You need a completely isolated production environment with separate IAM boundaries and billing labels before launch. What should you do?",
     "options": [
       {
         "id": "A",
-        "text": "Use gcloud to create a new project named production and deploy the application there with gcloud app deploy."
+        "text": "Create a new GCP project for production, link billing, enable Cloud Run API, and deploy the image from Artifact Registry."
       },
       {
         "id": "B",
-        "text": "Create the production project in Console and write a Deployment Manager file to clone the App Engine service from dev."
+        "text": "Create a second revision inside the same development Cloud Run service and tag it prod to separate IAM roles fully."
       },
       {
         "id": "C",
-        "text": "Run gcloud app deploy --project=production directly so the deploy command automatically creates the project."
+        "text": "Run gcloud run deploy with --project=prod-new directly so the CLI automatically provisions a new isolated GCP project."
       },
       {
         "id": "D",
-        "text": "Create a new production project with gcloud and copy the running App Engine service directly between projects."
+        "text": "Use Cloud Deployment Manager to clone the running development Cloud Run container directly into a sibling region."
       }
     ],
     "correctAnswers": [
       "A"
     ],
-    "explanation": "Each Google Cloud project can host only a single App Engine application. To isolate production from development, create a new Google Cloud project first (for example via gcloud projects create), initialize App Engine in that project, and deploy the code using gcloud app deploy.",
+    "explanation": "Separate Google Cloud projects provide the strongest boundary for IAM, quotas, APIs, and billing separation between development and production. You create the production project, attach billing, enable Cloud Run, and deploy the immutable container image from Artifact Registry.",
     "optionExplanations": {
-      "A": "Correct. Creating a separate production project and deploying the codebase with gcloud app deploy cleanly separates environments.",
-      "B": "Incorrect. Deployment Manager does not automatically clone an existing App Engine runtime deployment from another project.",
-      "C": "Incorrect. Specifying --project on gcloud app deploy does not auto-create a non-existent GCP project.",
-      "D": "Incorrect. You cannot copy a deployed App Engine instance between projects without deploying its source and config via gcloud app deploy."
+      "A": "Correct: a dedicated project isolates IAM, quotas, logs, and billing while deploying the tested immutable image.",
+      "B": "Incorrect: revisions share the same project, service IAM policy, and quota boundary rather than isolating production.",
+      "C": "Incorrect: gcloud run deploy does not automatically create non-existent GCP projects.",
+      "D": "Incorrect: Deployment Manager is end-of-support, and copying across regions in the same project fails to isolate IAM."
     },
-    "sourceUrl": "https://cloud.google.com/sdk/gcloud/reference/app/deploy",
-    "verifiedAt": "2026-12-14",
-    "version": 1,
-    "difficulty": "intermediate",
+    "sourceUrl": "https://cloud.google.com/run/docs/deploying",
+    "verifiedAt": "2026-12-26",
+    "version": 2,
+    "difficulty": "easy",
     "status": "approved",
     "sourceRef": "user-provided-practice-bank"
   },
@@ -6333,11 +6333,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Cloud Trace and Cloud Profiler."
+        "text": "Cloud Trace and Cloud Profiler with continuous CPU flamegraphs enabled."
       },
       {
         "id": "B",
-        "text": "Cloud NAT and Cloud DNS."
+        "text": "Cloud NAT and Cloud DNS with private forwarding zones configured across VPCs."
       },
       {
         "id": "C",
@@ -6345,7 +6345,7 @@
       },
       {
         "id": "D",
-        "text": "Cloud Scheduler and Pub/Sub."
+        "text": "Cloud Scheduler and Pub/Sub dead-letter topics for automated job retries."
       }
     ],
     "correctAnswers": [
@@ -6359,8 +6359,8 @@
       "D": "Incorrect. These services coordinate scheduled and event-driven tasks."
     },
     "sourceUrl": "https://cloud.google.com/asset-inventory/docs/overview",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -6421,15 +6421,15 @@
       },
       {
         "id": "B",
-        "text": "Cloud Storage Archive."
+        "text": "Cloud Storage Archive class for infrequent backups."
       },
       {
         "id": "C",
-        "text": "Filestore Basic HDD."
+        "text": "Filestore Basic HDD for shared file mounts over NFS."
       },
       {
         "id": "D",
-        "text": "A local SSD that is automatically replicated across regions."
+        "text": "Local SSD replicated automatically across two regions."
       }
     ],
     "correctAnswers": [
@@ -6443,8 +6443,8 @@
       "D": "Incorrect. Local SSD is ephemeral and is not automatically replicated across regions."
     },
     "sourceUrl": "https://cloud.google.com/compute/docs/disks/hyperdisks",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -6459,7 +6459,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Local SSD."
+        "text": "Ephemeral Local SSD attached to the primary VM."
       },
       {
         "id": "B",
@@ -6467,11 +6467,11 @@
       },
       {
         "id": "C",
-        "text": "A zonal Persistent Disk in the same zone as the VM."
+        "text": "Zonal Persistent Disk located in the same single zone."
       },
       {
         "id": "D",
-        "text": "Cloud Storage Standard bucket mounted as a raw block device."
+        "text": "Cloud Storage Standard bucket mounted as a block device."
       }
     ],
     "correctAnswers": [
@@ -6485,8 +6485,8 @@
       "D": "Incorrect. Cloud Storage is object storage and is not a raw Compute Engine block disk."
     },
     "sourceUrl": "https://cloud.google.com/compute/docs/disks/regional-persistent-disk",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -6501,19 +6501,19 @@
     "options": [
       {
         "id": "A",
-        "text": "GPUs can only accelerate graphics rendering and cannot be used for machine learning."
+        "text": "GPU accelerators only speed up graphics rendering and cannot accelerate modern deep learning or tensor math."
       },
       {
         "id": "B",
-        "text": "TPUs are general-purpose replacements for all Compute Engine CPU workloads."
+        "text": "TPU accelerators serve as general-purpose replacements for standard x86 CPU workloads across all Compute Engine VMs."
       },
       {
         "id": "C",
-        "text": "TPUs are specialized accelerators for machine learning tensor workloads, while GPUs provide broader parallel-computing capabilities and are also widely used for ML."
+        "text": "TPUs are custom tensor ML accelerators, while GPUs provide broader parallel computing widely used for ML too."
       },
       {
         "id": "D",
-        "text": "A TPU is required for every GKE cluster that runs a containerized application."
+        "text": "Every GKE Autopilot and Standard cluster requires attaching both a GPU and a TPU node pool before pods can schedule."
       }
     ],
     "correctAnswers": [
@@ -6527,8 +6527,8 @@
       "D": "Incorrect. Most GKE workloads do not require TPUs; accelerator selection depends on the workload."
     },
     "sourceUrl": "https://cloud.google.com/tpu/docs/intro-to-tpu",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -6759,19 +6759,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Network Service Tiers determine the IAM permissions granted to a VM."
+        "text": "Network Service Tiers primarily define which IAM roles and permissions are inherited by Compute Engine VMs inside a subnet."
       },
       {
         "id": "B",
-        "text": "Standard Tier guarantees lower latency because it always uses Google's private backbone end to end."
+        "text": "Standard Tier guarantees lower latency because egress traffic always traverses Google's private global backbone end to end."
       },
       {
         "id": "C",
-        "text": "Premium Tier is only available for internal IP addresses."
+        "text": "Premium Tier only applies to private RFC 1918 internal IP addresses and cannot serve traffic through external load balancers."
       },
       {
         "id": "D",
-        "text": "Premium Tier uses Google's global network for traffic, while Standard Tier generally uses the public internet for egress from Google's network."
+        "text": "Premium Tier routes traffic on Google's global network; Standard Tier exits via public internet closer to the region."
       }
     ],
     "correctAnswers": [
@@ -6785,8 +6785,8 @@
       "D": "Correct. This is the key architectural distinction between Premium and Standard tiers."
     },
     "sourceUrl": "https://cloud.google.com/network-tiers/docs/overview",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -6801,19 +6801,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Import the existing VM into Terraform state and then align the configuration with the real resource."
+        "text": "Import the VM into Terraform state and align your resource configuration."
       },
       {
         "id": "B",
-        "text": "Run terraform destroy so Terraform can discover the VM."
+        "text": "Run terraform destroy first so Terraform discovers the unmanaged VM and registers it cleanly."
       },
       {
         "id": "C",
-        "text": "Delete the VM and rely on terraform plan to recreate the original configuration automatically."
+        "text": "Delete the live VM and rely on terraform plan to recreate the original disk and tags automatically."
       },
       {
         "id": "D",
-        "text": "Store the VM's IP address in a Terraform variable; this automatically imports the VM."
+        "text": "Store the VM external IP address inside terraform.tfvars so the provider manages it automatically."
       }
     ],
     "correctAnswers": [
@@ -6827,8 +6827,8 @@
       "D": "Incorrect. A variable stores input data and does not associate a remote resource with Terraform state."
     },
     "sourceUrl": "https://cloud.google.com/docs/terraform/resource-management/import",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -6843,7 +6843,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Cloud NAT."
+        "text": "Cloud NAT with automatic IP allocation per pod."
       },
       {
         "id": "B",
@@ -6851,11 +6851,11 @@
       },
       {
         "id": "C",
-        "text": "Cloud Profiler."
+        "text": "Cloud Profiler with continuous heap sampling."
       },
       {
         "id": "D",
-        "text": "Cloud Storage Transfer Service."
+        "text": "Cloud Storage Transfer Service for manifests."
       }
     ],
     "correctAnswers": [
@@ -6869,8 +6869,8 @@
       "D": "Incorrect. Storage Transfer Service moves data into Cloud Storage."
     },
     "sourceUrl": "https://cloud.google.com/config-connector/docs/overview",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -6885,19 +6885,19 @@
     "options": [
       {
         "id": "A",
-        "text": "The ConfigMap name only."
+        "text": "ConfigMap key names and mounted read-only environment references."
       },
       {
         "id": "B",
-        "text": "The Service type LoadBalancer field only."
+        "text": "Kubernetes Service type LoadBalancer annotations and health checks."
       },
       {
         "id": "C",
-        "text": "The Pod container resources.requests and resources.limits fields."
+        "text": "Container resources.requests and resources.limits."
       },
       {
         "id": "D",
-        "text": "The Ingress TLS certificate only."
+        "text": "Managed TLS certificate settings attached to the Ingress object."
       }
     ],
     "correctAnswers": [
@@ -6911,8 +6911,8 @@
       "D": "Incorrect. Ingress TLS configuration secures HTTP traffic and does not affect Pod scheduling resources."
     },
     "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-resource-requests",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -6927,15 +6927,15 @@
     "options": [
       {
         "id": "A",
-        "text": "A DaemonSet."
+        "text": "DaemonSet scheduled once per cluster node."
       },
       {
         "id": "B",
-        "text": "Vertical Pod Autoscaler (VPA) only."
+        "text": "Vertical Pod Autoscaler (VPA) resizing memory."
       },
       {
         "id": "C",
-        "text": "Cluster DNS."
+        "text": "Cluster DNS (kube-dns) endpoint scaling."
       },
       {
         "id": "D",
@@ -6953,8 +6953,8 @@
       "D": "Correct. HPA changes the replica count based on metrics."
     },
     "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -7053,11 +7053,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Cloud Build."
+        "text": "Cloud Build triggers and release attestations."
       },
       {
         "id": "B",
-        "text": "Cloud CDN."
+        "text": "Cloud CDN cache hit dashboards and logs."
       },
       {
         "id": "C",
@@ -7065,7 +7065,7 @@
       },
       {
         "id": "D",
-        "text": "Cloud DNS."
+        "text": "Cloud DNS routing policies and private zones."
       }
     ],
     "correctAnswers": [
@@ -7079,8 +7079,8 @@
       "D": "Incorrect. Cloud DNS provides managed DNS resolution."
     },
     "sourceUrl": "https://cloud.google.com/database-center/docs/overview",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -7095,15 +7095,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Cloud Asset Inventory."
+        "text": "Cloud Asset Inventory export snapshot."
       },
       {
         "id": "B",
-        "text": "Cloud Profiler."
+        "text": "Cloud Profiler CPU allocation flamegraph."
       },
       {
         "id": "C",
-        "text": "Cloud DNS."
+        "text": "Cloud DNS query forwarding metrics."
       },
       {
         "id": "D",
@@ -7121,8 +7121,8 @@
       "D": "Correct. Cloud Trace helps identify latency across distributed application requests and services."
     },
     "sourceUrl": "https://cloud.google.com/trace/docs/overview",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -7141,15 +7141,15 @@
       },
       {
         "id": "B",
-        "text": "Cloud Storage Transfer Service."
+        "text": "Cloud Storage Transfer Service for metric files."
       },
       {
         "id": "C",
-        "text": "Cloud NAT."
+        "text": "Cloud NAT with Private Google Access logging."
       },
       {
         "id": "D",
-        "text": "Cloud SQL."
+        "text": "Cloud SQL Query Insights with replica metrics."
       }
     ],
     "correctAnswers": [
@@ -7157,14 +7157,14 @@
     ],
     "explanation": "Google Cloud Managed Service for Prometheus provides a managed, Prometheus-compatible monitoring solution for collecting and querying metrics from workloads, including GKE. It reduces the need to operate the Prometheus backend yourself.",
     "optionExplanations": {
-      "A": "Correct. Managed Service for Prometheus supports Prometheus metrics collection and managed storage/query capabilities.",
-      "B": "Incorrect. Storage Transfer Service moves data into Cloud Storage.",
-      "C": "Incorrect. Cloud NAT provides outbound network translation.",
-      "D": "Incorrect. Cloud SQL is a managed relational database service."
+      "A": "Correct: Managed Service for Prometheus provides a managed, Prometheus-compatible backend for GKE metrics.",
+      "B": "Incorrect: Storage Transfer Service moves object data into Cloud Storage, not time-series Prometheus metrics.",
+      "C": "Incorrect: Cloud NAT handles outbound network address translation rather than Prometheus metric scraping.",
+      "D": "Incorrect: Query Insights monitors SQL query performance in Cloud SQL, not general GKE Prometheus endpoints."
     },
-    "sourceUrl": "https://cloud.google.com/stackdriver/docs/managed-prometheus",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "sourceUrl": "https://cloud.google.com/managed-prometheus",
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
@@ -7227,19 +7227,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Create a service account key and store it permanently in the pipeline repository."
+        "text": "Create a dedicated service account JSON key, encrypt it once, and store it permanently inside the external repository."
       },
       {
         "id": "B",
-        "text": "Workload Identity Federation and grant the federated principal the required IAM permissions."
+        "text": "Workload Identity Federation granting IAM roles to the federated principal."
       },
       {
         "id": "C",
-        "text": "Enable OS Login on all Compute Engine instances."
+        "text": "Enable OS Login across all Compute Engine instances and share an SSH private key inside the CI/CD pipeline settings."
       },
       {
         "id": "D",
-        "text": "Create a Cloud NAT gateway and assign it to the pipeline."
+        "text": "Create a regional Cloud NAT gateway and allowlist its static external IP addresses inside project firewall ingress rules."
       }
     ],
     "correctAnswers": [
@@ -7253,10 +7253,1268 @@
       "D": "Incorrect. Cloud NAT provides network address translation and does not establish workload identity."
     },
     "sourceUrl": "https://cloud.google.com/iam/docs/workload-identity-federation",
-    "verifiedAt": "2026-12-21",
-    "version": 1,
+    "verifiedAt": "2026-12-26",
+    "version": 2,
     "difficulty": "intermediate",
     "status": "approved",
     "sourceRef": "supplemental-gap-analysis"
+  },
+  {
+    "id": "gcp_ace_en_173",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "objective": "1.1",
+    "type": "single",
+    "prompt": "A cloud engineer is onboarding to a complex Google Cloud project and wants an interactive AI assistant inside the console to explain an unfamiliar VPC layout, summarize log anomalies, and suggest troubleshooting steps without manually reading dozens of pages. Which tool should they enable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Profiler with continuous CPU flamegraph sampling attached to each project VM."
+      },
+      {
+        "id": "B",
+        "text": "Google Cloud Marketplace deployment templates configured with prebuilt VM appliances."
+      },
+      {
+        "id": "C",
+        "text": "Gemini Cloud Assist."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Storage Autoclass with automatic transition across cold storage tiers."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Gemini Cloud Assist is Google Cloud's AI-powered collaborator in the console and CLI that helps engineers inspect resource configurations, troubleshoot issues, summarize logs, and optimize architectures.",
+    "optionExplanations": {
+      "A": "Incorrect: Cloud Profiler analyzes runtime CPU and memory hotspots in application code, not interactive architecture Q&A.",
+      "B": "Incorrect: Marketplace provides deployable third-party software packages rather than conversational troubleshooting.",
+      "C": "Correct: Gemini Cloud Assist directly provides context-aware explanations, log summaries, and troubleshooting recommendations.",
+      "D": "Incorrect: Autoclass optimizes Cloud Storage tier costs based on access frequency."
+    },
+    "sourceUrl": "https://cloud.google.com/gemini/docs/cloud-assist/overview",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "easy",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_174",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "objective": "1.1",
+    "type": "single",
+    "prompt": "An enterprise configures Workforce Identity Federation with an external OIDC identity provider so employees sign in to the Google Cloud console without Cloud Identity user accounts. They want IAM bindings scoped automatically to members of the IdP security group 'gcp-ops'. What must they configure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a standalone service account key for the group and upload it into the external OIDC identity provider portal."
+      },
+      {
+        "id": "B",
+        "text": "Map the IdP groups claim to google.groups and grant roles to the principalSet."
+      },
+      {
+        "id": "C",
+        "text": "Enable OS Login across all folders and replicate external group memberships using manual SSH public keys."
+      },
+      {
+        "id": "D",
+        "text": "Create a Workload Identity Pool and bind its attribute directly to every individual employee Gmail address."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "With Workforce Identity Federation, mapping the external IdP's group claim to google.groups allows granting IAM roles directly to federated principalSet identifiers matching that group without creating Cloud Identity accounts.",
+    "optionExplanations": {
+      "A": "Incorrect: static service account keys bypass SSO governance and cannot represent federated employee groups securely.",
+      "B": "Correct: mapping to google.groups and granting roles to the principalSet dynamically authorizes group members.",
+      "C": "Incorrect: OS Login governs Linux VM SSH access rather than Google Cloud console IAM federation.",
+      "D": "Incorrect: Workload Identity Federation is for non-human workloads/CI pipelines; Workforce is for human identities."
+    },
+    "sourceUrl": "https://cloud.google.com/iam/docs/workforce-identity-federation",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "hard",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_175",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "objective": "1.1",
+    "type": "multiple",
+    "prompt": "Your security lead needs a point-in-time inventory of every IAM policy and Compute Engine resource across 150 projects in your Organization, plus automated streaming whenever a public firewall rule is added. Which two capabilities of Cloud Asset Inventory meet these requirements? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Export organization asset and IAM policy metadata to BigQuery or Cloud Storage."
+      },
+      {
+        "id": "B",
+        "text": "Configure Cloud DNS forwarding zones to automatically log firewall policy changes."
+      },
+      {
+        "id": "C",
+        "text": "Deploy Cloud NAT gateways across every VPC to capture project resource snapshots."
+      },
+      {
+        "id": "D",
+        "text": "Create a real-time Cloud Asset feed publishing changes to a Pub/Sub topic."
+      },
+      {
+        "id": "E",
+        "text": "Enable Cloud Scheduler to run bq load against local workstation spreadsheets."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "Cloud Asset Inventory supports both point-in-time exports (to BigQuery or Cloud Storage) of resources and IAM policies and real-time asset feeds sent to Pub/Sub whenever matching assets or policies change.",
+    "optionExplanations": {
+      "A": "Correct: organization-level export saves complete resource and IAM snapshots to BigQuery or Cloud Storage.",
+      "B": "Incorrect: Cloud DNS forwarding resolves domain queries and does not track IAM or firewall inventory.",
+      "C": "Incorrect: Cloud NAT provides outbound internet access for private VMs, not metadata inventory.",
+      "D": "Correct: real-time Cloud Asset feeds stream resource and firewall updates directly to Pub/Sub.",
+      "E": "Incorrect: Cloud Scheduler with local spreadsheets cannot centrally monitor 150 GCP projects."
+    },
+    "sourceUrl": "https://cloud.google.com/asset-inventory/docs/overview",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_176",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "objective": "1.2",
+    "type": "single",
+    "prompt": "Finance teams want to break down daily Google Cloud spending by individual Compute Engine VM instance ID and GKE Pod label in Looker Studio across dozens of projects. Which billing configuration provides this granularity?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a monthly budget alert set to 50% threshold and read the email notification summary."
+      },
+      {
+        "id": "B",
+        "text": "Enable only the CSV file download option in the Billing Overview page once per quarter."
+      },
+      {
+        "id": "C",
+        "text": "Grant Finance users the Project Owner role across every active project to read cost tables."
+      },
+      {
+        "id": "D",
+        "text": "Enable detailed usage cost export from Cloud Billing to a dedicated BigQuery dataset."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Standard Cloud Billing export omits resource-level granularity. Detailed usage cost export to BigQuery includes resource-level fields such as individual VM instance names and GKE labels, ready for Looker Studio reporting.",
+    "optionExplanations": {
+      "A": "Incorrect: budget alerts notify at spend thresholds and do not include per-VM or per-Pod breakdowns.",
+      "B": "Incorrect: quarterly manual CSV downloads lack automated updates and resource-level GKE label detail.",
+      "C": "Incorrect: Project Owner violates least privilege and does not automatically expose granular billing exports.",
+      "D": "Correct: detailed usage cost export to BigQuery captures resource-level and GKE label cost records automatically."
+    },
+    "sourceUrl": "https://cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/detailed-usage",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_177",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "objective": "1.1",
+    "type": "single",
+    "prompt": "A startup with three engineering squads and strict compliance separation plans to migrate onto Google Cloud. Each squad owns dev, staging, and prod projects, and the security team wants to apply Organization Policies per environment without repeating bindings on every project. How should they design the resource hierarchy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create an Organization with Folders per squad or environment, then apply Org Policies on Folders."
+      },
+      {
+        "id": "B",
+        "text": "Keep all projects under No Organization and attach separate IAM bindings manually on each VM."
+      },
+      {
+        "id": "C",
+        "text": "Put dev, staging, and prod resources inside one single project and separate them using labels only."
+      },
+      {
+        "id": "D",
+        "text": "Assign the Organization Administrator role to all developers so every squad edits policies directly."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Google Cloud's resource hierarchy (Organization -> Folders -> Projects) allows IAM roles and Organization Policies to inherit cleanly downward from Folders, avoiding repetitive per-project configuration.",
+    "optionExplanations": {
+      "A": "Correct: Folders group related projects so Organization Policies and IAM inherit consistently.",
+      "B": "Incorrect: projects without an Organization cannot use Folders or centralized Organization Policies.",
+      "C": "Incorrect: labels are metadata for filtering/billing and provide zero IAM or policy isolation.",
+      "D": "Incorrect: granting Organization Administrator to every developer severely violates least privilege."
+    },
+    "sourceUrl": "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_178",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "objective": "1.1",
+    "type": "multiple",
+    "prompt": "Your deployment script fails when trying to launch 40 new Compute Engine N2 vCPUs in asia-southeast2. You want to inspect the current regional quota usage and request an increase cleanly. Which two actions should you take? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set a Cloud Billing budget cap to automatically expand regional vCPU quotas."
+      },
+      {
+        "id": "B",
+        "text": "Run gcloud compute regions describe asia-southeast2 to inspect regional quotas."
+      },
+      {
+        "id": "C",
+        "text": "Modify the VPC firewall egress rule to allow higher Compute Engine API limits."
+      },
+      {
+        "id": "D",
+        "text": "Switch the VM machine type label from prod to quota-exempt inside metadata."
+      },
+      {
+        "id": "E",
+        "text": "Submit a quota adjustment request under IAM & Admin > Quotas & System Limits."
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "explanation": "Regional Compute Engine quotas can be inspected using gcloud compute regions describe (or the Console Quotas page), and increases are requested via IAM & Admin > Quotas & System Limits.",
+    "optionExplanations": {
+      "A": "Incorrect: Cloud Billing budgets only alert on spending and never alter compute quotas.",
+      "B": "Correct: gcloud compute regions describe displays live usage and limits for regional quotas like N2 vCPUs.",
+      "C": "Incorrect: firewall rules control network traffic, not project API or vCPU quotas.",
+      "D": "Incorrect: VM metadata labels have no effect on enforced project quota ceilings.",
+      "E": "Correct: quota increase requests are officially filed through IAM & Admin > Quotas & System Limits."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/quotas",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_179",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "objective": "1.1",
+    "type": "single",
+    "prompt": "You frequently alternate between a staging project (different account and region) and a production project in Cloud Shell. You want to switch project, region, and active account in one command without editing default variables every time. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run gcloud auth revoke and log in again with a browser flow every time you change projects."
+      },
+      {
+        "id": "B",
+        "text": "Append the --project and --account flags manually to separate local bash aliases for each command."
+      },
+      {
+        "id": "C",
+        "text": "Create named profiles with gcloud config configurations create and switch via activate."
+      },
+      {
+        "id": "D",
+        "text": "Store plain-text service account keys in Cloud Storage and download them before every command."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Named gcloud configurations bundle account, project, region, and zone properties into isolated profiles so you can toggle contexts instantaneously with gcloud config configurations activate <name>.",
+    "optionExplanations": {
+      "A": "Incorrect: repeatedly revoking and re-authenticating wastes time and disrupts active workflows.",
+      "B": "Incorrect: maintaining individual bash aliases per subcommand is error-prone compared to native configurations.",
+      "C": "Correct: named configurations cleanly isolate account, project, and region settings for one-command switching.",
+      "D": "Incorrect: downloading static keys from Cloud Storage is insecure and unnecessary."
+    },
+    "sourceUrl": "https://cloud.google.com/sdk/docs/configurations",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "easy",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_180",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Pengaturan Lingkungan Solusi Cloud",
+    "objective": "1.1",
+    "type": "single",
+    "prompt": "An organization manages 2,000 employee accounts and groups in on-premises Microsoft Active Directory and wants those identities automatically synchronized into Cloud Identity whenever employees join or leave. Which tool supports this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Google Cloud Directory Sync (GCDS)."
+      },
+      {
+        "id": "B",
+        "text": "Cloud Storage Transfer Service agent."
+      },
+      {
+        "id": "C",
+        "text": "Compute Engine OS Config patch manager."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Load Balancing URL map redirects."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Google Cloud Directory Sync (GCDS) performs scheduled one-way synchronization of users, groups, and organizational units from an existing LDAP/Active Directory server into Cloud Identity.",
+    "optionExplanations": {
+      "A": "Correct: GCDS automates user and group lifecycle synchronization from Active Directory to Cloud Identity.",
+      "B": "Incorrect: Storage Transfer Service migrates object files, not directory identities.",
+      "C": "Incorrect: OS Config manages VM operating system patching and inventory.",
+      "D": "Incorrect: URL maps handle HTTP routing on load balancers rather than identity sync."
+    },
+    "sourceUrl": "https://cloud.google.com/architecture/identity/federating-gcp-with-active-directory-synchronizing-user-accounts",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_181",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "objective": "2.4",
+    "type": "single",
+    "prompt": "A regulated bank must host private Git repositories entirely inside a single-tenant, regional Google Cloud service with native IAM integration and Cloud Build triggers. Cloud Source Repositories is no longer available for new projects. Which service should they choose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Storage Bucket with Object Versioning enabled for raw Git folders."
+      },
+      {
+        "id": "B",
+        "text": "Artifact Registry configured exclusively with Docker container repositories."
+      },
+      {
+        "id": "C",
+        "text": "Cloud Logging buckets with long-term retention for source code commits."
+      },
+      {
+        "id": "D",
+        "text": "Secure Source Manager."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Cloud Source Repositories entered end-of-sale for new organizations in June 2024. Secure Source Manager is Google Cloud's modern, single-tenant, regionally deployed private Git repository service integrated with IAM and Cloud Build.",
+    "optionExplanations": {
+      "A": "Incorrect: Cloud Storage versioning lacks native Git workflows, pull requests, and branch protection.",
+      "B": "Incorrect: Artifact Registry stores compiled build artifacts and container images, not live Git source repos.",
+      "C": "Incorrect: Cloud Logging stores telemetry and audit logs rather than source code repositories.",
+      "D": "Correct: Secure Source Manager is the official single-tenant regional private Git replacement in Google Cloud."
+    },
+    "sourceUrl": "https://cloud.google.com/secure-source-manager/docs/overview",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_182",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "objective": "2.4",
+    "type": "single",
+    "prompt": "A platform engineering team wants application developers to assemble compliant cloud architectures (Cloud Run, Cloud SQL, Secret Manager) using a visual template canvas in the console and automatically generate reviewed Terraform configurations for deployment. Which service fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Build worker pools with custom bash scripts."
+      },
+      {
+        "id": "B",
+        "text": "Application Design Center."
+      },
+      {
+        "id": "C",
+        "text": "Google Cloud Armor adaptive protection rules."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Trace waterfall latency viewer."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Application Design Center provides a visual, template-driven canvas where platform teams define compliant building blocks and developers compose applications that export clean Terraform code for deployment.",
+    "optionExplanations": {
+      "A": "Incorrect: Cloud Build runs CI/CD pipelines rather than visual template composition.",
+      "B": "Correct: Application Design Center streamlines template-based cloud architecture design and Terraform generation.",
+      "C": "Incorrect: Cloud Armor protects load balancers against DDoS and web attacks.",
+      "D": "Incorrect: Cloud Trace visualizes distributed request latency, not IaC template design."
+    },
+    "sourceUrl": "https://cloud.google.com/application-design-center/docs/overview",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_183",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "objective": "2.1",
+    "type": "single",
+    "prompt": "A team built a tool-calling AI agent in Python and wants a fully managed Google Cloud runtime that handles autoscaling, session state, built-in tracing, and IAM security without managing Kubernetes clusters or raw VM servers. Which platform should they select?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Compute Engine sole-tenant nodes configured with manual cron scripts."
+      },
+      {
+        "id": "B",
+        "text": "Cloud DNS managed private zones linked to external endpoints."
+      },
+      {
+        "id": "C",
+        "text": "Vertex AI Agent Engine (managed agent runtime)."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Filestore Basic SSD instance mounted over NFSv3."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Vertex AI Agent Engine provides a fully managed runtime specifically tailored for deploying, scaling, observing, and securing production AI agents without operating GKE nodes or VMs.",
+    "optionExplanations": {
+      "A": "Incorrect: sole-tenant VMs require manual patching, scaling, and custom session state management.",
+      "B": "Incorrect: Cloud DNS provides name resolution rather than application or AI agent execution.",
+      "C": "Correct: Vertex AI Agent Engine offers managed scaling, session state, observability, and IAM integration for agents.",
+      "D": "Incorrect: Filestore is a managed NFS file storage service, not an agent execution runtime."
+    },
+    "sourceUrl": "https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_184",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Perencanaan dan Implementasi Solusi Cloud",
+    "objective": "2.1",
+    "type": "multiple",
+    "prompt": "Your transactional database VM requires predictable high IOPS during monthly billing peaks, and your team wants to adjust performance dynamically without over-provisioning disk capacity in terabytes. Which two facts explain why Google Cloud Hyperdisk fits better than standard Persistent Disk? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hyperdisk decouples provisioned IOPS and throughput from total disk size."
+      },
+      {
+        "id": "B",
+        "text": "Hyperdisk automatically replicates synchronously across three continents."
+      },
+      {
+        "id": "C",
+        "text": "You can dynamically tune Hyperdisk IOPS and throughput without downtime."
+      },
+      {
+        "id": "D",
+        "text": "Hyperdisk stores data ephemerally and clears it whenever a VM reboots."
+      },
+      {
+        "id": "E",
+        "text": "Hyperdisk eliminates the need for any database backups or snapshots."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Unlike traditional Persistent Disk (whose IOPS and throughput scale linearly with disk size), Hyperdisk decouples capacity from performance and lets you adjust provisioned IOPS and throughput dynamically.",
+    "optionExplanations": {
+      "A": "Correct: independent IOPS/throughput sizing avoids paying for unused disk capacity just to hit performance targets.",
+      "B": "Incorrect: block storage Hyperdisk is zonal or regional, not synchronously replicated across continents.",
+      "C": "Correct: Hyperdisk performance limits can be modified dynamically on running workloads.",
+      "D": "Incorrect: ephemeral wipe-on-stop behavior describes Local SSD, not durable Hyperdisk.",
+      "E": "Incorrect: high-performance block storage never replaces logical backups or disk snapshots."
+    },
+    "sourceUrl": "https://cloud.google.com/compute/docs/disks/hyperdisks",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "hard",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_185",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "objective": "3.2",
+    "type": "single",
+    "prompt": "A CI/CD container builds images with the latest google-cloud-cli package and must enforce uniform bucket-level access plus copy build artifacts into Cloud Storage using Google's recommended CLI (preparing for gsutil removal from the default bundle in March 2027). Which command pair is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "gsutil uniformbucketlevelaccess set on and gsutil rsync -r dist/ gs://my-bucket"
+      },
+      {
+        "id": "B",
+        "text": "gcloud storage buckets update --uniform-bucket-level-access and gcloud storage cp -r"
+      },
+      {
+        "id": "C",
+        "text": "bq update --uniform-access and bq load --source_format=NEWLINE_DELIMITED_JSON"
+      },
+      {
+        "id": "D",
+        "text": "gcloud app deploy --bucket=my-bucket and gcloud compute scp --recurse dist/"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "gcloud storage is the modern, Go-based replacement for gsutil with automatic parallel transfers. Bucket configuration uses gcloud storage buckets update and file uploads use gcloud storage cp.",
+    "optionExplanations": {
+      "A": "Incorrect: gsutil is deprecated and scheduled for removal from the default google-cloud-cli installation in March 2027.",
+      "B": "Correct: gcloud storage buckets update and gcloud storage cp follow current Google Cloud CLI standards.",
+      "C": "Incorrect: bq manages BigQuery datasets and tables, not Cloud Storage bucket settings.",
+      "D": "Incorrect: gcloud app deploy and compute scp do not configure Cloud Storage uniform access."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/gsutil-transition-to-gcloud",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "easy",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_186",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "objective": "3.1",
+    "type": "single",
+    "prompt": "Minutes after updating a GKE Deployment image to v2.4, error rates spike to 18%. You need to immediately revert the Deployment back to the previous stable revision (v2.3) using the fastest kubectl command without rebuilding images. What should you run?",
+    "options": [
+      {
+        "id": "A",
+        "text": "kubectl rollout undo deployment/web-api"
+      },
+      {
+        "id": "B",
+        "text": "kubectl delete deployment web-api --cascade=orphan"
+      },
+      {
+        "id": "C",
+        "text": "gcloud container clusters delete prod-cluster"
+      },
+      {
+        "id": "D",
+        "text": "kubectl scale deployment/web-api --replicas=0"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "kubectl rollout undo rolls a Kubernetes Deployment back to its previous recorded ReplicaSet revision immediately while respecting rolling update availability settings.",
+    "optionExplanations": {
+      "A": "Correct: rollout undo triggers an immediate rollback to the previous healthy revision (v2.3).",
+      "B": "Incorrect: deleting the Deployment removes controller management and leaves orphaned pods without rollback.",
+      "C": "Incorrect: deleting the entire GKE cluster causes a complete outage across every workload.",
+      "D": "Incorrect: scaling to zero replicas stops serving traffic altogether instead of restoring v2.3."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/how-to/updating-apps",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "easy",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_187",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "objective": "3.1",
+    "type": "multiple",
+    "prompt": "In a GKE Autopilot cluster, pods sit in Pending status and monthly bills are higher than expected because developers omitted explicit CPU/memory requests or set them too loosely. Which two practices correctly govern cost and scheduling in Autopilot? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "SSH into each Autopilot worker node and manually edit kubelet static pod limits."
+      },
+      {
+        "id": "B",
+        "text": "Disable all container CPU requests so Autopilot runs containers for free."
+      },
+      {
+        "id": "C",
+        "text": "Inspect pod Events with kubectl describe pod to check minimum/ratio errors."
+      },
+      {
+        "id": "D",
+        "text": "Right-size resources.requests to actual usage because Autopilot bills on requests."
+      },
+      {
+        "id": "E",
+        "text": "Create a manual Compute Engine managed instance group outside GKE for Autopilot."
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "GKE Autopilot bills directly based on Pod resource requests (within supported min/max and CPU:memory ratios). Using kubectl describe pod reveals rejected or Pending causes, and right-sizing requests cuts cost directly.",
+    "optionExplanations": {
+      "A": "Incorrect: worker nodes are fully managed by Google in Autopilot and do not allow SSH access.",
+      "B": "Incorrect: omitting requests causes Autopilot to assign default minimum resources, never zero cost.",
+      "C": "Correct: kubectl describe pod displays scheduling events and Autopilot ratio adjustment messages.",
+      "D": "Correct: Autopilot charges by requested CPU, memory, and ephemeral storage per pod.",
+      "E": "Incorrect: Autopilot provisions and manages compute nodes automatically without user-created MIGs."
+    },
+    "sourceUrl": "https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-resource-requests",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_188",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "objective": "3.3",
+    "type": "single",
+    "prompt": "Your VPC uses overlapping RFC 1918 IP ranges with a SaaS vendor's Google Cloud VPC. You need private, unidirectional access to their managed API endpoint from your VMs without establishing VPC Network Peering or exposing public IPs. Which networking feature solves this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud NAT with automatic dynamic external IP address pool allocation."
+      },
+      {
+        "id": "B",
+        "text": "VPC Network Peering configured with custom route export enabled."
+      },
+      {
+        "id": "C",
+        "text": "Public Cloud DNS A record pointing directly to the vendor external IP."
+      },
+      {
+        "id": "D",
+        "text": "Private Service Connect endpoint."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Private Service Connect exposes producer services privately inside a consumer VPC through an internal IP endpoint without requiring non-overlapping CIDRs or bidirectional VPC peering.",
+    "optionExplanations": {
+      "A": "Incorrect: Cloud NAT routes outbound traffic to the public internet via external IPs.",
+      "B": "Incorrect: VPC Network Peering fails when two networks contain overlapping RFC 1918 IP ranges.",
+      "C": "Incorrect: pointing to an external IP violates the requirement to keep traffic private.",
+      "D": "Correct: Private Service Connect enables private, unidirectional consumption even with overlapping IP ranges."
+    },
+    "sourceUrl": "https://cloud.google.com/vpc/docs/private-service-connect",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "hard",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_189",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "objective": "3.2",
+    "type": "single",
+    "prompt": "An application runs PostgreSQL-compatible OLTP workloads on AlloyDB. Morning reporting queries spike CPU on the primary instance and slow down customer checkouts. You want to offload read-only queries with horizontal scaling and zero application code changes to PostgreSQL drivers. What should you add?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A Cloud Storage Archive bucket connected via nightly pg_dump exports."
+      },
+      {
+        "id": "B",
+        "text": "An AlloyDB read pool instance."
+      },
+      {
+        "id": "C",
+        "text": "A Cloud Armor WAF rule rate-limiting database SQL writes."
+      },
+      {
+        "id": "D",
+        "text": "A standalone Compute Engine spot VM running Redis without persistence."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "AlloyDB read pools provide horizontally scalable, load-balanced, PostgreSQL-compatible read-only nodes sharing the same intelligent storage layer to offload reporting queries cleanly from the primary.",
+    "optionExplanations": {
+      "A": "Incorrect: nightly dumps introduce up to 24-hour staleness and cannot serve real-time PostgreSQL reads.",
+      "B": "Correct: AlloyDB read pools scale read capacity independently while isolating primary OLTP traffic.",
+      "C": "Incorrect: Cloud Armor protects external HTTP load balancers, not internal PostgreSQL queries.",
+      "D": "Incorrect: a spot VM Redis cache is volatile and does not provide durable SQL query offloading."
+    },
+    "sourceUrl": "https://cloud.google.com/alloydb/docs/read-pool/about",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_190",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Memastikan Operasi Solusi Cloud yang Berhasil",
+    "objective": "3.4",
+    "type": "multiple",
+    "prompt": "Operations engineers need to collect guest OS memory utilization and custom application logs from Linux Compute Engine VMs, then quickly query ERROR entries from the last hour via CLI. Which two actions achieve this? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Install and configure the Google Cloud Ops Agent on the Linux VMs."
+      },
+      {
+        "id": "B",
+        "text": "Rely exclusively on default hypervisor CPU metrics without an agent."
+      },
+      {
+        "id": "C",
+        "text": "Export VPC Flow Logs to Cloud Storage Coldline for hourly manual inspection."
+      },
+      {
+        "id": "D",
+        "text": "Run gcloud compute instances list --filter='status=ERROR' to view app logs."
+      },
+      {
+        "id": "E",
+        "text": "Query recent logs using gcloud logging read 'severity>=ERROR' --freshness=1h."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "The Ops Agent unifies telemetry collection (guest memory, disk, and application logs) on Compute Engine VMs. Filtering logs quickly from the CLI uses gcloud logging read with severity and freshness filters.",
+    "optionExplanations": {
+      "A": "Correct: the Ops Agent is required to gather guest OS memory usage and custom application log files.",
+      "B": "Incorrect: hypervisor metrics do not expose guest memory utilization or application log text.",
+      "C": "Incorrect: VPC Flow Logs capture network metadata, not application ERROR logs.",
+      "D": "Incorrect: instances list only shows VM lifecycle states rather than application log entries.",
+      "E": "Correct: gcloud logging read with severity>=ERROR and --freshness=1h retrieves matching logs immediately."
+    },
+    "sourceUrl": "https://cloud.google.com/monitoring/agent/ops-agent",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_191",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "objective": "4.2",
+    "type": "multiple",
+    "prompt": "A production Linux VM has no external IP address. Your security policy forbids bastion hosts with public IPs, yet engineers must connect via SSH using gcloud compute ssh --tunnel-through-iap. Which two configurations are mandatory? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Open TCP port 22 ingress from 0.0.0.0/0 directly on the VPC firewall."
+      },
+      {
+        "id": "B",
+        "text": "Create a firewall ingress rule allowing TCP 22 from 35.235.240.0/20."
+      },
+      {
+        "id": "C",
+        "text": "Assign an ephemeral external IPv4 address temporarily before each session."
+      },
+      {
+        "id": "D",
+        "text": "Grant roles/iap.tunnelResourceAccessor to the authorized engineers."
+      },
+      {
+        "id": "E",
+        "text": "Attach the roles/owner primitive role to the VM default service account."
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "IAP TCP forwarding requires allowing ingress traffic from Google's IAP proxy CIDR (35.235.240.0/20) on TCP 22 and granting callers roles/iap.tunnelResourceAccessor.",
+    "optionExplanations": {
+      "A": "Incorrect: allowing 0.0.0.0/0 exposes SSH to the entire internet and violates zero-trust controls.",
+      "B": "Correct: 35.235.240.0/20 is Google Cloud's dedicated source range for IAP TCP forwarding.",
+      "C": "Incorrect: IAP TCP forwarding specifically eliminates the need for external IP addresses.",
+      "D": "Correct: roles/iap.tunnelResourceAccessor authorizes users to establish the encrypted IAP tunnel.",
+      "E": "Incorrect: granting Owner to the VM service account violates least privilege and is unrelated to IAP."
+    },
+    "sourceUrl": "https://cloud.google.com/iap/docs/using-tcp-forwarding",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_192",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "objective": "4.2",
+    "type": "multiple",
+    "prompt": "A financial team must encrypt a new Cloud Storage bucket using a Customer-Managed Encryption Key (CMEK) in Cloud KMS with automatic 90-day key rotation. Which two steps are required? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Grant cloudkms.cryptoKeyEncrypterDecrypter to the Cloud Storage service agent."
+      },
+      {
+        "id": "B",
+        "text": "Disable uniform bucket-level access and store plaintext key material inside object metadata."
+      },
+      {
+        "id": "C",
+        "text": "Configure a 90-day rotation period on the symmetric Cloud KMS CryptoKey."
+      },
+      {
+        "id": "D",
+        "text": "Give all bucket readers roles/cloudkms.admin so they can delete old keys."
+      },
+      {
+        "id": "E",
+        "text": "Rotate keys exclusively by downloading them to a laptop and re-uploading quarterly."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "CMEK requires authorizing the target service's Google-managed service agent with roles/cloudkms.cryptoKeyEncrypterDecrypter on the key, and setting a 90-day rotation period handles automatic key version generation.",
+    "optionExplanations": {
+      "A": "Correct: the Cloud Storage service agent encrypts/decrypts objects using the Cloud KMS key.",
+      "B": "Incorrect: storing key material in object metadata completely breaks encryption security.",
+      "C": "Correct: setting a 90-day rotation schedule automatically creates new key versions for future writes.",
+      "D": "Incorrect: readers must never hold KMS admin privileges to delete keys or alter rotation.",
+      "E": "Incorrect: Cloud KMS keys are non-exportable and rotate automatically without manual downloads."
+    },
+    "sourceUrl": "https://cloud.google.com/kms/docs/cmek",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "hard",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_193",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "objective": "4.2",
+    "type": "single",
+    "prompt": "A Cloud Run service needs database passwords and third-party API tokens at runtime without embedding credentials inside Docker images, environment YAMLs committed to Git, or source code. Which service and IAM role satisfy least privilege?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cloud Storage public bucket paired with roles/storage.objectAdmin on the runtime identity."
+      },
+      {
+        "id": "B",
+        "text": "Compute Engine custom metadata with roles/editor bound to the Cloud Run service."
+      },
+      {
+        "id": "C",
+        "text": "Secret Manager paired with roles/secretmanager.secretAccessor on the runtime identity."
+      },
+      {
+        "id": "D",
+        "text": "Cloud KMS admin console with keys printed directly into Cloud Logging entries."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Secret Manager stores versioned sensitive values encrypted at rest and integrates natively with Cloud Run. Granting roles/secretmanager.secretAccessor to the service's runtime service account provides least-privilege read access.",
+    "optionExplanations": {
+      "A": "Incorrect: public storage buckets expose credentials to the internet and violate confidentiality.",
+      "B": "Incorrect: metadata is not designed for versioned secrets and roles/editor is overly permissive.",
+      "C": "Correct: Secret Manager with roles/secretmanager.secretAccessor securely injects secrets at runtime.",
+      "D": "Incorrect: printing secrets into Cloud Logging creates severe credential exposure."
+    },
+    "sourceUrl": "https://cloud.google.com/secret-manager/docs/overview",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "easy",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_194",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "objective": "4.1",
+    "type": "single",
+    "prompt": "A healthcare company wants to prevent data exfiltration from BigQuery and Cloud Storage even if a user accidentally leaks valid IAM credentials and attempts to copy data from an external project outside corporate networks. Which Google Cloud security control enforces this boundary?",
+    "options": [
+      {
+        "id": "A",
+        "text": "VPC firewall ingress rules blocking TCP port 443 on all subnets."
+      },
+      {
+        "id": "B",
+        "text": "Object Lifecycle Management deleting objects older than seven days."
+      },
+      {
+        "id": "C",
+        "text": "Cloud CDN signed cookies configured on external load balancers."
+      },
+      {
+        "id": "D",
+        "text": "VPC Service Controls perimeter."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "VPC Service Controls establishes a context-aware service perimeter around managed APIs like BigQuery and Cloud Storage, blocking data exfiltration to unauthorized external projects even when valid IAM credentials are misused.",
+    "optionExplanations": {
+      "A": "Incorrect: VPC firewall rules govern VM network packets, not managed API calls to BigQuery or Cloud Storage.",
+      "B": "Incorrect: lifecycle rules manage retention costs and do not stop unauthorized data copying.",
+      "C": "Incorrect: Cloud CDN signed cookies control cached HTTP content access, not BigQuery API boundaries.",
+      "D": "Correct: VPC Service Controls prevents API-level data exfiltration outside the approved perimeter."
+    },
+    "sourceUrl": "https://cloud.google.com/vpc-service-controls/docs/overview",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "hard",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_195",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "objective": "4.2",
+    "type": "single",
+    "prompt": "A developer wants to test a CLI deployment using the restricted permissions of a staging service account (deploy-sa@corp.iam.gserviceaccount.com) from their laptop without downloading any JSON private key. Which gcloud flag should they use once granted Service Account Token Creator?",
+    "options": [
+      {
+        "id": "A",
+        "text": "gcloud auth activate-service-account --key-file=staging.json"
+      },
+      {
+        "id": "B",
+        "text": "--impersonate-service-account=deploy-sa@corp.iam.gserviceaccount.com"
+      },
+      {
+        "id": "C",
+        "text": "--billing-project=corp-staging --quiet"
+      },
+      {
+        "id": "D",
+        "text": "gcloud compute ssh --tunnel-through-iap"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Using --impersonate-service-account generates short-lived access tokens on the fly using your existing user identity and roles/iam.serviceAccountTokenCreator, avoiding static JSON keys altogether.",
+    "optionExplanations": {
+      "A": "Incorrect: activate-service-account with a key file depends on long-lived downloaded JSON credentials.",
+      "B": "Correct: --impersonate-service-account requests short-lived credentials cleanly with full audit logging.",
+      "C": "Incorrect: --billing-project sets quota/billing attribution without changing the caller identity.",
+      "D": "Incorrect: --tunnel-through-iap creates SSH tunnels to VMs rather than impersonating IAM service accounts."
+    },
+    "sourceUrl": "https://cloud.google.com/iam/docs/service-account-impersonation",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_196",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "objective": "4.1",
+    "type": "multiple",
+    "prompt": "A central security team wants to enforce mandatory egress blocking rules uniformly across multiple VPCs and projects under a single Folder, and attach rules using IAM-controlled identities rather than legacy free-form network tags. Which two features should they combine? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hierarchical Firewall Policies attached to the target Folder."
+      },
+      {
+        "id": "B",
+        "text": "Legacy string network tags editable by anyone with Instance Admin."
+      },
+      {
+        "id": "C",
+        "text": "Default VPC allow-internal rule duplicated inside every developer subnet."
+      },
+      {
+        "id": "D",
+        "text": "IAM-governed Secure Tags (Resource Manager tags) as rule targets."
+      },
+      {
+        "id": "E",
+        "text": "Cloud CDN cache keys configured to restrict backend VM egress ports."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "Hierarchical Firewall Policies apply consistently across all VPCs under an Organization or Folder, and Secure Tags enforce IAM-controlled targeting so non-admin users cannot bypass security rules by renaming tags.",
+    "optionExplanations": {
+      "A": "Correct: Hierarchical Firewall Policies cascade rules centrally across projects inside a Folder.",
+      "B": "Incorrect: legacy network tags lack IAM controls and can be altered by anyone who can modify the VM.",
+      "C": "Incorrect: duplicating default rules cannot enforce centralized mandatory egress blocks.",
+      "D": "Correct: Secure Tags require explicit IAM permissions to bind, preventing unauthorized firewall bypass.",
+      "E": "Incorrect: Cloud CDN cache keys control HTTP caching behavior rather than VPC firewall egress."
+    },
+    "sourceUrl": "https://cloud.google.com/firewall/docs/firewall-policies-overview",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "hard",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_197",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "objective": "4.1",
+    "type": "single",
+    "prompt": "Compliance requires that access to a Cloud Storage bucket containing tax PDFs be controlled strictly through IAM (no legacy object-level ACLs) and that anonymous public access via allUsers or allAuthenticatedUsers is impossible. Which two settings must be turned on together?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Uniform bucket-level access and Public access prevention."
+      },
+      {
+        "id": "B",
+        "text": "Fine-grained ACL mode and Requester Pays billing."
+      },
+      {
+        "id": "C",
+        "text": "Object Versioning and Autoclass storage transition."
+      },
+      {
+        "id": "D",
+        "text": "Signed cookies via Cloud CDN and public CORS headers."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Uniform bucket-level access disables legacy object ACLs so IAM is the sole authorization mechanism, while Public access prevention blocks allUsers and allAuthenticatedUsers bindings from exposing objects publicly.",
+    "optionExplanations": {
+      "A": "Correct: combining UBLA with Public access prevention enforces pure IAM control and blocks accidental public exposure.",
+      "B": "Incorrect: fine-grained ACLs contradict the requirement to disable legacy object-level ACLs.",
+      "C": "Incorrect: versioning and Autoclass protect retention and optimize cost, not public access blocking.",
+      "D": "Incorrect: CORS and CDN cookies do not disable ACLs or enforce IAM-only bucket privacy."
+    },
+    "sourceUrl": "https://cloud.google.com/storage/docs/uniform-bucket-level-access",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "easy",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_198",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "objective": "4.2",
+    "type": "single",
+    "prompt": "After a suspected internal leak, auditors ask to record every user who reads individual files inside a sensitive Cloud Storage bucket. Admin Activity logs are already visible, yet file download calls are missing. What must be enabled?",
+    "options": [
+      {
+        "id": "A",
+        "text": "VPC Flow Logs on the subnet hosting external client endpoints."
+      },
+      {
+        "id": "B",
+        "text": "Access Transparency logs without enabling any Cloud Storage logging."
+      },
+      {
+        "id": "C",
+        "text": "Data Access audit logs (DATA_READ) for Cloud Storage."
+      },
+      {
+        "id": "D",
+        "text": "Cloud Monitoring uptime checks querying bucket health every minute."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Admin Activity logs capture configuration changes and are always on, whereas object reads and downloads require explicitly enabling Data Access audit logs (specifically DATA_READ) for the Cloud Storage service.",
+    "optionExplanations": {
+      "A": "Incorrect: VPC Flow Logs record network traffic tuples rather than authenticated Cloud Storage object reads.",
+      "B": "Incorrect: Access Transparency tracks Google staff support actions, not customer employee downloads.",
+      "C": "Correct: Data Access audit logs (DATA_READ) explicitly log who read or downloaded Cloud Storage objects.",
+      "D": "Incorrect: uptime checks test endpoint availability without auditing user data access."
+    },
+    "sourceUrl": "https://cloud.google.com/logging/docs/audit/configure-data-access",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_199",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "objective": "4.1",
+    "type": "single",
+    "prompt": "An external contractor needs Storage Object Viewer access strictly on objects prefixed with 'project-alpha/' inside a shared bucket, and the permission must expire automatically on January 31, 2027 without manual cleanup. What is the cleanest Google Cloud approach?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a permanent IAM binding and set a calendar reminder to revoke it later."
+      },
+      {
+        "id": "B",
+        "text": "Share a 1-year service account key file encrypted over email with the contractor."
+      },
+      {
+        "id": "C",
+        "text": "Grant Storage Admin at the Organization level so all prefix files remain visible."
+      },
+      {
+        "id": "D",
+        "text": "Attach an IAM Condition restricting both resource.name prefix and request.time."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "IAM Conditions allow expressing both attribute-based resource scoping (startsWith on resource.name) and automatic expiration (request.time < timestamp) directly on the role binding with zero manual follow-up.",
+    "optionExplanations": {
+      "A": "Incorrect: manual calendar reminders risk forgotten lingering privileges and cannot scope to object prefixes.",
+      "B": "Incorrect: long-lived emailed JSON keys violate least privilege and bypass identity attribution.",
+      "C": "Incorrect: Organization-level Storage Admin massively over-provisions access across unrelated buckets.",
+      "D": "Correct: IAM Conditions enforce both prefix-scoped access and automatic timestamp expiry natively."
+    },
+    "sourceUrl": "https://cloud.google.com/iam/docs/conditions-overview",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
+  },
+  {
+    "id": "gcp_ace_en_200",
+    "examType": "gcp-ace",
+    "lang": "en",
+    "domain": "Konfigurasi Akses dan Keamanan",
+    "objective": "4.1",
+    "type": "multiple",
+    "prompt": "Your public e-commerce app runs behind a global external Application Load Balancer and is experiencing SQL injection probes alongside aggressive HTTP request floods from abusive IP ranges. Which two Cloud Armor capabilities directly protect the backend? (Choose two.)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use Object Lifecycle Management to expire malicious HTTP requests after 30 days."
+      },
+      {
+        "id": "B",
+        "text": "Enable preconfigured WAF rules targeting SQLi and XSS signatures."
+      },
+      {
+        "id": "C",
+        "text": "Replace the external load balancer with a VPC peering connection to the internet."
+      },
+      {
+        "id": "D",
+        "text": "Grant Cloud SQL Admin to incoming web clients to reject invalid query text."
+      },
+      {
+        "id": "E",
+        "text": "Configure IP-based deny and rate-limiting rules at the Google edge."
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "explanation": "Google Cloud Armor integrates with global external Application Load Balancers to filter OWASP/SQLi exploits using preconfigured WAF rules and block abusive traffic spikes using IP deny lists and rate limiting at the edge.",
+    "optionExplanations": {
+      "A": "Incorrect: lifecycle management applies only to stored Cloud Storage objects, not live HTTP requests.",
+      "B": "Correct: preconfigured Cloud Armor WAF expressions mitigate common attacks including SQL injection.",
+      "C": "Incorrect: VPC peering connects private RFC 1918 networks and cannot serve public internet clients.",
+      "D": "Incorrect: exposing Cloud SQL IAM permissions to web clients would create a critical breach.",
+      "E": "Correct: edge IP deny and rate-limiting rules drop abusive floods before they hit your backends."
+    },
+    "sourceUrl": "https://cloud.google.com/armor/docs/security-policy-overview",
+    "verifiedAt": "2026-12-26",
+    "version": 1,
+    "difficulty": "intermediate",
+    "status": "approved",
+    "sourceRef": "2026-audit-expansion"
   }
 ]
